@@ -20,7 +20,6 @@
     "common.window": "Fenster",
     "common.windowsCount": "{0} Fenster",
     "common.cancel": "Abbrechen",
-
     "system.noInternet": "Kein Internet",
     "system.noInternetConnection": "Keine Internetverbindung",
     "system.ethernet": "Ethernet",
@@ -39,7 +38,6 @@
     "system.fileExplorer": "Datei-Explorer",
     "system.desktop": "Desktop",
     "system.recycleBin": "Papierkorb",
-
     "topbar.ariaTop": "Obere Systemleiste",
     "topbar.ariaBottom": "Untere Systemleiste",
     "topbar.harmonySettingsTooltip": "HarmonyShell-Einstellungen & Beenden",
@@ -57,7 +55,6 @@
     "topbar.controlCenterTooltip": "Kontrollzentrum",
     "topbar.controlCenterAria": "Kontrollzentrum",
     "topbar.clockAria": "{0}, {1}",
-
     "dock.ariaTop": "HarmonyOS Oberes Dock",
     "dock.ariaBottom": "HarmonyOS Unteres Dock",
     "dock.ariaNav": "Angeheftete und geöffnete Apps",
@@ -68,7 +65,6 @@
     "dock.unpin": "Vom Dock lösen",
     "dock.pin": "An Dock anheften",
     "dock.closeWindow": "Fenster schließen",
-
     "desktop.view": "Ansicht",
     "desktop.showIcons": "Desktopsymbole anzeigen",
     "desktop.showWidgets": "Desktop-Widgets anzeigen",
@@ -93,7 +89,6 @@
     "desktop.emptyRecycleBin": "Papierkorb leeren",
     "desktop.displaySettings": "Anzeigeeinstellungen",
     "desktop.personalize": "Personalisieren",
-
     "widgets.calendarAria": "Kalender-Widget",
     "widgets.weatherAria": "Wetter-Widget",
     "widgets.systemNotesAria": "System- und Notizen-Widget",
@@ -111,7 +106,6 @@
     "widgets.weatherShowers": "Schauer",
     "widgets.weatherStorm": "Gewitter",
     "widgets.weatherHighLow": "H:{0}°  T:{1}°",
-
     "flyout.controlCenter": "Kontrollzentrum",
     "flyout.bluetooth": "Bluetooth",
     "flyout.nightLight": "Nachtmodus",
@@ -169,7 +163,6 @@
     "flyout.searchItemTaskManager": "Task-Manager",
     "flyout.searchItemNotepad": "Editor",
     "flyout.searchItemCalculator": "Rechner",
-
     "tray.title": "Infobereich",
     "tray.empty": "Keine Hintergrund-Apps im Infobereich gefunden.",
     "tray.rightClickHint": "Rechtsklick: App-Menü",
@@ -179,7 +172,6 @@
     "tray.toggleLayout": "Layoutmodus wechseln (Standard / Umgekehrt)",
     "tray.harmonySettings": "HarmonyShell-Einstellungen...",
     "tray.exitRestore": "Beenden (Taskleiste & Symbole wiederherstellen)",
-
     "menu.harmonySettings": "HarmonyShell-Einstellungen...",
     "menu.layoutMode": "Layoutmodus",
     "menu.layoutInvertedBadge": "Umgekehrt (Dock oben)",
@@ -203,14 +195,12 @@
     "menu.dockIntelliHide": "Intelligent ausblenden",
     "menu.dockAutoHide": "Automatisch ausblenden",
     "menu.dockAlways": "Immer sichtbar",
-
     "settings.title": "HarmonyShell-Einstellungen",
     "settings.sidebarStatus": "HarmonyShell v1.0 • Aktiv",
     "settings.tab.general": "Allgemein & Autostart",
     "settings.tab.appearance": "Darstellung & Layout",
     "settings.tab.dockDesktop": "Dock & Desktop",
     "settings.tab.about": "Info & Diagnose",
-
     "settings.general.subtitle": "Sprache, Windows-Autostart, Taskleiste und Notfall-Wiederherstellung.",
     "settings.lang.title": "Anzeigesprache",
     "settings.lang.subtitle": "Folgt automatisch der Windows-Sprache oder nutzt ein beliebiges JSON-Sprachpaket.",
@@ -234,7 +224,6 @@
     "settings.recovery.restoreBtn": "Windows-Shell wiederherstellen",
     "settings.recovery.restoreToast": "Windows-Taskleiste und Desktopsymbole wurden wiederhergestellt.",
     "settings.recovery.exitBtn": "HarmonyShell beenden",
-
     "settings.appearance.subtitle": "Layout-Ausrichtung, transparente Oberflächen und Dock-Symbolstil. Änderungen wirken sofort.",
     "settings.layout.section": "Layoutmodus",
     "settings.layout.standardTitle": "Standardmodus",
@@ -256,7 +245,6 @@
     "settings.monitor.primaryBadge": "Primär",
     "settings.monitor.displayN": "Bildschirm {0}",
     "settings.monitor.windowsDisplayBtn": "Windows-Anzeigeeinstellungen",
-
     "settings.dockDesktop.subtitle": "Dock-Sichtbarkeit, Desktopsymbole, Widgets und Anordnung.",
     "settings.dockMode.section": "Dock-Verhalten",
     "settings.dockMode.intelliTitle": "Intelligent ausblenden (IntelliHide)",
@@ -280,7 +268,6 @@
     "settings.desktop.sortNameToast": "Desktop nach Name sortiert.",
     "settings.desktop.sortKindToast": "Desktop nach Typ sortiert.",
     "settings.desktop.sortDateToast": "Desktop nach Änderungsdatum sortiert.",
-
     "settings.about.subtitle": "Live-Ressourcenverbrauch, Konfigurationsordner und Wartungsaktionen.",
     "settings.about.heroSub": "Version 1.0  •  {0}  •  Natives WPF + WebView2",
     "settings.about.liveSection": "Live-Status",
@@ -299,7 +286,6 @@
     "settings.about.openLogBtn": "Protokoll öffnen (harmony.log)",
     "settings.about.restartBtn": "Neu starten",
     "settings.about.exitBtn": "Beenden",
-
     "hud.volume": "Lautstärke",
     "hud.muted": "Stumm",
     "hud.brightness": "Helligkeit",
@@ -323,7 +309,6 @@
     "hud.filesCount": "{0} Elemente",
     "hud.capsOn": "Feststelltaste Ein",
     "hud.capsOff": "Feststelltaste Aus",
-
     "settings.hud.section": "Dynamic Island Live-HUD",
     "settings.hud.masterTitle": "Dynamic Island System-HUD",
     "settings.hud.masterDesc": "Zeigt animierte Live-Benachrichtigungen für Systemereignisse in der Dynamic Island.",
@@ -335,11 +320,9 @@
     "settings.hud.clipboardDesc": "Zeigt eine kurze Bestätigung mit Vorschau beim Kopieren von Screenshots, Dateien oder Text.",
     "settings.hud.capsTitle": "Feststelltasten-Anzeige",
     "settings.hud.capsDesc": "Kurzes animiertes Abzeichen beim Umschalten der Feststelltaste.",
-
     "download.downloading": "Wird heruntergeladen",
     "download.complete": "Download abgeschlossen",
     "download.openFolder": "Ordner",
-
     "timer.quickTitle": "Schnell-Timer",
     "timer.title": "Timer",
     "timer.paused": "Pausiert",
@@ -350,13 +333,11 @@
     "timer.addOneMin": "+1 Min",
     "timer.cancel": "Abbrechen",
     "timer.dismiss": "Schließen",
-
     "settings.live.section": "Dynamic Island Live-Aktivitäten",
     "settings.live.downloadsTitle": "Live-Download-Anzeige",
     "settings.live.downloadsDesc": "Zeigt aktive Browser-Downloads und Abschlussmeldungen in der Dynamic Island.",
     "settings.live.timerTitle": "Schnell-Timer & Pomodoro",
     "settings.live.timerDesc": "Aktiviert den Live-Countdown über das Uhr- und Kalenderfeld.",
-
     "widgets.prevMonth": "Vorheriger Monat",
     "widgets.nextMonth": "Nächster Monat",
     "widgets.clockAria": "Uhr-Widget",
@@ -377,7 +358,6 @@
     "widgets.photoFolderBtn": "Ordner",
     "widgets.photoClearBtn": "Fotos entfernen",
     "widgets.photoEmpty": "Foto oder Ordner wählen",
-
     "settings.widgets.section": "Desktop-Widgets",
     "settings.widgets.calendarTitle": "Kalender",
     "settings.widgets.calendarDesc": "Zeigt den aktuellen Monat mit Pfeilen zum Blättern.",
@@ -407,7 +387,6 @@
     "settings.widgets.libraryTitle": "Widget-Bibliothek ({0}/{1} Aktiv)",
     "settings.widgets.libraryDesc": "Durchsuche 24 farbige & matte Widgets und platziere sie frei.",
     "settings.widgets.openLibraryBtn": "Widget-Bibliothek öffnen",
-
     "desktop.widgetLibrary": "Widget-Bibliothek...",
     "widgets.worldClockTap": "Tippen zum Wechseln",
     "widgets.daysLeft": "Noch {0} T",
@@ -420,7 +399,6 @@
     "widgets.habit2": "2L Wasser",
     "widgets.habit3": "Spaziergang",
     "widgets.nowPlayingEmpty": "Keine Wiedergabe",
-
     "widgetLib.modalTitle": "Widget-Bibliothek",
     "widgetLib.searchPlaceholder": "Widgets suchen...",
     "widgetLib.resetBtn": "Positionen zurücksetzen",
@@ -434,7 +412,6 @@
     "widgetLib.cat.system": "System",
     "widgetLib.cat.productivity": "Produktivität",
     "widgetLib.cat.media": "Medien & Fotos",
-
     "widgetLib.calendar.title": "Tischkalender",
     "widgetLib.calendar.desc": "Monatskalender mit rotem Kopf und Monatswechsel.",
     "widgetLib.todayDate.title": "Heute-Karte",
@@ -482,6 +459,8 @@
     "widgetLib.nowPlaying.title": "Aktuelle Medien",
     "widgetLib.nowPlaying.desc": "Musik-Widget in Albumfarbe mit Wiedergabetasten.",
     "widgetLib.photoFrame.title": "Bilderrahmen",
-    "widgetLib.photoFrame.desc": "Zeigt gewählte Fotos oder Diashow aus einem Ordner."
+    "widgetLib.photoFrame.desc": "Zeigt gewählte Fotos oder Diashow aus einem Ordner.",
+    "widgetLib.desktopFull": "Kein freier Platz mehr auf dem Desktop für dieses Widget",
+    "desktop.overflowMore": "+{0} weitere"
   }
 }

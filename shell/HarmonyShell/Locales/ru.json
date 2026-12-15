@@ -20,7 +20,6 @@
     "common.window": "Окно",
     "common.windowsCount": "{0} окон",
     "common.cancel": "Отмена",
-
     "system.noInternet": "Нет интернета",
     "system.noInternetConnection": "Нет подключения к интернету",
     "system.ethernet": "Ethernet",
@@ -39,7 +38,6 @@
     "system.fileExplorer": "Проводник",
     "system.desktop": "Рабочий стол",
     "system.recycleBin": "Корзина",
-
     "topbar.ariaTop": "Верхняя системная панель",
     "topbar.ariaBottom": "Нижняя системная панель",
     "topbar.harmonySettingsTooltip": "Настройки HarmonyShell и выход",
@@ -57,7 +55,6 @@
     "topbar.controlCenterTooltip": "Центр управления",
     "topbar.controlCenterAria": "Центр управления",
     "topbar.clockAria": "{0}, {1}",
-
     "dock.ariaTop": "Верхний Dock HarmonyOS",
     "dock.ariaBottom": "Нижний Dock HarmonyOS",
     "dock.ariaNav": "Закреплённые и открытые приложения",
@@ -68,7 +65,6 @@
     "dock.unpin": "Открепить от Dock",
     "dock.pin": "Закрепить в Dock",
     "dock.closeWindow": "Закрыть окно",
-
     "desktop.view": "Вид",
     "desktop.showIcons": "Отображать значки рабочего стола",
     "desktop.showWidgets": "Отображать виджеты рабочего стола",
@@ -93,7 +89,6 @@
     "desktop.emptyRecycleBin": "Очистить корзину",
     "desktop.displaySettings": "Параметры экрана",
     "desktop.personalize": "Персонализация",
-
     "widgets.calendarAria": "Виджет календаря",
     "widgets.weatherAria": "Виджет погоды",
     "widgets.systemNotesAria": "Виджет системы и заметок",
@@ -111,7 +106,6 @@
     "widgets.weatherShowers": "Ливень",
     "widgets.weatherStorm": "Гроза",
     "widgets.weatherHighLow": "Макс:{0}°  Мин:{1}°",
-
     "flyout.controlCenter": "Центр управления",
     "flyout.bluetooth": "Bluetooth",
     "flyout.nightLight": "Ночной свет",
@@ -169,7 +163,6 @@
     "flyout.searchItemTaskManager": "Диспетчер задач",
     "flyout.searchItemNotepad": "Блокнот",
     "flyout.searchItemCalculator": "Калькулятор",
-
     "tray.title": "Системный трей",
     "tray.empty": "Фоновые приложения в трее не найдены.",
     "tray.rightClickHint": "ПКМ: меню приложения",
@@ -179,7 +172,6 @@
     "tray.toggleLayout": "Переключить режим (Обычный / Обратный)",
     "tray.harmonySettings": "Настройки HarmonyShell...",
     "tray.exitRestore": "Выход (вернуть панель и значки)",
-
     "menu.harmonySettings": "Настройки HarmonyShell...",
     "menu.layoutMode": "Режим расположения",
     "menu.layoutInvertedBadge": "Обратный (Dock сверху)",
@@ -203,14 +195,12 @@
     "menu.dockIntelliHide": "Умное скрытие",
     "menu.dockAutoHide": "Автоскрытие",
     "menu.dockAlways": "Всегда виден",
-
     "settings.title": "Настройки HarmonyShell",
     "settings.sidebarStatus": "HarmonyShell v1.0 • Активно",
     "settings.tab.general": "Общие и автозапуск",
     "settings.tab.appearance": "Внешний вид",
     "settings.tab.dockDesktop": "Dock и рабочий стол",
     "settings.tab.about": "О программе",
-
     "settings.general.subtitle": "Язык интерфейса, автозапуск Windows, панель задач и экстренное восстановление.",
     "settings.lang.title": "Язык интерфейса",
     "settings.lang.subtitle": "Автоматически определяет язык Windows или позволяет выбрать любой JSON-пакет.",
@@ -234,7 +224,6 @@
     "settings.recovery.restoreBtn": "Восстановить оболочку Windows",
     "settings.recovery.restoreToast": "Панель задач и значки Windows восстановлены.",
     "settings.recovery.exitBtn": "Выйти из HarmonyShell",
-
     "settings.appearance.subtitle": "Расположение панелей, прозрачность и стиль значков Dock. Применяется мгновенно.",
     "settings.layout.section": "Режим расположения",
     "settings.layout.standardTitle": "Обычный режим",
@@ -256,7 +245,6 @@
     "settings.monitor.primaryBadge": "Основной",
     "settings.monitor.displayN": "Экран {0}",
     "settings.monitor.windowsDisplayBtn": "Параметры экрана Windows",
-
     "settings.dockDesktop.subtitle": "Поведение Dock, значки рабочего стола, виджеты и сортировка.",
     "settings.dockMode.section": "Поведение Dock",
     "settings.dockMode.intelliTitle": "Умное скрытие (IntelliHide)",
@@ -280,7 +268,6 @@
     "settings.desktop.sortNameToast": "Отсортировано по имени.",
     "settings.desktop.sortKindToast": "Отсортировано по типу.",
     "settings.desktop.sortDateToast": "Отсортировано по дате.",
-
     "settings.about.subtitle": "Потребление ресурсов, папки настроек и диагностика.",
     "settings.about.heroSub": "Версия 1.0  •  {0}  •  Нативный WPF + WebView2",
     "settings.about.liveSection": "Текущее состояние",
@@ -299,7 +286,6 @@
     "settings.about.openLogBtn": "Открыть журнал (harmony.log)",
     "settings.about.restartBtn": "Перезапустить",
     "settings.about.exitBtn": "Выход",
-
     "hud.volume": "Громкость",
     "hud.muted": "Без звука",
     "hud.brightness": "Яркость",
@@ -323,7 +309,6 @@
     "hud.filesCount": "Объектов: {0}",
     "hud.capsOn": "Caps Lock Вкл",
     "hud.capsOff": "Caps Lock Выкл",
-
     "settings.hud.section": "Живой HUD Dynamic Island",
     "settings.hud.masterTitle": "Системные уведомления Dynamic Island",
     "settings.hud.masterDesc": "Показывает анимированные уведомления в Dynamic Island при системных событиях.",
@@ -335,11 +320,9 @@
     "settings.hud.clipboardDesc": "Краткое подтверждение и миниатюра при копировании снимков, файлов или текста.",
     "settings.hud.capsTitle": "Индикатор Caps Lock",
     "settings.hud.capsDesc": "Короткий анимированный значок при переключении Caps Lock.",
-
     "download.downloading": "Загрузка",
     "download.complete": "Загрузка завершена",
     "download.openFolder": "Папка",
-
     "timer.quickTitle": "Быстрый таймер",
     "timer.title": "Таймер",
     "timer.paused": "Пауза",
@@ -350,13 +333,11 @@
     "timer.addOneMin": "+1 мин",
     "timer.cancel": "Отмена",
     "timer.dismiss": "Закрыть",
-
     "settings.live.section": "Живые события Dynamic Island",
     "settings.live.downloadsTitle": "Отслеживание загрузок",
     "settings.live.downloadsDesc": "Показывает активные загрузки браузера и уведомления о завершении в Dynamic Island.",
     "settings.live.timerTitle": "Быстрый таймер и Помодоро",
     "settings.live.timerDesc": "Включает живой таймер обратного отсчёта из панели часов и календаря.",
-
     "widgets.prevMonth": "Предыдущий месяц",
     "widgets.nextMonth": "Следующий месяц",
     "widgets.clockAria": "Виджет часов",
@@ -377,7 +358,6 @@
     "widgets.photoFolderBtn": "Папка",
     "widgets.photoClearBtn": "Очистить фото",
     "widgets.photoEmpty": "Выбрать фото или папку",
-
     "settings.widgets.section": "Виджеты рабочего стола",
     "settings.widgets.calendarTitle": "Календарь",
     "settings.widgets.calendarDesc": "Показывает текущий месяц со стрелками быстрого перехода.",
@@ -407,7 +387,6 @@
     "settings.widgets.libraryTitle": "Библиотека виджетов ({0}/{1} актив.)",
     "settings.widgets.libraryDesc": "Выберите любые из 24 ярких и матовых виджетов для рабочего стола.",
     "settings.widgets.openLibraryBtn": "Открыть библиотеку",
-
     "desktop.widgetLibrary": "Библиотека виджетов...",
     "widgets.worldClockTap": "Нажмите для смены",
     "widgets.daysLeft": "Осталось {0} д",
@@ -420,7 +399,6 @@
     "widgets.habit2": "Вода 2Л",
     "widgets.habit3": "Прогулка",
     "widgets.nowPlayingEmpty": "Ничего не играет",
-
     "widgetLib.modalTitle": "Библиотека виджетов",
     "widgetLib.searchPlaceholder": "Поиск виджетов...",
     "widgetLib.resetBtn": "Сбросить позиции",
@@ -434,7 +412,6 @@
     "widgetLib.cat.system": "Система",
     "widgetLib.cat.productivity": "Продуктивность",
     "widgetLib.cat.media": "Медиа и фото",
-
     "widgetLib.calendar.title": "Календарь",
     "widgetLib.calendar.desc": "Настольный календарь с красной шапкой и стрелками.",
     "widgetLib.todayDate.title": "Дата сегодня",
@@ -482,6 +459,8 @@
     "widgetLib.nowPlaying.title": "Сейчас играет",
     "widgetLib.nowPlaying.desc": "Карточка плеера в цветах обложки с кнопками.",
     "widgetLib.photoFrame.title": "Фоторамка",
-    "widgetLib.photoFrame.desc": "Показывает выбранные фото или папку с картинками."
+    "widgetLib.photoFrame.desc": "Показывает выбранные фото или папку с картинками.",
+    "widgetLib.desktopFull": "На рабочем столе нет свободного места для этого виджета",
+    "desktop.overflowMore": "+{0} ещё"
   }
 }

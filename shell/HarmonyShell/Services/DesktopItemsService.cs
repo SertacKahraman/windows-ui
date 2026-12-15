@@ -123,9 +123,14 @@ internal sealed class DesktopItemsService : IDisposable
         });
     }
 
-    public void RefreshNow()
+    public void RefreshNow(bool clearIconCache = false)
     {
         if (_disposed) return;
+
+        if (clearIconCache)
+        {
+            _iconCache.Clear();
+        }
 
         var rawList = new List<DesktopItemDto>();
         ScanDirectory(_userDesktopDir, isPublic: false, rawList);

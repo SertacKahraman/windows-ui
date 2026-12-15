@@ -1,11 +1,14 @@
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { FileText } from 'lucide-react';
+import { ChevronUp, FileText, Layers } from 'lucide-react';
 import { harmonyBridge } from '../../bridge/harmonyBridge';
-import type { DesktopItem } from '../../bridge/types';
+import type { DesktopItem, UiLocaleBundle } from '../../bridge/types';
+import { tr } from '../../i18n/i18n';
 
 export const DESKTOP_CELL_W = 92;
 export const DESKTOP_CELL_H = 98;
+export const DESKTOP_DOCK_ZONE_H = 64;
 export const DESKTOP_MARGIN_X = 18;
+export const DESKTOP_MARGIN_Y = 18;
 export const DESKTOP_MARGIN_TOP_STD = 18;
 export const DESKTOP_MARGIN_BOTTOM_STD = 72;
 export const DESKTOP_MARGIN_TOP_INV = 64;
@@ -13,24 +16,172 @@ export const DESKTOP_MARGIN_BOTTOM_INV = 18;
 
 const DRAG_THRESHOLD_PX = 5;
 
+export interface BlockedRect {
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+}
+
 interface DesktopIconGridProps {
   items: DesktopItem[];
   inverted: boolean;
   selectedIds: string[];
   renamingId: string | null;
   marqueeRect: { left: number; top: number; right: number; bottom: number } | null;
+  blockedRects?: BlockedRect[];
+  refreshing?: boolean;
+  locale?: UiLocaleBundle;
   onSelectionChange: (ids: string[]) => void;
   onStartRename: (id: string) => void;
   onFinishRename: () => void;
   onOpenItemMenu: (item: DesktopItem, x: number, y: number) => void;
 }
 
-interface PlacedDesktopItem {
+export interface PlacedDesktopItem {
   item: DesktopItem;
   col: number;
   row: number;
   left: number;
   top: number;
+}
+
+export interface DesktopIconLayoutResult {
+  placed: PlacedDesktopItem[];
+  overflow: DesktopItem[];
+  blockedCells: Set<string>;
+}
+
+export function computeDesktopGridMetrics(
+  viewportW: number,
+  viewportH: number,
+  inverted: boolean
+) {
+  const usableTop = inverted ? DESKTOP_DOCK_ZONE_H : 0;
+  const usableBottom = viewportH - (inverted ? 0 : DESKTOP_DOCK_ZONE_H);
+  const usableH = Math.max(DESKTOP_CELL_H, usableBottom - usableTop);
+
+  const maxCols = Math.max(
+    1,
+    Math.floor((viewportW - DESKTOP_MARGIN_X * 2) / DESKTOP_CELL_W)
+  );
+  const maxRows = Math.max(
+    1,
+    Math.floor((usableH - DESKTOP_MARGIN_Y * 2) / DESKTOP_CELL_H)
+  );
+  const edgeMarginX = Math.max(
+    DESKTOP_MARGIN_X,
+    Math.floor((viewportW - maxCols * DESKTOP_CELL_W) / 2)
+  );
+  const edgeMarginY = Math.max(
+    DESKTOP_MARGIN_Y,
+    Math.floor((usableH - maxRows * DESKTOP_CELL_H) / 2)
+  );
+  const marginTop = usableTop + edgeMarginY;
+  return { maxCols, maxRows, edgeMarginX, edgeMarginY, marginTop, marginBottom: edgeMarginY };
+}
+
+export function computeDesktopIconLayout(
+  items: DesktopItem[],
+  viewportW: number,
+  viewportH: number,
+  inverted: boolean,
+  blockedRects: BlockedRect[] = []
+): DesktopIconLayoutResult {
+  const { maxCols, maxRows, edgeMarginX, marginTop } = computeDesktopGridMetrics(
+    viewportW,
+    viewportH,
+    inverted
+  );
+
+  // Mark every cell intersected by an active widget (with 8px padding) as blocked
+  const blockedCells = new Set<string>();
+  if (blockedRects.length > 0) {
+    const pad = 8;
+    for (let c = 0; c < maxCols; c++) {
+      const cellLeft = viewportW - edgeMarginX - (c + 1) * DESKTOP_CELL_W;
+      const cellRight = cellLeft + DESKTOP_CELL_W;
+      for (let r = 0; r < maxRows; r++) {
+        const cellTop = marginTop + r * DESKTOP_CELL_H;
+        const cellBottom = cellTop + DESKTOP_CELL_H;
+        for (const rect of blockedRects) {
+          if (
+            cellLeft < rect.x + rect.width + pad &&
+            cellRight > rect.x - pad &&
+            cellTop < rect.y + rect.height + pad &&
+            cellBottom > rect.y - pad
+          ) {
+            blockedCells.add(`${c}:${r}`);
+            break;
+          }
+        }
+      }
+    }
+  }
+
+  const occupied = new Set<string>();
+  const map = new Map<string, { col: number; row: number }>();
+
+  // 1. Honor persisted positions strictly when unoccupied and not covered by a widget
+  for (const item of items) {
+    if (item.col != null && item.row != null) {
+      const c = Math.max(0, Math.min(maxCols - 1, item.col));
+      const r = Math.max(0, Math.min(maxRows - 1, item.row));
+      const key = `${c}:${r}`;
+      if (!occupied.has(key) && !blockedCells.has(key)) {
+        occupied.add(key);
+        map.set(item.id, { col: c, row: r });
+      }
+    }
+  }
+
+  // 2. Reflow unplaced or widget-displaced items into free non-blocked cells top-right downward;
+  // if the entire desktop is filled, collect overflow cleanly instead of stacking icons on top of each other.
+  const placed: PlacedDesktopItem[] = [];
+  const overflow: DesktopItem[] = [];
+
+  for (const item of items) {
+    let slot = map.get(item.id);
+    if (!slot) {
+      let found: { col: number; row: number } | undefined;
+      for (let c = 0; c < maxCols && !found; c++) {
+        for (let r = 0; r < maxRows; r++) {
+          const key = `${c}:${r}`;
+          if (!occupied.has(key) && !blockedCells.has(key)) {
+            found = { col: c, row: r };
+            occupied.add(key);
+            break;
+          }
+        }
+      }
+      if (!found) {
+        overflow.push(item);
+        continue;
+      }
+      slot = found;
+      map.set(item.id, slot);
+    }
+
+    placed.push({
+      item,
+      col: slot.col,
+      row: slot.row,
+      left: viewportW - edgeMarginX - (slot.col + 1) * DESKTOP_CELL_W,
+      top: marginTop + slot.row * DESKTOP_CELL_H,
+    });
+  }
+
+  return { placed, overflow, blockedCells };
+}
+
+export function computePlacedDesktopItems(
+  items: DesktopItem[],
+  viewportW: number,
+  viewportH: number,
+  inverted: boolean,
+  blockedRects: BlockedRect[] = []
+): PlacedDesktopItem[] {
+  return computeDesktopIconLayout(items, viewportW, viewportH, inverted, blockedRects).placed;
 }
 
 interface DragGroupMember {
@@ -113,6 +264,9 @@ export const DesktopIconGrid = memo(function DesktopIconGrid({
   selectedIds,
   renamingId,
   marqueeRect,
+  blockedRects = [],
+  refreshing = false,
+  locale,
   onSelectionChange,
   onStartRename,
   onFinishRename,
@@ -126,14 +280,12 @@ export const DesktopIconGrid = memo(function DesktopIconGrid({
   const [renameDraft, setRenameDraft] = useState('');
   const [dragVisual, setDragVisual] = useState<DragRenderSnapshot | null>(null);
   const [outboundDragIds, setOutboundDragIds] = useState<Set<string>>(() => new Set());
+  const [overflowOpen, setOverflowOpen] = useState(false);
 
   const dragRef = useRef<ActiveDragSession | null>(null);
   const rafRef = useRef<number | null>(null);
   const renameInputRef = useRef<HTMLInputElement>(null);
   const lastReportedGridRef = useRef<string>('');
-
-  const marginTop = inverted ? DESKTOP_MARGIN_TOP_INV : DESKTOP_MARGIN_TOP_STD;
-  const marginBottom = inverted ? DESKTOP_MARGIN_BOTTOM_INV : DESKTOP_MARGIN_BOTTOM_STD;
 
   // Keep viewport strictly synced via ResizeObserver + window resize
   useEffect(() => {
@@ -154,13 +306,9 @@ export const DesktopIconGrid = memo(function DesktopIconGrid({
     };
   }, []);
 
-  const maxCols = Math.max(
-    1,
-    Math.floor((viewport.w - DESKTOP_MARGIN_X * 2) / DESKTOP_CELL_W)
-  );
-  const maxRows = Math.max(
-    1,
-    Math.floor((viewport.h - marginTop - marginBottom) / DESKTOP_CELL_H)
+  const { maxCols, maxRows, edgeMarginX, marginTop } = useMemo(
+    () => computeDesktopGridMetrics(viewport.w, viewport.h, inverted),
+    [viewport.w, viewport.h, inverted]
   );
 
   // Inform C# DesktopItemsService of live grid dimensions so sort & auto-placement match pixel-for-pixel
@@ -173,54 +321,25 @@ export const DesktopIconGrid = memo(function DesktopIconGrid({
 
   const slotToPixel = useCallback(
     (col: number, row: number) => ({
-      left: viewport.w - DESKTOP_MARGIN_X - (col + 1) * DESKTOP_CELL_W,
+      left: viewport.w - edgeMarginX - (col + 1) * DESKTOP_CELL_W,
       top: marginTop + row * DESKTOP_CELL_H,
     }),
-    [viewport.w, marginTop]
+    [viewport.w, edgeMarginX, marginTop]
   );
 
-  // Deterministic collision-free slot map (col=0 is rightmost column, row=0 is top row)
-  const placedItems = useMemo<PlacedDesktopItem[]>(() => {
-    const occupied = new Set<string>();
-    const map = new Map<string, { col: number; row: number }>();
+  // Deterministic collision-free slot map + widget avoidance + overflow stack
+  const {
+    placed: placedItems,
+    overflow: overflowItems,
+    blockedCells,
+  } = useMemo(
+    () => computeDesktopIconLayout(items, viewport.w, viewport.h, inverted, blockedRects),
+    [items, viewport.w, viewport.h, inverted, blockedRects]
+  );
 
-    // 1. Honor persisted positions strictly without overlapping
-    for (const item of items) {
-      if (item.col != null && item.row != null) {
-        const c = Math.max(0, Math.min(maxCols - 1, item.col));
-        const r = Math.max(0, Math.min(maxRows - 1, item.row));
-        const key = `${c}:${r}`;
-        if (!occupied.has(key)) {
-          occupied.add(key);
-          map.set(item.id, { col: c, row: r });
-        }
-      }
-    }
-
-    // 2. Auto-place any unplaced items into the first free slot top-right downward
-    let curCol = 0;
-    let curRow = 0;
-    for (const item of items) {
-      if (map.has(item.id)) continue;
-      let guard = 0;
-      while (occupied.has(`${curCol}:${curRow}`) && guard < maxCols * maxRows) {
-        curRow += 1;
-        if (curRow >= maxRows) {
-          curRow = 0;
-          curCol = (curCol + 1) % maxCols;
-        }
-        guard += 1;
-      }
-      occupied.add(`${curCol}:${curRow}`);
-      map.set(item.id, { col: curCol, row: curRow });
-    }
-
-    return items.map((item) => {
-      const slot = map.get(item.id) ?? { col: 0, row: 0 };
-      const { left, top } = slotToPixel(slot.col, slot.row);
-      return { item, col: slot.col, row: slot.row, left, top };
-    });
-  }, [items, maxCols, maxRows, slotToPixel]);
+  useEffect(() => {
+    if (overflowItems.length === 0 && overflowOpen) setOverflowOpen(false);
+  }, [overflowItems.length, overflowOpen]);
 
   // Live marquee rubber-band box selection sync
   useEffect(() => {
@@ -341,7 +460,7 @@ export const DesktopIconGrid = memo(function DesktopIconGrid({
       const anchorCenterY = anchor.originTop + dy + DESKTOP_CELL_H / 2;
 
       const rawTargetCol = Math.floor(
-        (viewport.w - DESKTOP_MARGIN_X - anchorCenterX) / DESKTOP_CELL_W
+        (viewport.w - edgeMarginX - anchorCenterX) / DESKTOP_CELL_W
       );
       const rawTargetRow = Math.floor((anchorCenterY - marginTop) / DESKTOP_CELL_H);
 
@@ -375,7 +494,7 @@ export const DesktopIconGrid = memo(function DesktopIconGrid({
       const hasDroppableFile = session.members.some((m) => m.item.kind !== 'recycle-bin');
       if (hasDroppableFile) {
         const ptrCol = Math.floor(
-          (viewport.w - DESKTOP_MARGIN_X - session.pointerX) / DESKTOP_CELL_W
+          (viewport.w - edgeMarginX - session.pointerX) / DESKTOP_CELL_W
         );
         const ptrRow = Math.floor((session.pointerY - marginTop) / DESKTOP_CELL_H);
         if (ptrCol >= 0 && ptrCol < maxCols && ptrRow >= 0 && ptrRow < maxRows) {
@@ -399,8 +518,31 @@ export const DesktopIconGrid = memo(function DesktopIconGrid({
 
       const swappedStaticIds = new Set<string>();
       const targets = session.members.map((m) => {
-        const col = Math.max(0, Math.min(maxCols - 1, m.fromCol + dCol));
-        const row = Math.max(0, Math.min(maxRows - 1, m.fromRow + dRow));
+        let col = Math.max(0, Math.min(maxCols - 1, m.fromCol + dCol));
+        let row = Math.max(0, Math.min(maxRows - 1, m.fromRow + dRow));
+
+        // Never drop an icon underneath an active widget: redirect to nearest unblocked cell
+        if (blockedCells.has(`${col}:${row}`)) {
+          let bestCol = col;
+          let bestRow = row;
+          let bestScore = Number.POSITIVE_INFINITY;
+          for (let c = 0; c < maxCols; c++) {
+            for (let r = 0; r < maxRows; r++) {
+              const key = `${c}:${r}`;
+              if (blockedCells.has(key)) continue;
+              const occupiedPenalty = staticSlotMap.has(key) ? 0.5 : 0;
+              const score = Math.hypot(c - col, r - row) + occupiedPenalty;
+              if (score < bestScore) {
+                bestScore = score;
+                bestCol = c;
+                bestRow = r;
+              }
+            }
+          }
+          col = bestCol;
+          row = bestRow;
+        }
+
         const occupant = staticSlotMap.get(`${col}:${row}`);
         if (occupant) swappedStaticIds.add(occupant.item.id);
         const { left, top } = slotToPixel(col, row);
@@ -417,7 +559,7 @@ export const DesktopIconGrid = memo(function DesktopIconGrid({
 
       return { dCol, dRow, memberIds, targets, swappedStaticIds, dropTargetItem: null };
     },
-    [viewport.w, marginTop, maxCols, maxRows, placedItems, slotToPixel]
+    [viewport.w, edgeMarginX, marginTop, maxCols, maxRows, placedItems, blockedCells, slotToPixel]
   );
 
   // Cancel active drag cleanly on blur OR hand off seamlessly to native Windows OLE DoDragDrop
@@ -603,7 +745,12 @@ export const DesktopIconGrid = memo(function DesktopIconGrid({
   const selectedSet = useMemo(() => new Set(selectedIds), [selectedIds]);
 
   return (
-    <div ref={containerRef} className="pointer-events-none absolute inset-0 z-10">
+    <div
+      ref={containerRef}
+      className={`pointer-events-none absolute inset-0 z-10 ${
+        refreshing ? 'desktop-refresh-blink' : ''
+      }`}
+    >
       {/* Live Frosted Drop-Slot Ghosts (shows exact landing cell & swap feedback before release) */}
       {dragVisual?.targets.map((target) => (
         <div
@@ -801,6 +948,69 @@ export const DesktopIconGrid = memo(function DesktopIconGrid({
           </div>
         );
       })}
+
+      {/* Bottom-Right Overflow Stack Pill (+N) shown only when every free desktop cell is filled */}
+      {overflowItems.length > 0 && (
+        <div
+          onPointerDown={(e) => e.stopPropagation()}
+          onContextMenu={(e) => e.stopPropagation()}
+          className={`pointer-events-auto absolute right-5 z-30 flex flex-col items-end gap-2 ${
+            inverted ? 'bottom-5' : 'bottom-[74px]'
+          }`}
+        >
+          {overflowOpen && (
+            <div className="max-h-[260px] w-[228px] overflow-y-auto rounded-[16px] border border-white/14 bg-[#16171C]/94 p-1.5 text-white shadow-[0_20px_50px_rgba(0,0,0,0.58)] backdrop-blur-2xl [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-white/16">
+              {overflowItems.map((item) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  onDoubleClick={() => harmonyBridge.desktopOpen(item.path)}
+                  onContextMenu={(e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    onOpenItemMenu(item, e.clientX, e.clientY);
+                  }}
+                  className="flex w-full items-center gap-2.5 rounded-[10px] px-2 py-1.5 text-left transition-colors hover:bg-white/10"
+                >
+                  {item.iconDataUrl ? (
+                    <img
+                      src={item.iconDataUrl}
+                      alt=""
+                      draggable={false}
+                      className="h-5 w-5 shrink-0 object-contain"
+                    />
+                  ) : item.kind === 'folder' ? (
+                    <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded bg-sky-400/20 text-[10px] font-bold text-sky-300">
+                      ■
+                    </span>
+                  ) : (
+                    <FileText className="h-4 w-4 shrink-0 text-white/75" />
+                  )}
+                  <span className="truncate text-[12px] font-medium text-white/92">
+                    {item.name}
+                  </span>
+                </button>
+              ))}
+            </div>
+          )}
+
+          <button
+            type="button"
+            onClick={() => setOverflowOpen((v) => !v)}
+            className="flex items-center gap-1.5 rounded-full border border-white/14 bg-[#16171C]/92 px-3 py-1.5 text-[11.5px] font-semibold text-white/90 shadow-lg backdrop-blur-md transition-all hover:bg-[#1E2028] hover:text-white"
+          >
+            <Layers className="h-3.5 w-3.5 text-sky-300" />
+            <span>
+              {tr(locale, 'desktop.overflowMore').replace('{0}', String(overflowItems.length))}
+            </span>
+            <ChevronUp
+              className={`h-3.5 w-3.5 text-white/60 transition-transform duration-150 ${
+                overflowOpen ? 'rotate-180' : ''
+              }`}
+            />
+          </button>
+        </div>
+      )}
     </div>
   );
 });

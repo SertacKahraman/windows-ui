@@ -242,7 +242,8 @@ export interface HarmonyBridge {
       | 'celia'
       | 'calendar'
       | 'system-tray'
-      | 'tray-item',
+      | 'tray-item'
+      | 'widget-gallery',
     payload?: string,
     anchorX?: number,
     fromTop?: boolean
@@ -294,6 +295,7 @@ export interface HarmonyBridge {
   desktopReportGridMetrics(maxCols: number, maxRows: number): void;
   desktopSort(sortBy: 'name' | 'kind' | 'date'): void;
   desktopRefresh(): void;
+  onDesktopRefreshPulse(listener: () => void): () => void;
   desktopWallpaperSettings(): void;
   desktopToggleWidgets(): void;
   desktopToggleIcons(): void;

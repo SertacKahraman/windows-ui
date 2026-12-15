@@ -1,7 +1,8 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
-import { LayoutGrid, X } from 'lucide-react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { X } from 'lucide-react';
 import { harmonyBridge } from '../../bridge/harmonyBridge';
 import type {
+  DesktopItem,
   MediaSessionInfo,
   ShellSettings,
   SystemStatus,
@@ -10,6 +11,12 @@ import type {
   WidgetPosition,
 } from '../../bridge/types';
 import { tr } from '../../i18n/i18n';
+import {
+  computePlacedDesktopItems,
+  DESKTOP_CELL_H,
+  DESKTOP_CELL_W,
+  type BlockedRect,
+} from './DesktopIconGrid';
 import {
   AnalogClockWidget,
   CountdownWidget,
@@ -43,13 +50,26 @@ import {
 import { NowPlayingWidget, PhotoFrameWidget } from './widgets/MediaLifestyleWidgets';
 import {
   clampWidgetPosition,
+  computeWidgetLayout,
   DEFAULT_ACTIVE_WIDGETS,
   findOpenWidgetPosition,
-  getPresetWidgetPositions,
+  resolveSmartWidgetSnap,
   WIDGET_MAP,
+  type LayoutObstacle,
+  type SnapGuide,
   type WidgetId,
 } from './widgets/widgetRegistry';
 import { WidgetGalleryModal } from './widgets/WidgetGalleryModal';
+
+interface ActiveDragPreview {
+  id: WidgetId;
+  width: number;
+  height: number;
+  x: number;
+  y: number;
+  guides: SnapGuide[];
+  valid: boolean;
+}
 
 function DraggableWidget({
   id,
@@ -60,7 +80,10 @@ function DraggableWidget({
   boundsW,
   boundsH,
   inverted,
+  otherObstacles,
   locale,
+  onDragPreviewChange,
+  onCommitPosition,
   children,
 }: {
   id: WidgetId;
@@ -71,7 +94,10 @@ function DraggableWidget({
   boundsW: number;
   boundsH: number;
   inverted: boolean;
+  otherObstacles: LayoutObstacle[];
   locale?: UiLocaleBundle;
+  onDragPreviewChange: (preview: ActiveDragPreview | null) => void;
+  onCommitPosition: (id: WidgetId, x: number, y: number) => void;
   children: React.ReactNode;
 }) {
   const [dragOffset, setDragOffset] = useState<WidgetPosition | null>(null);
@@ -124,7 +150,7 @@ function DraggableWidget({
       st.active = true;
     }
 
-    const clamped = clampWidgetPosition(
+    const rawPos = clampWidgetPosition(
       { x: st.originX + dx, y: st.originY + dy },
       width,
       height,
@@ -132,30 +158,51 @@ function DraggableWidget({
       boundsH,
       inverted
     );
-    setDragOffset(clamped);
+    setDragOffset(rawPos);
+
+    const snap = resolveSmartWidgetSnap(
+      rawPos,
+      width,
+      height,
+      otherObstacles,
+      boundsW,
+      boundsH,
+      inverted
+    );
+    onDragPreviewChange({
+      id,
+      width,
+      height,
+      x: snap.x,
+      y: snap.y,
+      guides: snap.guides,
+      valid: snap.valid,
+    });
   };
 
   const finishDrag = (e: React.PointerEvent<HTMLDivElement>, cancelled: boolean) => {
     const st = dragRef.current;
     if (!st || st.pointerId !== e.pointerId) return;
     dragRef.current = null;
+    onDragPreviewChange(null);
 
     if (st.active && !cancelled) {
       const dx = e.clientX - st.startClientX;
       const dy = e.clientY - st.startClientY;
-      const snapped = clampWidgetPosition(
-        {
-          x: Math.round((st.originX + dx) / 8) * 8,
-          y: Math.round((st.originY + dy) / 8) * 8,
-        },
+      const snapped = resolveSmartWidgetSnap(
+        { x: st.originX + dx, y: st.originY + dy },
         width,
         height,
+        otherObstacles,
         boundsW,
         boundsH,
         inverted
       );
       setDragOffset(null);
-      harmonyBridge.widgetMove(id, snapped.x, snapped.y);
+      if (snapped.valid) {
+        onCommitPosition(id, snapped.x, snapped.y);
+        harmonyBridge.widgetMove(id, snapped.x, snapped.y);
+      }
       return;
     }
 
@@ -202,27 +249,36 @@ export function MacWidgets({
   timer,
   media,
   photoDataUrls,
+  desktopItems = [],
   inverted = false,
   locale,
   galleryOpen,
-  onOpenGallery,
   onCloseGallery,
+  onWidgetRectsChange,
 }: {
   system: SystemStatus;
   settings: ShellSettings;
   timer?: TimerState;
   media?: MediaSessionInfo;
   photoDataUrls?: string[];
+  desktopItems?: DesktopItem[];
   inverted?: boolean;
   locale?: UiLocaleBundle;
   galleryOpen: boolean;
-  onOpenGallery: () => void;
   onCloseGallery: () => void;
+  onWidgetRectsChange?: (rects: BlockedRect[]) => void;
 }) {
   const [viewport, setViewport] = useState(() => ({
     w: typeof window !== 'undefined' ? window.innerWidth : 1920,
     h: typeof window !== 'undefined' ? window.innerHeight : 1080,
   }));
+  const [activeDragPreview, setActiveDragPreview] = useState<ActiveDragPreview | null>(null);
+  const [pendingPositions, setPendingPositions] = useState<Record<string, WidgetPosition>>({});
+  const lastRectsKeyRef = useRef<string>('');
+
+  useEffect(() => {
+    setPendingPositions({});
+  }, [settings.widgetPositions]);
 
   useEffect(() => {
     const onResize = () => setViewport({ w: window.innerWidth, h: window.innerHeight });
@@ -241,24 +297,62 @@ export function MacWidgets({
   const weatherUnit = settings.weatherUnit === 'f' ? 'f' : 'c';
   const photos = photoDataUrls ?? [];
 
+  const initialIconObstacles = useMemo<LayoutObstacle[]>(
+    () =>
+      computePlacedDesktopItems(desktopItems, viewport.w, viewport.h, inverted).map((p) => ({
+        x: p.left,
+        y: p.top,
+        width: DESKTOP_CELL_W,
+        height: DESKTOP_CELL_H,
+        kind: 'icon' as const,
+      })),
+    [desktopItems, viewport.w, viewport.h, inverted]
+  );
+
   // Compute collision-free coordinates for every active widget
   const layoutList = useMemo(() => {
-    const saved = settings.widgetPositions ?? {};
-    const presets = getPresetWidgetPositions(inverted);
-    const occupied: Array<{ x: number; y: number; width: number; height: number }> = [];
-    const list: Array<{ id: WidgetId; x: number; y: number; width: number; height: number }> = [];
+    const saved = { ...(settings.widgetPositions ?? {}), ...pendingPositions };
+    return computeWidgetLayout(
+      activeWidgetIds,
+      saved,
+      viewport.w,
+      viewport.h,
+      inverted,
+      initialIconObstacles
+    );
+  }, [activeWidgetIds, settings.widgetPositions, pendingPositions, inverted, viewport.w, viewport.h, initialIconObstacles]);
 
-    for (const id of activeWidgetIds) {
-      const meta = WIDGET_MAP[id];
-      const rawPos = saved[id] ?? presets[id];
-      const pos = rawPos
-        ? clampWidgetPosition(rawPos, meta.width, meta.height, viewport.w, viewport.h, inverted)
-        : findOpenWidgetPosition(id, occupied, viewport.w, viewport.h, inverted);
-      occupied.push({ x: pos.x, y: pos.y, width: meta.width, height: meta.height });
-      list.push({ id, x: pos.x, y: pos.y, width: meta.width, height: meta.height });
-    }
-    return list;
-  }, [activeWidgetIds, settings.widgetPositions, inverted, viewport.w, viewport.h]);
+  // Live on-screen icon positions AFTER reflowing around active widgets
+  const iconObstacles = useMemo<LayoutObstacle[]>(
+    () =>
+      computePlacedDesktopItems(desktopItems, viewport.w, viewport.h, inverted, layoutList).map((p) => ({
+        x: p.left,
+        y: p.top,
+        width: DESKTOP_CELL_W,
+        height: DESKTOP_CELL_H,
+        kind: 'icon' as const,
+      })),
+    [desktopItems, viewport.w, viewport.h, inverted, layoutList]
+  );
+
+  // Notify DesktopSurface whenever active widget bounding boxes change so icons reflow cleanly
+  useEffect(() => {
+    if (!onWidgetRectsChange) return;
+    const key = layoutList.map((r) => `${r.id}:${r.x},${r.y},${r.width},${r.height}`).join('|');
+    if (key === lastRectsKeyRef.current) return;
+    lastRectsKeyRef.current = key;
+    onWidgetRectsChange(layoutList.map(({ x, y, width, height }) => ({ x, y, width, height })));
+  }, [layoutList, onWidgetRectsChange]);
+
+  const canFitWidget = useCallback(
+    (id: WidgetId) =>
+      findOpenWidgetPosition(id, layoutList, viewport.w, viewport.h, inverted, iconObstacles) !== null,
+    [layoutList, viewport.w, viewport.h, inverted, iconObstacles]
+  );
+
+  const handleCommitPosition = (id: WidgetId, x: number, y: number) => {
+    setPendingPositions((prev) => ({ ...prev, [id]: { x, y } }));
+  };
 
   const renderWidgetBody = (id: WidgetId) => {
     switch (id) {
@@ -319,42 +413,90 @@ export function MacWidgets({
         aria-label={tr(locale, 'widgets.asideAria')}
         className="pointer-events-none fixed inset-0 z-10 overflow-hidden"
       >
-        {layoutList.map((item) => (
-          <DraggableWidget
-            key={item.id}
-            id={item.id}
-            width={item.width}
-            height={item.height}
-            x={item.x}
-            y={item.y}
-            boundsW={viewport.w}
-            boundsH={viewport.h}
-            inverted={inverted}
-            locale={locale}
-          >
-            {renderWidgetBody(item.id)}
-          </DraggableWidget>
-        ))}
+        {/* Live Magnetic Snap Landing Silhouette & Hairline Alignment Guides */}
+        {activeDragPreview && (
+          <>
+            <div
+              aria-hidden="true"
+              style={{
+                transform: `translate3d(${activeDragPreview.x}px, ${activeDragPreview.y}px, 0)`,
+                width: activeDragPreview.width,
+                height: activeDragPreview.height,
+              }}
+              className={`pointer-events-none absolute top-0 left-0 z-5 rounded-[26px] border border-dashed backdrop-blur-xs transition-transform duration-100 ease-out ${
+                activeDragPreview.valid
+                  ? 'border-white/45 bg-white/10 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.22),0_12px_28px_rgba(0,0,0,0.22)]'
+                  : 'border-rose-400/75 bg-rose-500/14 shadow-[inset_0_0_0_1px_rgba(251,113,133,0.32),0_12px_28px_rgba(0,0,0,0.28)]'
+              }`}
+            />
+            {activeDragPreview.guides.map((g, idx) =>
+              g.axis === 'x' ? (
+                <div
+                  key={`gx-${idx}-${g.pos}`}
+                  aria-hidden="true"
+                  style={{
+                    transform: `translate3d(${g.pos}px, ${g.start}px, 0)`,
+                    height: Math.max(1, g.end - g.start),
+                  }}
+                  className="pointer-events-none absolute top-0 left-0 z-20 w-[1px] bg-white/55 shadow-[0_0_6px_rgba(255,255,255,0.45)]"
+                />
+              ) : (
+                <div
+                  key={`gy-${idx}-${g.pos}`}
+                  aria-hidden="true"
+                  style={{
+                    transform: `translate3d(${g.start}px, ${g.pos}px, 0)`,
+                    width: Math.max(1, g.end - g.start),
+                  }}
+                  className="pointer-events-none absolute top-0 left-0 z-20 h-[1px] bg-white/55 shadow-[0_0_6px_rgba(255,255,255,0.45)]"
+                />
+              )
+            )}
+          </>
+        )}
 
-        {/* Discreet 1-click "+ Widget" gallery trigger tucked in bottom-left */}
-        <button
-          type="button"
-          onClick={onOpenGallery}
-          onPointerDown={(e) => e.stopPropagation()}
-          onContextMenu={(e) => e.stopPropagation()}
-          className={`pointer-events-auto absolute left-5 z-20 flex items-center gap-1.5 rounded-full border border-white/12 bg-[#16171C]/90 px-3 py-1.5 text-[11.5px] font-semibold text-white/85 opacity-50 shadow-lg transition-all hover:opacity-100 hover:bg-[#1E2028] ${
-            inverted ? 'bottom-5' : 'bottom-[74px]'
-          }`}
-        >
-          <LayoutGrid className="h-3.5 w-3.5 text-[#FF9F0A]" />
-          <span>{tr(locale, 'widgetLib.openPill')}</span>
-        </button>
+        {layoutList.map((item) => {
+          const otherObstacles: LayoutObstacle[] = [
+            ...layoutList
+              .filter((other) => other.id !== item.id)
+              .map((other) => ({
+                x: other.x,
+                y: other.y,
+                width: other.width,
+                height: other.height,
+                kind: 'widget' as const,
+              })),
+            ...iconObstacles,
+          ];
+
+          return (
+            <DraggableWidget
+              key={item.id}
+              id={item.id}
+              width={item.width}
+              height={item.height}
+              x={item.x}
+              y={item.y}
+              boundsW={viewport.w}
+              boundsH={viewport.h}
+              inverted={inverted}
+              otherObstacles={otherObstacles}
+              locale={locale}
+              onDragPreviewChange={setActiveDragPreview}
+              onCommitPosition={handleCommitPosition}
+            >
+              {renderWidgetBody(item.id)}
+            </DraggableWidget>
+          );
+        })}
+
       </aside>
 
       <WidgetGalleryModal
         open={galleryOpen}
         activeIds={activeWidgetIds}
         locale={locale}
+        canFitWidget={canFitWidget}
         renderWidgetPreview={renderWidgetBody}
         onClose={onCloseGallery}
       />

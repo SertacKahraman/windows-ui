@@ -20,7 +20,6 @@
     "common.window": "窗口",
     "common.windowsCount": "{0} 个窗口",
     "common.cancel": "取消",
-
     "system.noInternet": "无网络",
     "system.noInternetConnection": "无网络连接",
     "system.ethernet": "以太网",
@@ -39,7 +38,6 @@
     "system.fileExplorer": "文件资源管理器",
     "system.desktop": "桌面",
     "system.recycleBin": "回收站",
-
     "topbar.ariaTop": "顶部系统栏",
     "topbar.ariaBottom": "底部系统栏",
     "topbar.harmonySettingsTooltip": "HarmonyShell 设置与退出",
@@ -57,7 +55,6 @@
     "topbar.controlCenterTooltip": "控制中心",
     "topbar.controlCenterAria": "控制中心",
     "topbar.clockAria": "{0} {1}",
-
     "dock.ariaTop": "HarmonyOS 顶部程序坞",
     "dock.ariaBottom": "HarmonyOS 底部程序坞",
     "dock.ariaNav": "固定与运行中的应用",
@@ -68,7 +65,6 @@
     "dock.unpin": "从程序坞取消固定",
     "dock.pin": "固定到程序坞",
     "dock.closeWindow": "关闭窗口",
-
     "desktop.view": "查看",
     "desktop.showIcons": "显示桌面图标",
     "desktop.showWidgets": "显示桌面小组件",
@@ -93,7 +89,6 @@
     "desktop.emptyRecycleBin": "清空回收站",
     "desktop.displaySettings": "显示设置",
     "desktop.personalize": "个性化",
-
     "widgets.calendarAria": "日历小组件",
     "widgets.weatherAria": "天气小组件",
     "widgets.systemNotesAria": "系统与便签小组件",
@@ -111,7 +106,6 @@
     "widgets.weatherShowers": "阵雨",
     "widgets.weatherStorm": "雷暴",
     "widgets.weatherHighLow": "高:{0}°  低:{1}°",
-
     "flyout.controlCenter": "控制中心",
     "flyout.bluetooth": "蓝牙",
     "flyout.nightLight": "夜间模式",
@@ -169,7 +163,6 @@
     "flyout.searchItemTaskManager": "任务管理器",
     "flyout.searchItemNotepad": "记事本",
     "flyout.searchItemCalculator": "计算器",
-
     "tray.title": "系统托盘",
     "tray.empty": "未检测到后台系统托盘应用。",
     "tray.rightClickHint": "右键：应用菜单",
@@ -179,7 +172,6 @@
     "tray.toggleLayout": "切换布局模式（标准 / 反转）",
     "tray.harmonySettings": "HarmonyShell 设置...",
     "tray.exitRestore": "退出（恢复任务栏和图标）",
-
     "menu.harmonySettings": "HarmonyShell 设置...",
     "menu.layoutMode": "布局模式",
     "menu.layoutInvertedBadge": "反转（程序坞置顶）",
@@ -203,14 +195,12 @@
     "menu.dockIntelliHide": "智能隐藏",
     "menu.dockAutoHide": "自动隐藏",
     "menu.dockAlways": "始终显示",
-
     "settings.title": "HarmonyShell 设置",
     "settings.sidebarStatus": "HarmonyShell v1.0 • 运行中",
     "settings.tab.general": "常规与启动",
     "settings.tab.appearance": "外观与布局",
     "settings.tab.dockDesktop": "程序坞与桌面",
     "settings.tab.about": "关于与诊断",
-
     "settings.general.subtitle": "语言选择、开机自启、任务栏管理与紧急恢复。",
     "settings.lang.title": "显示语言",
     "settings.lang.subtitle": "自动跟随 Windows 语言，或选择任意已安装的 JSON 语言包。",
@@ -234,7 +224,6 @@
     "settings.recovery.restoreBtn": "恢复 Windows 外壳",
     "settings.recovery.restoreToast": "已恢复 Windows 任务栏和原生桌面图标。",
     "settings.recovery.exitBtn": "退出 HarmonyShell",
-
     "settings.appearance.subtitle": "布局方向、透明表面与程序坞图标样式，所有更改即时生效。",
     "settings.layout.section": "布局模式",
     "settings.layout.standardTitle": "标准模式",
@@ -256,7 +245,6 @@
     "settings.monitor.primaryBadge": "主屏幕",
     "settings.monitor.displayN": "显示器 {0}",
     "settings.monitor.windowsDisplayBtn": "Windows 显示设置",
-
     "settings.dockDesktop.subtitle": "程序坞显示行为、桌面图标、小组件与排序。",
     "settings.dockMode.section": "程序坞行为",
     "settings.dockMode.intelliTitle": "智能隐藏 (IntelliHide)",
@@ -280,7 +268,6 @@
     "settings.desktop.sortNameToast": "已按名称排序。",
     "settings.desktop.sortKindToast": "已按类型排序。",
     "settings.desktop.sortDateToast": "已按修改日期排序。",
-
     "settings.about.subtitle": "实时资源占用、配置目录与维护快捷操作。",
     "settings.about.heroSub": "版本 1.0  •  {0}  •  原生 WPF + WebView2",
     "settings.about.liveSection": "实时状态",
@@ -299,7 +286,6 @@
     "settings.about.openLogBtn": "打开日志 (harmony.log)",
     "settings.about.restartBtn": "重新启动",
     "settings.about.exitBtn": "退出",
-
     "hud.volume": "音量",
     "hud.muted": "已静音",
     "hud.brightness": "亮度",
@@ -323,7 +309,6 @@
     "hud.filesCount": "{0} 项",
     "hud.capsOn": "大写锁定已开启",
     "hud.capsOff": "大写锁定已关闭",
-
     "settings.hud.section": "灵动岛实时 HUD",
     "settings.hud.masterTitle": "灵动岛系统 HUD",
     "settings.hud.masterDesc": "在灵动岛中为系统事件显示流畅的动画实时通知。",
@@ -335,11 +320,9 @@
     "settings.hud.clipboardDesc": "复制截图、文件或文本时显示简短确认与缩略图。",
     "settings.hud.capsTitle": "大写锁定指示器",
     "settings.hud.capsDesc": "切换 Caps Lock 时显示简短的动画徽章。",
-
     "download.downloading": "正在下载",
     "download.complete": "下载完成",
     "download.openFolder": "文件夹",
-
     "timer.quickTitle": "快捷计时器",
     "timer.title": "计时器",
     "timer.paused": "已暂停",
@@ -350,13 +333,11 @@
     "timer.addOneMin": "+1 分钟",
     "timer.cancel": "取消",
     "timer.dismiss": "关闭",
-
     "settings.live.section": "灵动岛实时活动",
     "settings.live.downloadsTitle": "实时下载跟踪",
     "settings.live.downloadsDesc": "在灵动岛中显示进行中的浏览器下载和完成通知。",
     "settings.live.timerTitle": "快捷计时器与番茄钟",
     "settings.live.timerDesc": "允许从时钟与日历面板启动实时倒计时器。",
-
     "widgets.prevMonth": "上个月",
     "widgets.nextMonth": "下个月",
     "widgets.clockAria": "时钟小组件",
@@ -377,7 +358,6 @@
     "widgets.photoFolderBtn": "文件夹",
     "widgets.photoClearBtn": "清除照片",
     "widgets.photoEmpty": "选择照片或文件夹",
-
     "settings.widgets.section": "桌面小组件",
     "settings.widgets.calendarTitle": "日历",
     "settings.widgets.calendarDesc": "显示当月日历及快速切换月份箭头。",
@@ -407,7 +387,6 @@
     "settings.widgets.libraryTitle": "小组件库 ({0}/{1} 已启用)",
     "settings.widgets.libraryDesc": "浏览 24 款彩色与磨砂实体小组件并自由摆放到桌面。",
     "settings.widgets.openLibraryBtn": "打开小组件库",
-
     "desktop.widgetLibrary": "小组件库...",
     "widgets.worldClockTap": "点击切换",
     "widgets.daysLeft": "剩余 {0} 天",
@@ -420,7 +399,6 @@
     "widgets.habit2": "饮水 2L",
     "widgets.habit3": "步行",
     "widgets.nowPlayingEmpty": "暂无正在播放的媒体",
-
     "widgetLib.modalTitle": "小组件库",
     "widgetLib.searchPlaceholder": "搜索小组件...",
     "widgetLib.resetBtn": "重置位置",
@@ -434,7 +412,6 @@
     "widgetLib.cat.system": "系统状态",
     "widgetLib.cat.productivity": "效率工具",
     "widgetLib.cat.media": "媒体与照片",
-
     "widgetLib.calendar.title": "桌面日历",
     "widgetLib.calendar.desc": "红顶撕页式月历，支持切换月份。",
     "widgetLib.todayDate.title": "今日大字",
@@ -482,6 +459,8 @@
     "widgetLib.nowPlaying.title": "正在播放",
     "widgetLib.nowPlaying.desc": "随专辑主色调变化的音乐封面控制卡片。",
     "widgetLib.photoFrame.title": "桌面相框",
-    "widgetLib.photoFrame.desc": "展示精选照片或轮播所选文件夹图片。"
+    "widgetLib.photoFrame.desc": "展示精选照片或轮播所选文件夹图片。",
+    "widgetLib.desktopFull": "桌面没有足够空间放置此小组件",
+    "desktop.overflowMore": "+{0} 项"
   }
 }

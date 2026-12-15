@@ -1,4 +1,4 @@
-import { useMemo, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import {
   Calendar,
   Check,
@@ -37,17 +37,33 @@ export function WidgetGalleryModal({
   open,
   activeIds,
   locale,
+  canFitWidget,
   renderWidgetPreview,
   onClose,
 }: {
   open: boolean;
   activeIds: string[];
   locale?: UiLocaleBundle;
+  canFitWidget?: (id: WidgetId) => boolean;
   renderWidgetPreview: (id: WidgetId) => ReactNode;
   onClose: () => void;
 }) {
   const [category, setCategory] = useState<WidgetCategory>('all');
   const [query, setQuery] = useState('');
+  const [fullWarning, setFullWarning] = useState(false);
+  const warningTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (warningTimerRef.current != null) window.clearTimeout(warningTimerRef.current);
+    };
+  }, []);
+
+  const triggerFullWarning = () => {
+    setFullWarning(true);
+    if (warningTimerRef.current != null) window.clearTimeout(warningTimerRef.current);
+    warningTimerRef.current = window.setTimeout(() => setFullWarning(false), 2600);
+  };
 
   const activeSet = useMemo(
     () => new Set(activeIds.map((x) => x.toLowerCase())),
@@ -85,7 +101,14 @@ export function WidgetGalleryModal({
       <button
         key={meta.id}
         type="button"
-        onClick={() => harmonyBridge.widgetToggle(meta.id as WidgetId)}
+        onClick={() => {
+          if (!isAdded && canFitWidget && !canFitWidget(meta.id)) {
+            triggerFullWarning();
+            return;
+          }
+          setFullWarning(false);
+          harmonyBridge.widgetToggle(meta.id as WidgetId);
+        }}
         className="group flex flex-col items-center text-center outline-none"
       >
         <div
@@ -200,14 +223,19 @@ export function WidgetGalleryModal({
 
         {/* Right Showcase Pane: Clean Ordered Grid (Only Widgets + Titles) */}
         <div className="flex min-w-0 flex-1 flex-col">
-          <div className="flex items-center justify-between px-5 pt-4 pb-2">
-            <div className="flex items-center gap-2">
+          <div className="flex items-center justify-between gap-3 px-5 pt-4 pb-2">
+            <div className="flex min-w-0 items-center gap-2">
               <h2 className="text-[14.5px] font-bold text-white">
                 {tr(locale, CATEGORIES.find((c) => c.id === category)?.key ?? 'widgetLib.modalTitle')}
               </h2>
               <span className="rounded-full bg-white/8 px-2 py-0.5 text-[10.5px] font-semibold text-white/60 tabular-nums">
                 {activeSet.size} / {WIDGET_CATALOG.length}
               </span>
+              {fullWarning && (
+                <span className="truncate rounded-full border border-rose-400/35 bg-rose-500/20 px-2.5 py-0.5 text-[11px] font-medium text-rose-200">
+                  {tr(locale, 'widgetLib.desktopFull')}
+                </span>
+              )}
             </div>
 
             <button

@@ -20,7 +20,6 @@
     "common.window": "ウィンドウ",
     "common.windowsCount": "{0} 個のウィンドウ",
     "common.cancel": "キャンセル",
-
     "system.noInternet": "インターネットなし",
     "system.noInternetConnection": "インターネット接続なし",
     "system.ethernet": "イーサネット",
@@ -39,7 +38,6 @@
     "system.fileExplorer": "エクスプローラー",
     "system.desktop": "デスクトップ",
     "system.recycleBin": "ごみ箱",
-
     "topbar.ariaTop": "上部システムバー",
     "topbar.ariaBottom": "下部システムバー",
     "topbar.harmonySettingsTooltip": "HarmonyShell 設定と終了",
@@ -57,7 +55,6 @@
     "topbar.controlCenterTooltip": "コントロールセンター",
     "topbar.controlCenterAria": "コントロールセンター",
     "topbar.clockAria": "{0} {1}",
-
     "dock.ariaTop": "HarmonyOS 上部ドック",
     "dock.ariaBottom": "HarmonyOS 下部ドック",
     "dock.ariaNav": "ピン留めおよび起動中のアプリ",
@@ -68,7 +65,6 @@
     "dock.unpin": "ドックからピン留めを外す",
     "dock.pin": "ドックにピン留め",
     "dock.closeWindow": "ウィンドウを閉じる",
-
     "desktop.view": "表示",
     "desktop.showIcons": "デスクトップアイコンを表示",
     "desktop.showWidgets": "デスクトップウィジェットを表示",
@@ -93,7 +89,6 @@
     "desktop.emptyRecycleBin": "ごみ箱を空にする",
     "desktop.displaySettings": "ディスプレイ設定",
     "desktop.personalize": "個人用設定",
-
     "widgets.calendarAria": "カレンダーウィジェット",
     "widgets.weatherAria": "天気ウィジェット",
     "widgets.systemNotesAria": "システムとメモウィジェット",
@@ -111,7 +106,6 @@
     "widgets.weatherShowers": "にわか雨",
     "widgets.weatherStorm": "雷雨",
     "widgets.weatherHighLow": "最高:{0}°  最低:{1}°",
-
     "flyout.controlCenter": "コントロールセンター",
     "flyout.bluetooth": "Bluetooth",
     "flyout.nightLight": "夜間モード",
@@ -169,7 +163,6 @@
     "flyout.searchItemTaskManager": "タスク マネージャー",
     "flyout.searchItemNotepad": "メモ帳",
     "flyout.searchItemCalculator": "電卓",
-
     "tray.title": "システムトレイ",
     "tray.empty": "バックグラウンドのトレイアプリが見つかりません。",
     "tray.rightClickHint": "右クリック: アプリメニュー",
@@ -179,7 +172,6 @@
     "tray.toggleLayout": "レイアウト切替（標準 / 反転）",
     "tray.harmonySettings": "HarmonyShell 設定...",
     "tray.exitRestore": "終了（タスクバーとアイコンを復元）",
-
     "menu.harmonySettings": "HarmonyShell 設定...",
     "menu.layoutMode": "レイアウトモード",
     "menu.layoutInvertedBadge": "反転（ドック上部）",
@@ -203,14 +195,12 @@
     "menu.dockIntelliHide": "スマート非表示",
     "menu.dockAutoHide": "自動非表示",
     "menu.dockAlways": "常に表示",
-
     "settings.title": "HarmonyShell 設定",
     "settings.sidebarStatus": "HarmonyShell v1.0 • 実行中",
     "settings.tab.general": "一般と起動",
     "settings.tab.appearance": "外観とレイアウト",
     "settings.tab.dockDesktop": "ドックとデスクトップ",
     "settings.tab.about": "情報と診断",
-
     "settings.general.subtitle": "表示言語、Windows 自動起動、タスクバー管理、緊急復旧。",
     "settings.lang.title": "表示言語",
     "settings.lang.subtitle": "Windows の言語を自動検出するか、インストール済みの JSON 言語パックを選択できます。",
@@ -234,7 +224,6 @@
     "settings.recovery.restoreBtn": "Windows シェルを復元",
     "settings.recovery.restoreToast": "Windows タスクバーとデスクトップアイコンを復元しました。",
     "settings.recovery.exitBtn": "HarmonyShell を終了",
-
     "settings.appearance.subtitle": "レイアウト配置、透過サーフェス、ドックアイコンのスタイル。即時反映されます。",
     "settings.layout.section": "レイアウトモード",
     "settings.layout.standardTitle": "標準モード",
@@ -256,7 +245,6 @@
     "settings.monitor.primaryBadge": "メイン",
     "settings.monitor.displayN": "ディスプレイ {0}",
     "settings.monitor.windowsDisplayBtn": "Windows ディスプレイ設定",
-
     "settings.dockDesktop.subtitle": "ドックの表示動作、デスクトップアイコン、ウィジェット、並べ替え。",
     "settings.dockMode.section": "ドックの動作",
     "settings.dockMode.intelliTitle": "スマート非表示 (IntelliHide)",
@@ -280,7 +268,6 @@
     "settings.desktop.sortNameToast": "名前順に並べ替えました。",
     "settings.desktop.sortKindToast": "種類順に並べ替えました。",
     "settings.desktop.sortDateToast": "更新日時順に並べ替えました。",
-
     "settings.about.subtitle": "リアルタイム使用状況、設定フォルダー、メンテナンス操作。",
     "settings.about.heroSub": "バージョン 1.0  •  {0}  •  ネイティブ WPF + WebView2",
     "settings.about.liveSection": "リアルタイム状態",
@@ -299,7 +286,6 @@
     "settings.about.openLogBtn": "ログを開く (harmony.log)",
     "settings.about.restartBtn": "再起動",
     "settings.about.exitBtn": "終了",
-
     "hud.volume": "音量",
     "hud.muted": "ミュート",
     "hud.brightness": "明るさ",
@@ -323,7 +309,6 @@
     "hud.filesCount": "{0} 件",
     "hud.capsOn": "Caps Lock オン",
     "hud.capsOff": "Caps Lock オフ",
-
     "settings.hud.section": "Dynamic Island ライブ HUD",
     "settings.hud.masterTitle": "Dynamic Island システム HUD",
     "settings.hud.masterDesc": "システムイベント発生時に Dynamic Island にアニメーション通知を表示します。",
@@ -335,11 +320,9 @@
     "settings.hud.clipboardDesc": "画像・ファイル・テキストのコピー時に短い確認とプレビューを表示します。",
     "settings.hud.capsTitle": "Caps Lock インジケーター",
     "settings.hud.capsDesc": "Caps Lock 切替時に短いアニメーションバッジを表示します。",
-
     "download.downloading": "ダウンロード中",
     "download.complete": "ダウンロード完了",
     "download.openFolder": "フォルダー",
-
     "timer.quickTitle": "クイックタイマー",
     "timer.title": "タイマー",
     "timer.paused": "一時停止中",
@@ -350,13 +333,11 @@
     "timer.addOneMin": "+1分",
     "timer.cancel": "キャンセル",
     "timer.dismiss": "閉じる",
-
     "settings.live.section": "Dynamic Island ライブアクティビティ",
     "settings.live.downloadsTitle": "ライブダウンロード追跡",
     "settings.live.downloadsDesc": "進行中のブラウザダウンロードと完了通知を Dynamic Island に表示します。",
     "settings.live.timerTitle": "クイックタイマー＆ポモドーロ",
     "settings.live.timerDesc": "時計・カレンダーパネルからライブカウントダウンを開始できます。",
-
     "widgets.prevMonth": "前月",
     "widgets.nextMonth": "翌月",
     "widgets.clockAria": "時計ウィジェット",
@@ -377,7 +358,6 @@
     "widgets.photoFolderBtn": "フォルダー",
     "widgets.photoClearBtn": "写真をクリア",
     "widgets.photoEmpty": "写真またはフォルダーを選択",
-
     "settings.widgets.section": "デスクトップウィジェット",
     "settings.widgets.calendarTitle": "カレンダー",
     "settings.widgets.calendarDesc": "現在の月と月送り矢印を表示します。",
@@ -407,7 +387,6 @@
     "settings.widgets.libraryTitle": "ウィジェットライブラリ ({0}/{1} 有効)",
     "settings.widgets.libraryDesc": "24種類のカラフル＆マットなウィジェットを自由に配置できます。",
     "settings.widgets.openLibraryBtn": "ライブラリを開く",
-
     "desktop.widgetLibrary": "ウィジェットライブラリ...",
     "widgets.worldClockTap": "タップして切替",
     "widgets.daysLeft": "残り {0} 日",
@@ -420,7 +399,6 @@
     "widgets.habit2": "水 2L",
     "widgets.habit3": "散歩",
     "widgets.nowPlayingEmpty": "再生中のメディアなし",
-
     "widgetLib.modalTitle": "ウィジェットライブラリ",
     "widgetLib.searchPlaceholder": "ウィジェットを検索...",
     "widgetLib.resetBtn": "配置をリセット",
@@ -434,7 +412,6 @@
     "widgetLib.cat.system": "システム",
     "widgetLib.cat.productivity": "仕事効率化",
     "widgetLib.cat.media": "メディア・写真",
-
     "widgetLib.calendar.title": "卓上カレンダー",
     "widgetLib.calendar.desc": "赤ヘッダー付きの明快なマット月間カレンダー。",
     "widgetLib.todayDate.title": "今日の日付",
@@ -482,6 +459,8 @@
     "widgetLib.nowPlaying.title": "再生中",
     "widgetLib.nowPlaying.desc": "ジャケット色に合わせた音楽プレイヤーカード。",
     "widgetLib.photoFrame.title": "フォトフレーム",
-    "widgetLib.photoFrame.desc": "選んだ写真やフォルダー画像を切り替え表示。"
+    "widgetLib.photoFrame.desc": "選んだ写真やフォルダー画像を切り替え表示。",
+    "widgetLib.desktopFull": "デスクトップにこのウィジェット用の空きスペースがありません",
+    "desktop.overflowMore": "+{0} 件"
   }
 }

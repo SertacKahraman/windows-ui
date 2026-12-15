@@ -20,7 +20,6 @@
     "common.window": "Fenêtre",
     "common.windowsCount": "{0} fenêtres",
     "common.cancel": "Annuler",
-
     "system.noInternet": "Pas d'Internet",
     "system.noInternetConnection": "Aucune connexion Internet",
     "system.ethernet": "Ethernet",
@@ -39,7 +38,6 @@
     "system.fileExplorer": "Explorateur de fichiers",
     "system.desktop": "Bureau",
     "system.recycleBin": "Corbeille",
-
     "topbar.ariaTop": "Barre système supérieure",
     "topbar.ariaBottom": "Barre système inférieure",
     "topbar.harmonySettingsTooltip": "Paramètres HarmonyShell et quitter",
@@ -57,7 +55,6 @@
     "topbar.controlCenterTooltip": "Centre de contrôle",
     "topbar.controlCenterAria": "Centre de contrôle",
     "topbar.clockAria": "{0}, {1}",
-
     "dock.ariaTop": "Dock supérieur HarmonyOS",
     "dock.ariaBottom": "Dock inférieur HarmonyOS",
     "dock.ariaNav": "Applications épinglées et ouvertes",
@@ -68,7 +65,6 @@
     "dock.unpin": "Détacher du Dock",
     "dock.pin": "Épingler au Dock",
     "dock.closeWindow": "Fermer la fenêtre",
-
     "desktop.view": "Affichage",
     "desktop.showIcons": "Afficher les éléments du Bureau",
     "desktop.showWidgets": "Afficher les widgets du Bureau",
@@ -93,7 +89,6 @@
     "desktop.emptyRecycleBin": "Vider la Corbeille",
     "desktop.displaySettings": "Paramètres d'affichage",
     "desktop.personalize": "Personnaliser",
-
     "widgets.calendarAria": "Widget Calendrier",
     "widgets.weatherAria": "Widget Météo",
     "widgets.systemNotesAria": "Widget Système et Notes",
@@ -111,7 +106,6 @@
     "widgets.weatherShowers": "Averses",
     "widgets.weatherStorm": "Orage",
     "widgets.weatherHighLow": "Max:{0}°  Min:{1}°",
-
     "flyout.controlCenter": "Centre de contrôle",
     "flyout.bluetooth": "Bluetooth",
     "flyout.nightLight": "Éclairage nocturne",
@@ -169,7 +163,6 @@
     "flyout.searchItemTaskManager": "Gestionnaire des tâches",
     "flyout.searchItemNotepad": "Bloc-notes",
     "flyout.searchItemCalculator": "Calculatrice",
-
     "tray.title": "Zone de notification",
     "tray.empty": "Aucune application d'arrière-plan détectée.",
     "tray.rightClickHint": "Clic droit : menu de l'app",
@@ -179,7 +172,6 @@
     "tray.toggleLayout": "Changer la disposition (Standard / Inversée)",
     "tray.harmonySettings": "Paramètres HarmonyShell...",
     "tray.exitRestore": "Quitter (Restaurer la barre et les icônes)",
-
     "menu.harmonySettings": "Paramètres HarmonyShell...",
     "menu.layoutMode": "Disposition",
     "menu.layoutInvertedBadge": "Inversée (Dock en haut)",
@@ -203,14 +195,12 @@
     "menu.dockIntelliHide": "Masquage intelligent",
     "menu.dockAutoHide": "Masquage auto",
     "menu.dockAlways": "Toujours visible",
-
     "settings.title": "Paramètres HarmonyShell",
     "settings.sidebarStatus": "HarmonyShell v1.0 • Actif",
     "settings.tab.general": "Général & Démarrage",
     "settings.tab.appearance": "Apparence & Disposition",
     "settings.tab.dockDesktop": "Dock & Bureau",
     "settings.tab.about": "À propos & Diagnostic",
-
     "settings.general.subtitle": "Langue, démarrage avec Windows, barre des tâches et récupération d'urgence.",
     "settings.lang.title": "Langue d'affichage",
     "settings.lang.subtitle": "Suit automatiquement Windows ou permet de choisir n'importe quel pack JSON.",
@@ -234,7 +224,6 @@
     "settings.recovery.restoreBtn": "Restaurer l'interface Windows",
     "settings.recovery.restoreToast": "La barre des tâches et les icônes Windows ont été restaurées.",
     "settings.recovery.exitBtn": "Quitter HarmonyShell",
-
     "settings.appearance.subtitle": "Disposition, transparence et style d'icônes du Dock. Effet immédiat.",
     "settings.layout.section": "Mode de disposition",
     "settings.layout.standardTitle": "Mode standard",
@@ -256,7 +245,6 @@
     "settings.monitor.primaryBadge": "Principal",
     "settings.monitor.displayN": "Écran {0}",
     "settings.monitor.windowsDisplayBtn": "Paramètres d'affichage Windows",
-
     "settings.dockDesktop.subtitle": "Comportement du Dock, icônes du bureau, widgets et tri.",
     "settings.dockMode.section": "Comportement du Dock",
     "settings.dockMode.intelliTitle": "Masquage intelligent (IntelliHide)",
@@ -280,7 +268,6 @@
     "settings.desktop.sortNameToast": "Bureau trié par nom.",
     "settings.desktop.sortKindToast": "Bureau trié par type.",
     "settings.desktop.sortDateToast": "Bureau trié par date de modification.",
-
     "settings.about.subtitle": "Ressources en direct, dossiers de configuration et maintenance.",
     "settings.about.heroSub": "Version 1.0  •  {0}  •  WPF natif + WebView2",
     "settings.about.liveSection": "État en direct",
@@ -299,7 +286,6 @@
     "settings.about.openLogBtn": "Ouvrir le journal (harmony.log)",
     "settings.about.restartBtn": "Redémarrer",
     "settings.about.exitBtn": "Quitter",
-
     "hud.volume": "Volume",
     "hud.muted": "Sourdine",
     "hud.brightness": "Luminosité",
@@ -323,7 +309,6 @@
     "hud.filesCount": "{0} éléments",
     "hud.capsOn": "Verr. Maj activé",
     "hud.capsOff": "Verr. Maj désactivé",
-
     "settings.hud.section": "Dynamic Island Live HUD",
     "settings.hud.masterTitle": "Notifications système Dynamic Island",
     "settings.hud.masterDesc": "Affiche des notifications animées en direct dans la Dynamic Island pour les événements système.",
@@ -335,11 +320,9 @@
     "settings.hud.clipboardDesc": "Affiche une brève confirmation avec miniature lors de la copie de captures, fichiers ou texte.",
     "settings.hud.capsTitle": "Indicateur Verr. Maj",
     "settings.hud.capsDesc": "Court badge animé lors de l'activation ou désactivation de Verr. Maj.",
-
     "download.downloading": "Téléchargement",
     "download.complete": "Téléchargement terminé",
     "download.openFolder": "Dossier",
-
     "timer.quickTitle": "Minuteur rapide",
     "timer.title": "Minuteur",
     "timer.paused": "En pause",
@@ -350,13 +333,11 @@
     "timer.addOneMin": "+1 min",
     "timer.cancel": "Annuler",
     "timer.dismiss": "Fermer",
-
     "settings.live.section": "Activités en direct Dynamic Island",
     "settings.live.downloadsTitle": "Suivi des téléchargements",
     "settings.live.downloadsDesc": "Affiche les téléchargements actifs et leur fin dans la Dynamic Island.",
     "settings.live.timerTitle": "Minuteur rapide et Pomodoro",
     "settings.live.timerDesc": "Active le compte à rebours en direct depuis le panneau Horloge et Calendrier.",
-
     "widgets.prevMonth": "Mois précédent",
     "widgets.nextMonth": "Mois suivant",
     "widgets.clockAria": "Widget Horloge",
@@ -377,7 +358,6 @@
     "widgets.photoFolderBtn": "Dossier",
     "widgets.photoClearBtn": "Effacer les photos",
     "widgets.photoEmpty": "Choisir une photo ou un dossier",
-
     "settings.widgets.section": "Widgets du bureau",
     "settings.widgets.calendarTitle": "Calendrier",
     "settings.widgets.calendarDesc": "Affiche le mois en cours avec navigation rapide entre les mois.",
@@ -407,7 +387,6 @@
     "settings.widgets.libraryTitle": "Bibliothèque de widgets ({0}/{1} actifs)",
     "settings.widgets.libraryDesc": "Parcourez 24 widgets colorés et mats à placer sur votre bureau.",
     "settings.widgets.openLibraryBtn": "Ouvrir la bibliothèque",
-
     "desktop.widgetLibrary": "Bibliothèque de widgets...",
     "widgets.worldClockTap": "Appuyer pour changer",
     "widgets.daysLeft": "{0} j restants",
@@ -420,7 +399,6 @@
     "widgets.habit2": "Eau 2L",
     "widgets.habit3": "Marche",
     "widgets.nowPlayingEmpty": "Aucun média",
-
     "widgetLib.modalTitle": "Bibliothèque de widgets",
     "widgetLib.searchPlaceholder": "Rechercher...",
     "widgetLib.resetBtn": "Réinitialiser",
@@ -434,7 +412,6 @@
     "widgetLib.cat.system": "Système",
     "widgetLib.cat.productivity": "Productivité",
     "widgetLib.cat.media": "Médias & Photos",
-
     "widgetLib.calendar.title": "Calendrier",
     "widgetLib.calendar.desc": "Calendrier mensuel à en-tête rouge et navigation.",
     "widgetLib.todayDate.title": "Date du jour",
@@ -482,6 +459,8 @@
     "widgetLib.nowPlaying.title": "Lecture en cours",
     "widgetLib.nowPlaying.desc": "Carte média teintée par la pochette avec contrôles.",
     "widgetLib.photoFrame.title": "Cadre photo",
-    "widgetLib.photoFrame.desc": "Affiche des photos choisies ou un diaporama."
+    "widgetLib.photoFrame.desc": "Affiche des photos choisies ou un diaporama.",
+    "widgetLib.desktopFull": "Plus d'espace libre sur le bureau pour ce widget",
+    "desktop.overflowMore": "+{0} de plus"
   }
 }

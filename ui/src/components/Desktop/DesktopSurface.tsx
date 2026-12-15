@@ -9,14 +9,11 @@ import type {
 } from '../../bridge/types';
 import { DesktopContextMenu } from './DesktopContextMenu';
 import {
+  computeDesktopGridMetrics,
   DESKTOP_CELL_H,
   DESKTOP_CELL_W,
-  DESKTOP_MARGIN_BOTTOM_INV,
-  DESKTOP_MARGIN_BOTTOM_STD,
-  DESKTOP_MARGIN_TOP_INV,
-  DESKTOP_MARGIN_TOP_STD,
-  DESKTOP_MARGIN_X,
   DesktopIconGrid,
+  type BlockedRect,
 } from './DesktopIconGrid';
 import { MacWidgets } from './MacWidgets';
 import { tr } from '../../i18n/i18n';
@@ -144,6 +141,8 @@ export function DesktopSurface({ shell }: DesktopSurfaceProps) {
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
   const [renamingId, setRenamingId] = useState<string | null>(null);
   const [widgetGalleryOpen, setWidgetGalleryOpen] = useState(false);
+  const [widgetBlockedRects, setWidgetBlockedRects] = useState<BlockedRect[]>([]);
+  const [refreshBlinkActive, setRefreshBlinkActive] = useState(false);
   const [menuSession, setMenuSession] = useState<ShellMenuSession | null>(null);
   const [mockTargetItem, setMockTargetItem] = useState<DesktopItem | null>(null);
   const [marqueeRect, setMarqueeRect] = useState<{
@@ -181,12 +180,32 @@ export function DesktopSurface({ shell }: DesktopSurfaceProps) {
   }, []);
 
   useEffect(() => {
+    let blinkTimer: number | null = null;
+
+    const triggerBlink = () => {
+      setRefreshBlinkActive(false);
+      window.requestAnimationFrame(() => {
+        setRefreshBlinkActive(true);
+        if (blinkTimer != null) window.clearTimeout(blinkTimer);
+        blinkTimer = window.setTimeout(() => setRefreshBlinkActive(false), 210);
+      });
+    };
+
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         dismissMenu();
         setRenamingId(null);
         setSelectedIds([]);
         setWidgetGalleryOpen(false);
+        return;
+      }
+
+      if (e.key === 'F5' && !widgetGalleryOpen && !renamingId) {
+        const activeTag = (document.activeElement?.tagName ?? '').toLowerCase();
+        if (activeTag !== 'input' && activeTag !== 'textarea') {
+          e.preventDefault();
+          harmonyBridge.desktopRefresh();
+        }
       }
     };
     const onBlur = () => {
@@ -225,17 +244,21 @@ export function DesktopSurface({ shell }: DesktopSurfaceProps) {
       setWidgetGalleryOpen(true);
     });
 
+    const unsubscribeRefreshPulse = harmonyBridge.onDesktopRefreshPulse(triggerBlink);
+
     window.addEventListener('keydown', onKeyDown);
     window.addEventListener('blur', onBlur);
     return () => {
+      if (blinkTimer != null) window.clearTimeout(blinkTimer);
       window.removeEventListener('keydown', onKeyDown);
       window.removeEventListener('blur', onBlur);
       unsubscribeRename();
       unsubscribeMenu();
       unsubscribeSubmenu();
       unsubscribeGallery();
+      unsubscribeRefreshPulse();
     };
-  }, [dismissMenu, shell.desktopItems]);
+  }, [dismissMenu, shell.desktopItems, widgetGalleryOpen, renamingId]);
 
   // Match Windows 11 Quick Settings (Wi-Fi) & Search panel theme directly
   const isLightPanel =
@@ -311,17 +334,18 @@ export function DesktopSurface({ shell }: DesktopSurfaceProps) {
     (clientX: number, clientY: number) => {
       const vw = window.innerWidth;
       const vh = window.innerHeight;
-      const marginTop = inverted ? DESKTOP_MARGIN_TOP_INV : DESKTOP_MARGIN_TOP_STD;
-      const marginBottom = inverted ? DESKTOP_MARGIN_BOTTOM_INV : DESKTOP_MARGIN_BOTTOM_STD;
-      const maxCols = Math.max(1, Math.floor((vw - DESKTOP_MARGIN_X * 2) / DESKTOP_CELL_W));
-      const maxRows = Math.max(1, Math.floor((vh - marginTop - marginBottom) / DESKTOP_CELL_H));
+      const { maxCols, maxRows, edgeMarginX, marginTop } = computeDesktopGridMetrics(
+        vw,
+        vh,
+        inverted
+      );
 
-      const rawCol = Math.floor((vw - DESKTOP_MARGIN_X - clientX) / DESKTOP_CELL_W);
+      const rawCol = Math.floor((vw - edgeMarginX - clientX) / DESKTOP_CELL_W);
       const rawRow = Math.floor((clientY - marginTop) / DESKTOP_CELL_H);
       const col = Math.max(0, Math.min(maxCols - 1, rawCol));
       const row = Math.max(0, Math.min(maxRows - 1, rawRow));
 
-      const left = vw - DESKTOP_MARGIN_X - (col + 1) * DESKTOP_CELL_W;
+      const left = vw - edgeMarginX - (col + 1) * DESKTOP_CELL_W;
       const top = marginTop + row * DESKTOP_CELL_H;
 
       let targetFolderPath: string | undefined;
@@ -481,15 +505,16 @@ export function DesktopSurface({ shell }: DesktopSurfaceProps) {
           timer={shell.timer}
           media={shell.media}
           photoDataUrls={shell.widgetPhotoDataUrls}
+          desktopItems={shell.settings.showDesktopIcons ? shell.desktopItems : []}
           inverted={inverted}
           locale={shell.locale}
           galleryOpen={widgetGalleryOpen}
-          onOpenGallery={() => setWidgetGalleryOpen(true)}
           onCloseGallery={() => setWidgetGalleryOpen(false)}
+          onWidgetRectsChange={setWidgetBlockedRects}
         />
       )}
 
-      {/* Right-to-Left macOS Desktop Icons with collision-free snap & swap */}
+      {/* Right-to-Left macOS Desktop Icons with collision-free snap, widget reflow & +N overflow stack */}
       {shell.settings.showDesktopIcons && (
         <DesktopIconGrid
           items={shell.desktopItems}
@@ -497,6 +522,9 @@ export function DesktopSurface({ shell }: DesktopSurfaceProps) {
           selectedIds={selectedIds}
           renamingId={renamingId}
           marqueeRect={marqueeRect}
+          blockedRects={shell.settings.showDesktopWidgets ? widgetBlockedRects : []}
+          refreshing={refreshBlinkActive}
+          locale={shell.locale}
           onSelectionChange={handleSelectionChange}
           onStartRename={handleStartRename}
           onFinishRename={handleFinishRename}

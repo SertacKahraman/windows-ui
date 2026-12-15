@@ -20,7 +20,6 @@
     "common.window": "نافذة",
     "common.windowsCount": "{0} نوافذ",
     "common.cancel": "إلغاء",
-
     "system.noInternet": "لا يوجد إنترنت",
     "system.noInternetConnection": "لا يوجد اتصال بالإنترنت",
     "system.ethernet": "إيثرنت",
@@ -39,7 +38,6 @@
     "system.fileExplorer": "مستكشف الملفات",
     "system.desktop": "سطح المكتب",
     "system.recycleBin": "سلة المحذوفات",
-
     "topbar.ariaTop": "شريط النظام العلوي",
     "topbar.ariaBottom": "شريط النظام السفلي",
     "topbar.harmonySettingsTooltip": "إعدادات HarmonyShell والخروج",
@@ -57,7 +55,6 @@
     "topbar.controlCenterTooltip": "مركز التحكم",
     "topbar.controlCenterAria": "مركز التحكم",
     "topbar.clockAria": "{0}، {1}",
-
     "dock.ariaTop": "شريط HarmonyOS العلوي",
     "dock.ariaBottom": "شريط HarmonyOS السفلي",
     "dock.ariaNav": "التطبيقات المثبتة والمفتوحة",
@@ -68,7 +65,6 @@
     "dock.unpin": "إزالة التثبيت من الشريط",
     "dock.pin": "تثبيت في الشريط",
     "dock.closeWindow": "إغلاق النافذة",
-
     "desktop.view": "عرض",
     "desktop.showIcons": "إظهار أيقونات سطح المكتب",
     "desktop.showWidgets": "إظهار أدوات سطح المكتب",
@@ -93,7 +89,6 @@
     "desktop.emptyRecycleBin": "إفراغ سلة المحذوفات",
     "desktop.displaySettings": "إعدادات العرض",
     "desktop.personalize": "تخصيص",
-
     "widgets.calendarAria": "أداة التقويم",
     "widgets.weatherAria": "أداة الطقس",
     "widgets.systemNotesAria": "أداة النظام والملاحظات",
@@ -111,7 +106,6 @@
     "widgets.weatherShowers": "زخات مطر",
     "widgets.weatherStorm": "عاصفة رعدية",
     "widgets.weatherHighLow": "ع:{0}°  ص:{1}°",
-
     "flyout.controlCenter": "مركز التحكم",
     "flyout.bluetooth": "بلوتوث",
     "flyout.nightLight": "الإضاءة الليلية",
@@ -169,7 +163,6 @@
     "flyout.searchItemTaskManager": "إدارة المهام",
     "flyout.searchItemNotepad": "المفكرة",
     "flyout.searchItemCalculator": "الحاسبة",
-
     "tray.title": "علبة النظام",
     "tray.empty": "لم يتم العثور على تطبيقات خلفية في علبة النظام.",
     "tray.rightClickHint": "نقر أيمن: قائمة التطبيق",
@@ -179,7 +172,6 @@
     "tray.toggleLayout": "تبديل وضع التخطيط (قياسي / معكوس)",
     "tray.harmonySettings": "إعدادات HarmonyShell...",
     "tray.exitRestore": "خروج (استعادة شريط المهام والأيقونات)",
-
     "menu.harmonySettings": "إعدادات HarmonyShell...",
     "menu.layoutMode": "وضع التخطيط",
     "menu.layoutInvertedBadge": "معكوس (الشريط بالأعلى)",
@@ -203,14 +195,12 @@
     "menu.dockIntelliHide": "إخفاء ذكي",
     "menu.dockAutoHide": "إخفاء تلقائي",
     "menu.dockAlways": "ظاهر دائماً",
-
     "settings.title": "إعدادات HarmonyShell",
     "settings.sidebarStatus": "HarmonyShell v1.0 • نشط",
     "settings.tab.general": "عام وبدء التشغيل",
     "settings.tab.appearance": "المظهر والتخطيط",
     "settings.tab.dockDesktop": "الشريط وسطح المكتب",
     "settings.tab.about": "حول والتشخيص",
-
     "settings.general.subtitle": "اللغة، التشغيل التلقائي مع Windows، شريط المهام، واستعادة الطوارئ.",
     "settings.lang.title": "لغة العرض",
     "settings.lang.subtitle": "يتبع لغة Windows تلقائياً أو يتيح اختيار أي حزمة لغة JSON.",
@@ -234,7 +224,6 @@
     "settings.recovery.restoreBtn": "استعادة واجهة Windows",
     "settings.recovery.restoreToast": "تمت استعادة شريط مهام Windows والأيقونات الأصلية.",
     "settings.recovery.exitBtn": "الخروج من HarmonyShell",
-
     "settings.appearance.subtitle": "اتجاه التخطيط، الأسطح الشفافة، ونمط الأيقونات. تطبق التغييرات فوراً.",
     "settings.layout.section": "وضع التخطيط",
     "settings.layout.standardTitle": "الوضع القياسي",
@@ -256,7 +245,6 @@
     "settings.monitor.primaryBadge": "رئيسية",
     "settings.monitor.displayN": "شاشة {0}",
     "settings.monitor.windowsDisplayBtn": "إعدادات شاشة Windows",
-
     "settings.dockDesktop.subtitle": "سلوك ظهور الشريط، أيقونات سطح المكتب، الأدوات، والفرز.",
     "settings.dockMode.section": "سلوك الشريط",
     "settings.dockMode.intelliTitle": "إخفاء ذكي (IntelliHide)",
@@ -280,7 +268,6 @@
     "settings.desktop.sortNameToast": "تم الفرز حسب الاسم.",
     "settings.desktop.sortKindToast": "تم الفرز حسب النوع.",
     "settings.desktop.sortDateToast": "تم الفرز حسب التاريخ.",
-
     "settings.about.subtitle": "استهلاك الموارد المباشر، مجلدات الإعدادات، وإجراءات الصيانة.",
     "settings.about.heroSub": "الإصدار 1.0  •  {0}  •  WPF أصلي + WebView2",
     "settings.about.liveSection": "الحالة المباشرة",
@@ -299,7 +286,6 @@
     "settings.about.openLogBtn": "فتح السجل (harmony.log)",
     "settings.about.restartBtn": "إعادة التشغيل",
     "settings.about.exitBtn": "خروج",
-
     "hud.volume": "الصوت",
     "hud.muted": "مكتوم",
     "hud.brightness": "السطوع",
@@ -323,7 +309,6 @@
     "hud.filesCount": "{0} عناصر",
     "hud.capsOn": "Caps Lock مفعل",
     "hud.capsOff": "Caps Lock معطل",
-
     "settings.hud.section": "تنبيهات الجزيرة التفاعلية الحية",
     "settings.hud.masterTitle": "إشعارات النظام في الجزيرة التفاعلية",
     "settings.hud.masterDesc": "عرض إشعارات حية ومتحركة في الجزيرة التفاعلية لأحداث النظام.",
@@ -335,11 +320,9 @@
     "settings.hud.clipboardDesc": "عرض تأكيد سريع ومعاينة مصغرة عند نسخ لقطات الشاشة أو الملفات أو النصوص.",
     "settings.hud.capsTitle": "مؤشر Caps Lock",
     "settings.hud.capsDesc": "شارة متحركة موجزة عند تبديل مفتاح Caps Lock.",
-
     "download.downloading": "جاري التنزيل",
     "download.complete": "اكتمل التنزيل",
     "download.openFolder": "المجلد",
-
     "timer.quickTitle": "مؤقت سريع",
     "timer.title": "المؤقت",
     "timer.paused": "متوقف مؤقتاً",
@@ -350,13 +333,11 @@
     "timer.addOneMin": "+1 د",
     "timer.cancel": "إلغاء",
     "timer.dismiss": "إغلاق",
-
     "settings.live.section": "الأنشطة الحية للجزيرة التفاعلية",
     "settings.live.downloadsTitle": "متابعة التنزيلات الحية",
     "settings.live.downloadsDesc": "عرض تنزيلات المتصفح الجارية وإشعارات الاكتمال في الجزيرة التفاعلية.",
     "settings.live.timerTitle": "المؤقت السريع وبومودورو",
     "settings.live.timerDesc": "تفعيل مؤقت العد التنازلي الحي من لوحة الساعة والتقويم.",
-
     "widgets.prevMonth": "الشهر السابق",
     "widgets.nextMonth": "الشهر التالي",
     "widgets.clockAria": "أداة الساعة",
@@ -377,7 +358,6 @@
     "widgets.photoFolderBtn": "مجلد",
     "widgets.photoClearBtn": "مسح الصور",
     "widgets.photoEmpty": "اختر صورة أو مجلداً",
-
     "settings.widgets.section": "أدوات سطح المكتب",
     "settings.widgets.calendarTitle": "التقويم",
     "settings.widgets.calendarDesc": "يعرض الشهر الحالي مع أسهم التنقل بين الأشهر.",
@@ -407,7 +387,6 @@
     "settings.widgets.libraryTitle": "مكتبة الأدوات ({0}/{1} مفعلة)",
     "settings.widgets.libraryDesc": "تصفح 24 أداة ملونة ومطفأة وأضف ما يعجبك إلى سطح المكتب.",
     "settings.widgets.openLibraryBtn": "فتح مكتبة الأدوات",
-
     "desktop.widgetLibrary": "مكتبة الأدوات...",
     "widgets.worldClockTap": "اضغط للتغيير",
     "widgets.daysLeft": "متبقي {0} يوم",
@@ -420,7 +399,6 @@
     "widgets.habit2": "ماء 2 لتر",
     "widgets.habit3": "مشي",
     "widgets.nowPlayingEmpty": "لا يوجد وسائط قيد التشغيل",
-
     "widgetLib.modalTitle": "مكتبة الأدوات",
     "widgetLib.searchPlaceholder": "ابحث عن أداة...",
     "widgetLib.resetBtn": "إعادة تعيين المواضع",
@@ -434,7 +412,6 @@
     "widgetLib.cat.system": "النظام",
     "widgetLib.cat.productivity": "الإنتاجية",
     "widgetLib.cat.media": "الوسائط والصور",
-
     "widgetLib.calendar.title": "تقويم المكتب",
     "widgetLib.calendar.desc": "تقويم شهري مطفأ بشريط أحمر وأزرار تنقل.",
     "widgetLib.todayDate.title": "تاريخ اليوم",
@@ -482,6 +459,8 @@
     "widgetLib.nowPlaying.title": "قيد التشغيل الآن",
     "widgetLib.nowPlaying.desc": "بطاقة وسائط بألوان الغلاف مع أزرار التحكم.",
     "widgetLib.photoFrame.title": "إطار الصور",
-    "widgetLib.photoFrame.desc": "يعرض الصور المختارة أو مجلد صور محدد."
+    "widgetLib.photoFrame.desc": "يعرض الصور المختارة أو مجلد صور محدد.",
+    "widgetLib.desktopFull": "لا توجد مساحة فارغة على سطح المكتب لهذه الأداة",
+    "desktop.overflowMore": "+{0} أخرى"
   }
 }

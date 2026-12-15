@@ -2,6 +2,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import {
   ChevronDown,
   EthernetPort,
+  LayoutGrid,
   Music,
   Pause,
   Play,
@@ -226,6 +227,21 @@ export function HarmonyTopBar({ shell, theme }: HarmonyTopBarProps) {
           className={`flex h-[20px] w-[23px] items-center justify-center rounded-[5px] transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-sky-400 ${rightBtnClass}`}
         >
           <SlidersHorizontal className="h-[12px] w-[12px] stroke-[2]" aria-hidden="true" />
+        </button>
+
+        {/* Desktop Widget Library (1-click) */}
+        <button
+          type="button"
+          aria-label={t('widgetLib.modalTitle')}
+          onMouseEnter={(e) => showTopTooltip(t('widgetLib.modalTitle'), e)}
+          onMouseLeave={hideTopTooltip}
+          onClick={() => {
+            hideTopTooltip();
+            harmonyBridge.triggerAction('widget-gallery', undefined, undefined, true);
+          }}
+          className={`flex h-[20px] w-[23px] items-center justify-center rounded-[5px] transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-sky-400 ${rightBtnClass}`}
+        >
+          <LayoutGrid className="h-[12px] w-[12px] stroke-[2]" aria-hidden="true" />
         </button>
 
         {/* Real Windows 11 System Tray Overflow Chevron */}

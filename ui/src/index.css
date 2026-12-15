@@ -348,3 +348,21 @@ body,
 .hw-flap-tick {
   animation: hw-flap-pulse 240ms cubic-bezier(0.22, 1, 0.36, 1);
 }
+
+@keyframes desktop-refresh-blink {
+  0% {
+    opacity: 1;
+  }
+  28% {
+    opacity: 0.14;
+    transform: scale(0.992);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.desktop-refresh-blink {
+  animation: desktop-refresh-blink 190ms cubic-bezier(0.22, 1, 0.36, 1);
+}

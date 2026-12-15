@@ -20,7 +20,6 @@
     "common.window": "Pencere",
     "common.windowsCount": "{0} pencere",
     "common.cancel": "İptal",
-
     "system.noInternet": "İnternet yok",
     "system.noInternetConnection": "İnternet bağlantısı yok",
     "system.ethernet": "Ethernet",
@@ -39,7 +38,6 @@
     "system.fileExplorer": "Dosya Gezgini",
     "system.desktop": "Masaüstü",
     "system.recycleBin": "Geri Dönüşüm Kutusu",
-
     "topbar.ariaTop": "Üst Sistem Çubuğu",
     "topbar.ariaBottom": "Alt Sistem Çubuğu",
     "topbar.harmonySettingsTooltip": "HarmonyShell Ayarları & Çıkış",
@@ -57,7 +55,6 @@
     "topbar.controlCenterTooltip": "Kontrol Merkezi",
     "topbar.controlCenterAria": "Kontrol Merkezi",
     "topbar.clockAria": "{0}, saat {1}",
-
     "dock.ariaTop": "HarmonyOS Üst Dock",
     "dock.ariaBottom": "HarmonyOS Alt Dock",
     "dock.ariaNav": "Sabitlenmiş ve açık uygulamalar",
@@ -68,7 +65,6 @@
     "dock.unpin": "Sabitlemeyi Kaldır",
     "dock.pin": "Dock'a Sabitle",
     "dock.closeWindow": "Pencereyi Kapat",
-
     "desktop.view": "Görünüm",
     "desktop.showIcons": "Masaüstü öğelerini göster",
     "desktop.showWidgets": "Masaüstü widget'larını göster",
@@ -93,7 +89,6 @@
     "desktop.emptyRecycleBin": "Geri Dönüşüm Kutusunu Boşalt",
     "desktop.displaySettings": "Görüntü ayarları",
     "desktop.personalize": "Kişiselleştir",
-
     "widgets.calendarAria": "Takvim Widget",
     "widgets.weatherAria": "Hava Durumu Widget",
     "widgets.systemNotesAria": "Sistem ve Hızlı Not Widget",
@@ -111,7 +106,6 @@
     "widgets.weatherShowers": "Sağanak",
     "widgets.weatherStorm": "Fırtınalı",
     "widgets.weatherHighLow": "Y:{0}°  D:{1}°",
-
     "flyout.controlCenter": "Kontrol Merkezi",
     "flyout.bluetooth": "Bluetooth",
     "flyout.nightLight": "Gece ışığı",
@@ -169,7 +163,6 @@
     "flyout.searchItemTaskManager": "Görev Yöneticisi",
     "flyout.searchItemNotepad": "Not Defteri",
     "flyout.searchItemCalculator": "Hesap Makinesi",
-
     "tray.title": "Sistem Tepsisi",
     "tray.empty": "Arka planda çalışan sistem tepsisi uygulaması bulunamadı.",
     "tray.rightClickHint": "Sağ tık: uygulama menüsü",
@@ -179,7 +172,6 @@
     "tray.toggleLayout": "Yerleşim Modunu Değiştir (Standart / Ters)",
     "tray.harmonySettings": "HarmonyShell Ayarları...",
     "tray.exitRestore": "Çıkış (Görev Çubuğu ve İkonları Geri Getir)",
-
     "menu.harmonySettings": "HarmonyShell Ayarları...",
     "menu.layoutMode": "Yerleşim Modu",
     "menu.layoutInvertedBadge": "Ters (Dock Üstte)",
@@ -203,14 +195,12 @@
     "menu.dockIntelliHide": "Akıllı Gizle",
     "menu.dockAutoHide": "Otomatik Gizle",
     "menu.dockAlways": "Her Zaman Açık",
-
     "settings.title": "HarmonyShell Ayarları",
     "settings.sidebarStatus": "HarmonyShell v1.0 • Aktif",
     "settings.tab.general": "Genel & Başlangıç",
     "settings.tab.appearance": "Görünüm & Yerleşim",
     "settings.tab.dockDesktop": "Dock & Masaüstü",
     "settings.tab.about": "Hakkında & Tanılama",
-
     "settings.general.subtitle": "Dil seçimi, Windows otomatik başlatma, görev çubuğu ve kurtarma ayarları.",
     "settings.lang.title": "Uygulama Dili",
     "settings.lang.subtitle": "Windows dilini otomatik algılar veya yüklü JSON dil paketlerinden seçim yapmanızı sağlar.",
@@ -234,7 +224,6 @@
     "settings.recovery.restoreBtn": "Windows Kabuğunu Geri Yükle",
     "settings.recovery.restoreToast": "Windows görev çubuğu ve yerel masaüstü ikonları geri yüklendi.",
     "settings.recovery.exitBtn": "HarmonyShell'den Çık",
-
     "settings.appearance.subtitle": "Masaüstü yerleşim düzeni, şeffaf yüzey modu ve Dock ikon stili. Tüm değişiklikler anında uygulanır.",
     "settings.layout.section": "Yerleşim Modu",
     "settings.layout.standardTitle": "Standart Mod",
@@ -256,7 +245,6 @@
     "settings.monitor.primaryBadge": "Birincil",
     "settings.monitor.displayN": "Ekran {0}",
     "settings.monitor.windowsDisplayBtn": "Windows Ekran Ayarları",
-
     "settings.dockDesktop.subtitle": "Dock görünürlük davranışı, masaüstü ikonları, widget'lar ve sıralama düzeni.",
     "settings.dockMode.section": "Dock Davranışı",
     "settings.dockMode.intelliTitle": "Akıllı Gizle (IntelliHide)",
@@ -280,7 +268,6 @@
     "settings.desktop.sortNameToast": "Masaüstü ada göre sıralandı.",
     "settings.desktop.sortKindToast": "Masaüstü türe göre sıralandı.",
     "settings.desktop.sortDateToast": "Masaüstü değiştirilme tarihine göre sıralandı.",
-
     "settings.about.subtitle": "Canlı kaynak kullanımı, yapılandırma dosyaları ve bakım kısayolları.",
     "settings.about.heroSub": "Sürüm 1.0  •  {0}  •  Yerli WPF + WebView2",
     "settings.about.liveSection": "Canlı Durum",
@@ -299,7 +286,6 @@
     "settings.about.openLogBtn": "Günlüğü Aç (harmony.log)",
     "settings.about.restartBtn": "Yeniden Başlat",
     "settings.about.exitBtn": "Çıkış",
-
     "hud.volume": "Ses",
     "hud.muted": "Sessiz",
     "hud.brightness": "Parlaklık",
@@ -323,7 +309,6 @@
     "hud.filesCount": "{0} öğe",
     "hud.capsOn": "Caps Lock Açık",
     "hud.capsOff": "Caps Lock Kapalı",
-
     "settings.hud.section": "Dinamik Ada Canlı Bildirimleri",
     "settings.hud.masterTitle": "Dinamik Ada Sistem Bildirimleri",
     "settings.hud.masterDesc": "Sistem olaylarında Dinamik Ada'da animasyonlu canlı bildirimler gösterir.",
@@ -335,11 +320,9 @@
     "settings.hud.clipboardDesc": "Ekran görüntüsü, dosya veya metin kopyalandığında kısa onay ve önizleme gösterir.",
     "settings.hud.capsTitle": "Caps Lock Göstergesi",
     "settings.hud.capsDesc": "Caps Lock açılıp kapandığında kısa animasyonlu rozet gösterir.",
-
     "download.downloading": "İndiriliyor",
     "download.complete": "İndirme Tamamlandı",
     "download.openFolder": "Klasör",
-
     "timer.quickTitle": "Hızlı Zamanlayıcı",
     "timer.title": "Zamanlayıcı",
     "timer.paused": "Duraklatıldı",
@@ -350,13 +333,11 @@
     "timer.addOneMin": "+1 dk",
     "timer.cancel": "İptal",
     "timer.dismiss": "Kapat",
-
     "settings.live.section": "Dinamik Ada Canlı Aktiviteleri",
     "settings.live.downloadsTitle": "Canlı İndirme Takibi",
     "settings.live.downloadsDesc": "Aktif tarayıcı indirmelerini ve tamamlanma bildirimlerini Dinamik Ada'da gösterir.",
     "settings.live.timerTitle": "Hızlı Zamanlayıcı ve Pomodoro",
     "settings.live.timerDesc": "Saat ve Takvim panelinden canlı geri sayım sayacı başlatmayı etkinleştirir.",
-
     "widgets.prevMonth": "Önceki ay",
     "widgets.nextMonth": "Sonraki ay",
     "widgets.clockAria": "Saat Widget'ı",
@@ -377,7 +358,6 @@
     "widgets.photoFolderBtn": "Klasör",
     "widgets.photoClearBtn": "Fotoğrafları temizle",
     "widgets.photoEmpty": "Fotoğraf veya klasör seç",
-
     "settings.widgets.section": "Masaüstü Widget'ları",
     "settings.widgets.calendarTitle": "Takvim",
     "settings.widgets.calendarDesc": "Güncel ayı, haftanın günlerini ve ayı değiştirme oklarını gösterir.",
@@ -407,7 +387,6 @@
     "settings.widgets.libraryTitle": "Widget Kütüphanesi ({0}/{1} Aktif)",
     "settings.widgets.libraryDesc": "24 renkli ve mat widget arasından istediğinizi masaüstüne ekleyip düzenleyin.",
     "settings.widgets.openLibraryBtn": "Widget Kütüphanesini Aç",
-
     "desktop.widgetLibrary": "Widget Kütüphanesi...",
     "widgets.worldClockTap": "Değiştirmek için tıkla",
     "widgets.daysLeft": "{0} gün kaldı",
@@ -420,7 +399,6 @@
     "widgets.habit2": "2L Su",
     "widgets.habit3": "Yürüyüş",
     "widgets.nowPlayingEmpty": "Şu anda medya çalmıyor",
-
     "widgetLib.modalTitle": "Widget Kütüphanesi",
     "widgetLib.searchPlaceholder": "Widget ara...",
     "widgetLib.resetBtn": "Konumları Sıfırla",
@@ -434,7 +412,6 @@
     "widgetLib.cat.system": "Sistem",
     "widgetLib.cat.productivity": "Üretkenlik",
     "widgetLib.cat.media": "Medya & Fotoğraf",
-
     "widgetLib.calendar.title": "Masa Takvimi",
     "widgetLib.calendar.desc": "Kırmızı üst şeritli ve ay gezinme oklu net mat takvim.",
     "widgetLib.todayDate.title": "Bugün Kartı",
@@ -482,6 +459,8 @@
     "widgetLib.nowPlaying.title": "Şimdi Çalıyor",
     "widgetLib.nowPlaying.desc": "Albüm rengine bürünen kapak görselli müzik kontrol kartı.",
     "widgetLib.photoFrame.title": "Fotoğraf Çerçevesi",
-    "widgetLib.photoFrame.desc": "Seçilen fotoğrafları veya klasörü masaüstünde sergiler."
+    "widgetLib.photoFrame.desc": "Seçilen fotoğrafları veya klasörü masaüstünde sergiler.",
+    "widgetLib.desktopFull": "Masaüstünde bu widget için boş yer kalmadı",
+    "desktop.overflowMore": "+{0} öğe"
   }
 }

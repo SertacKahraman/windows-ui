@@ -169,7 +169,7 @@ internal sealed class ShellController : IDisposable
                     DesktopItems.SortDesktop("date");
                     break;
                 case "refresh":
-                    DesktopItems.RefreshNow();
+                    RefreshDesktopFull();
                     break;
                 case "toggleInverted":
                     ToggleInvertedLayout();
@@ -1004,6 +1004,14 @@ internal sealed class ShellController : IDisposable
                     OpenStatusFlyout(StatusFlyoutMode.SystemTray, msg.X.HasValue ? msg.X.Value + xOffset : null, fromStatusBar);
                     break;
 
+                case "action:widget-gallery":
+                    TooltipHud.HideImmediate();
+                    DockPreview.HideImmediate();
+                    FlyoutMenu.Hide();
+                    StatusFlyout.CloseFlyout();
+                    OpenWidgetGallery();
+                    break;
+
                 case "action:celia":
                     OpenShellQuickMenu(
                         msg.X.HasValue ? (msg.X.Value + xOffset) : (Monitors.ResolveTargetMonitor().DipRight - 40),
@@ -1207,7 +1215,7 @@ internal sealed class ShellController : IDisposable
                     break;
 
                 case "desktop:refresh":
-                    DesktopItems.RefreshNow();
+                    RefreshDesktopFull();
                     break;
 
                 case "desktop:wallpaperSettings":
@@ -1774,6 +1782,11 @@ internal sealed class ShellController : IDisposable
             },
             new()
             {
+                Label = Loc.T("widgetLib.modalTitle"),
+                OnClick = OpenWidgetGallery,
+            },
+            new()
+            {
                 Label = Loc.T("menu.desktopIcons"),
                 Badge = PinnedStore.Settings.ShowDesktopIcons ? Loc.T("common.on") : Loc.T("common.hidden"),
                 OnClick = () =>
@@ -1859,10 +1872,29 @@ internal sealed class ShellController : IDisposable
 
     public void ToggleInvertedLayout() => SetInvertedLayout(!PinnedStore.Settings.InvertedLayout);
 
+    public void RefreshDesktopFull()
+    {
+        DesktopItems.RefreshNow(clearIconCache: true);
+        WindowTracker.RefreshNow();
+        SampleLuminanceNow();
+        _desktopPost?.Invoke("{\"type\":\"desktop:refreshPulse\"}");
+    }
+
     public void SetInvertedLayout(bool nextInverted)
     {
         if (PinnedStore.Settings.InvertedLayout == nextInverted) return;
         PinnedStore.Settings.InvertedLayout = nextInverted;
+
+        // Rigid-shift saved widget coordinates by the 64px Dock zone height so widgets keep their exact arrangement without colliding
+        if (PinnedStore.Settings.WidgetPositions is { Count: > 0 } savedWidgets)
+        {
+            double deltaY = nextInverted ? 64.0 : -64.0;
+            foreach (var pos in savedWidgets.Values)
+            {
+                pos.Y = Math.Round(pos.Y + deltaY);
+            }
+        }
+
         PinnedStore.SaveSettings();
 
         TooltipHud.HideImmediate();

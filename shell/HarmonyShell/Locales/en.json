@@ -20,7 +20,6 @@
     "common.window": "Window",
     "common.windowsCount": "{0} windows",
     "common.cancel": "Cancel",
-
     "system.noInternet": "No internet",
     "system.noInternetConnection": "No internet connection",
     "system.ethernet": "Ethernet",
@@ -39,7 +38,6 @@
     "system.fileExplorer": "File Explorer",
     "system.desktop": "Desktop",
     "system.recycleBin": "Recycle Bin",
-
     "topbar.ariaTop": "Top System Bar",
     "topbar.ariaBottom": "Bottom System Bar",
     "topbar.harmonySettingsTooltip": "HarmonyShell Settings & Exit",
@@ -57,7 +55,6 @@
     "topbar.controlCenterTooltip": "Control Center",
     "topbar.controlCenterAria": "Control Center",
     "topbar.clockAria": "{0}, {1}",
-
     "dock.ariaTop": "HarmonyOS Top Dock",
     "dock.ariaBottom": "HarmonyOS Bottom Dock",
     "dock.ariaNav": "Pinned and open applications",
@@ -68,7 +65,6 @@
     "dock.unpin": "Unpin from Dock",
     "dock.pin": "Pin to Dock",
     "dock.closeWindow": "Close window",
-
     "desktop.view": "View",
     "desktop.showIcons": "Show desktop items",
     "desktop.showWidgets": "Show desktop widgets",
@@ -93,7 +89,6 @@
     "desktop.emptyRecycleBin": "Empty Recycle Bin",
     "desktop.displaySettings": "Display settings",
     "desktop.personalize": "Personalize",
-
     "widgets.calendarAria": "Calendar Widget",
     "widgets.weatherAria": "Weather Widget",
     "widgets.systemNotesAria": "System and Quick Notes Widget",
@@ -111,7 +106,6 @@
     "widgets.weatherShowers": "Showers",
     "widgets.weatherStorm": "Thunderstorm",
     "widgets.weatherHighLow": "H:{0}°  L:{1}°",
-
     "flyout.controlCenter": "Control Center",
     "flyout.bluetooth": "Bluetooth",
     "flyout.nightLight": "Night light",
@@ -169,7 +163,6 @@
     "flyout.searchItemTaskManager": "Task Manager",
     "flyout.searchItemNotepad": "Notepad",
     "flyout.searchItemCalculator": "Calculator",
-
     "tray.title": "System Tray",
     "tray.empty": "No background system tray apps found.",
     "tray.rightClickHint": "Right-click: app menu",
@@ -179,7 +172,6 @@
     "tray.toggleLayout": "Switch Layout Mode (Standard / Inverted)",
     "tray.harmonySettings": "HarmonyShell Settings...",
     "tray.exitRestore": "Exit (Restore Taskbar & Icons)",
-
     "menu.harmonySettings": "HarmonyShell Settings...",
     "menu.layoutMode": "Layout Mode",
     "menu.layoutInvertedBadge": "Inverted (Dock Top)",
@@ -203,14 +195,12 @@
     "menu.dockIntelliHide": "Smart Hide",
     "menu.dockAutoHide": "Auto Hide",
     "menu.dockAlways": "Always Visible",
-
     "settings.title": "HarmonyShell Settings",
     "settings.sidebarStatus": "HarmonyShell v1.0 • Active",
     "settings.tab.general": "General & Startup",
     "settings.tab.appearance": "Appearance & Layout",
     "settings.tab.dockDesktop": "Dock & Desktop",
     "settings.tab.about": "About & Diagnostics",
-
     "settings.general.subtitle": "Language, Windows startup, taskbar management, and emergency recovery options.",
     "settings.lang.title": "Display Language",
     "settings.lang.subtitle": "Follows Windows language automatically or lets you pick any installed JSON locale pack.",
@@ -234,7 +224,6 @@
     "settings.recovery.restoreBtn": "Restore Windows Shell",
     "settings.recovery.restoreToast": "Windows taskbar and native desktop icons have been restored.",
     "settings.recovery.exitBtn": "Exit HarmonyShell",
-
     "settings.appearance.subtitle": "Desktop layout orientation, translucent surfaces, and Dock icon style. All changes apply instantly.",
     "settings.layout.section": "Layout Mode",
     "settings.layout.standardTitle": "Standard Mode",
@@ -256,7 +245,6 @@
     "settings.monitor.primaryBadge": "Primary",
     "settings.monitor.displayN": "Display {0}",
     "settings.monitor.windowsDisplayBtn": "Windows Display Settings",
-
     "settings.dockDesktop.subtitle": "Dock visibility behavior, desktop icons, widgets, and icon arrangement.",
     "settings.dockMode.section": "Dock Behavior",
     "settings.dockMode.intelliTitle": "Smart Hide (IntelliHide)",
@@ -280,7 +268,6 @@
     "settings.desktop.sortNameToast": "Desktop sorted by name.",
     "settings.desktop.sortKindToast": "Desktop sorted by type.",
     "settings.desktop.sortDateToast": "Desktop sorted by date modified.",
-
     "settings.about.subtitle": "Live resource usage, configuration folders, and maintenance shortcuts.",
     "settings.about.heroSub": "Version 1.0  •  {0}  •  Native WPF + WebView2",
     "settings.about.liveSection": "Live Status",
@@ -299,7 +286,6 @@
     "settings.about.openLogBtn": "Open Log (harmony.log)",
     "settings.about.restartBtn": "Restart",
     "settings.about.exitBtn": "Exit",
-
     "hud.volume": "Volume",
     "hud.muted": "Muted",
     "hud.brightness": "Brightness",
@@ -323,7 +309,6 @@
     "hud.filesCount": "{0} items",
     "hud.capsOn": "Caps Lock On",
     "hud.capsOff": "Caps Lock Off",
-
     "settings.hud.section": "Dynamic Island Live HUD",
     "settings.hud.masterTitle": "Dynamic Island System HUD",
     "settings.hud.masterDesc": "Show animated live notifications in the Dynamic Island for system events.",
@@ -335,11 +320,9 @@
     "settings.hud.clipboardDesc": "Shows a brief confirmation and thumbnail when copying screenshots, files, or text.",
     "settings.hud.capsTitle": "Caps Lock Indicator",
     "settings.hud.capsDesc": "Brief animated badge when toggling Caps Lock.",
-
     "download.downloading": "Downloading",
     "download.complete": "Download Complete",
     "download.openFolder": "Folder",
-
     "timer.quickTitle": "Quick Timer",
     "timer.title": "Timer",
     "timer.paused": "Paused",
@@ -350,13 +333,11 @@
     "timer.addOneMin": "+1m",
     "timer.cancel": "Cancel",
     "timer.dismiss": "Dismiss",
-
     "settings.live.section": "Dynamic Island Live Activities",
     "settings.live.downloadsTitle": "Live Download Tracker",
     "settings.live.downloadsDesc": "Shows active browser downloads and completion alerts in the Dynamic Island.",
     "settings.live.timerTitle": "Quick Timer & Pomodoro",
     "settings.live.timerDesc": "Enables the live countdown timer from the Clock & Calendar panel.",
-
     "widgets.prevMonth": "Previous month",
     "widgets.nextMonth": "Next month",
     "widgets.clockAria": "Clock Widget",
@@ -377,7 +358,6 @@
     "widgets.photoFolderBtn": "Folder",
     "widgets.photoClearBtn": "Clear photos",
     "widgets.photoEmpty": "Choose a photo or folder",
-
     "settings.widgets.section": "Desktop Widgets",
     "settings.widgets.calendarTitle": "Calendar",
     "settings.widgets.calendarDesc": "Displays the current month with quick month navigation arrows.",
@@ -407,7 +387,6 @@
     "settings.widgets.libraryTitle": "Widget Library ({0}/{1} Active)",
     "settings.widgets.libraryDesc": "Browse 24 colorful & matte widgets and place any combination on your desktop.",
     "settings.widgets.openLibraryBtn": "Open Widget Library",
-
     "desktop.widgetLibrary": "Widget Library...",
     "widgets.worldClockTap": "Tap to change",
     "widgets.daysLeft": "{0}d left",
@@ -420,7 +399,6 @@
     "widgets.habit2": "Water 2L",
     "widgets.habit3": "Walk",
     "widgets.nowPlayingEmpty": "No media playing",
-
     "widgetLib.modalTitle": "Widget Library",
     "widgetLib.searchPlaceholder": "Search widgets...",
     "widgetLib.resetBtn": "Reset Positions",
@@ -434,7 +412,6 @@
     "widgetLib.cat.system": "System",
     "widgetLib.cat.productivity": "Productivity",
     "widgetLib.cat.media": "Media & Photos",
-
     "widgetLib.calendar.title": "Desk Calendar",
     "widgetLib.calendar.desc": "Crisp tear-off monthly calendar with red header & navigation.",
     "widgetLib.todayDate.title": "Today Poster",
@@ -482,6 +459,8 @@
     "widgetLib.nowPlaying.title": "Now Playing",
     "widgetLib.nowPlaying.desc": "Album-tinted media card with cover art & playback controls.",
     "widgetLib.photoFrame.title": "Photo Frame",
-    "widgetLib.photoFrame.desc": "Displays chosen photos or cycles through a selected folder."
+    "widgetLib.photoFrame.desc": "Displays chosen photos or cycles through a selected folder.",
+    "widgetLib.desktopFull": "No open space left on desktop for this widget",
+    "desktop.overflowMore": "+{0} more"
   }
 }

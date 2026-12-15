@@ -40,6 +40,7 @@ class DefaultHarmonyBridge implements HarmonyBridge {
   private dockExternalDragMoveListeners = new Set<(x: number) => void>();
   private dockExternalDragEndListeners = new Set<() => void>();
   private openWidgetGalleryListeners = new Set<() => void>();
+  private desktopRefreshPulseListeners = new Set<() => void>();
   private feedbackCounter = 0;
   private extraAppCursor = 0;
 
@@ -149,6 +150,10 @@ class DefaultHarmonyBridge implements HarmonyBridge {
     }
     if (msg.type === 'widget:openGallery') {
       for (const listener of this.openWidgetGalleryListeners) listener();
+      return;
+    }
+    if (msg.type === 'desktop:refreshPulse') {
+      for (const listener of this.desktopRefreshPulseListeners) listener();
       return;
     }
     if (msg.type === 'desktop:menuData' && msg.payload) {
@@ -480,7 +485,8 @@ class DefaultHarmonyBridge implements HarmonyBridge {
       | 'celia'
       | 'calendar'
       | 'system-tray'
-      | 'tray-item',
+      | 'tray-item'
+      | 'widget-gallery',
     payload?: string,
     anchorX?: number,
     fromTop = false
@@ -503,6 +509,7 @@ class DefaultHarmonyBridge implements HarmonyBridge {
       calendar: ['Takvim & Bildirimler', 'Win+N tetiklendi'],
       'system-tray': ['Sistem Tepsisi', 'Arka plan uygulamaları'],
       'tray-item': [payload ?? 'Sistem Tepsisi', 'Arka plan uygulama simgesi'],
+      'widget-gallery': ['Widget Kütüphanesi', 'Widget galerisi açıldı'],
     };
 
     const [label, detail] = map[action];
@@ -820,6 +827,15 @@ class DefaultHarmonyBridge implements HarmonyBridge {
 
   public desktopRefresh() {
     this.postToNative('desktop:refresh');
+    if (this.isNativeHost) return;
+    for (const listener of this.desktopRefreshPulseListeners) listener();
+  }
+
+  public onDesktopRefreshPulse(listener: () => void): () => void {
+    this.desktopRefreshPulseListeners.add(listener);
+    return () => {
+      this.desktopRefreshPulseListeners.delete(listener);
+    };
   }
 
   public desktopWallpaperSettings() {

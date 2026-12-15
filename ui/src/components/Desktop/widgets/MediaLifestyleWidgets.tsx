@@ -1,4 +1,4 @@
-import { useEffect, useState, type CSSProperties } from 'react';
+import { useEffect, useId, useState, type CSSProperties } from 'react';
 import {
   ChevronLeft,
   ChevronRight,
@@ -60,7 +60,19 @@ function FeatherPlayPauseIcon({ playing }: { playing: boolean }) {
   );
 }
 
-// 23. BetterMacWidgets-Style Feathered Artwork Now Playing Card (330×158)
+function hexToRgb(hex: string): { r: number; g: number; b: number } {
+  const clean = hex.trim().replace(/^#/, '');
+  if (/^[0-9a-fA-F]{6}([0-9a-fA-F]{2})?$/.test(clean)) {
+    return {
+      r: parseInt(clean.slice(0, 2), 16),
+      g: parseInt(clean.slice(2, 4), 16),
+      b: parseInt(clean.slice(4, 6), 16),
+    };
+  }
+  return { r: 108, g: 82, b: 224 };
+}
+
+// 23. BetterMacWidgets-Style Liquid Glass Now Playing Card (330×158)
 export function NowPlayingWidget({
   media,
   locale,
@@ -68,8 +80,10 @@ export function NowPlayingWidget({
   media?: MediaSessionInfo;
   locale?: UiLocaleBundle;
 }) {
+  const uid = useId().replace(/:/g, '');
   const hasMedia = Boolean(media?.hasMedia);
-  const accent = media?.accentHex || '#5B3FD9';
+  const accent = media?.accentHex || '#6C52E0';
+  const { r, g, b } = hexToRgb(accent);
   const syncedPos = media?.positionSeconds ?? 0;
   const duration = media?.durationSeconds ?? 0;
   const isPlaying = Boolean(media?.isPlaying);
@@ -92,19 +106,78 @@ export function NowPlayingWidget({
     duration > 1 ? Math.max(0, Math.min(100, (livePos / duration) * 100)) : 0;
   const remaining = duration > 1 ? Math.max(0, duration - livePos) : 0;
 
-  const cardStyle: CSSProperties = hasMedia
-    ? {
-        backgroundColor: '#2B2158',
-        backgroundImage: `radial-gradient(circle at 86% 24%, ${accent}C4 0%, rgba(28,22,58,0.92) 72%, #171429 100%)`,
-        boxShadow:
-          'inset 0 1px 0 rgba(255,255,255,0.28), inset 0 0 0 1px rgba(255,255,255,0.16), 0 18px 36px rgba(0,0,0,0.44)',
-      }
-    : {
-        backgroundColor: '#1E1A36',
-        backgroundImage: 'linear-gradient(145deg, #2D255C 0%, #171429 100%)',
-        boxShadow:
-          'inset 0 1px 0 rgba(255,255,255,0.16), inset 0 0 0 1px rgba(255,255,255,0.1), 0 18px 36px rgba(0,0,0,0.42)',
-      };
+  const rimGradId = `np-rim-grad-${uid}`;
+  const innerRimGradId = `np-inner-rim-${uid}`;
+
+  const cardStyle: CSSProperties = {
+    backgroundColor: 'transparent',
+    boxShadow: '0 18px 42px rgba(0,0,0,0.36), 0 4px 12px rgba(0,0,0,0.22)',
+  };
+
+  const rightGlassStyle: CSSProperties = {
+    backdropFilter: 'blur(26px) saturate(195%) brightness(1.06)',
+    WebkitBackdropFilter: 'blur(26px) saturate(195%) brightness(1.06)',
+    maskImage:
+      'linear-gradient(to right, rgba(0,0,0,0) 28%, rgba(0,0,0,0.72) 46%, rgba(0,0,0,1) 58%, rgba(0,0,0,1) 100%)',
+    WebkitMaskImage:
+      'linear-gradient(to right, rgba(0,0,0,0) 28%, rgba(0,0,0,0.72) 46%, rgba(0,0,0,1) 58%, rgba(0,0,0,1) 100%)',
+    backgroundImage: `linear-gradient(132deg, rgba(255,255,255,0.24) 0%, rgba(${r},${g},${b},0.22) 34%, rgba(${r},${g},${b},0.32) 70%, rgba(255,255,255,0.14) 100%), linear-gradient(180deg, rgba(255,255,255,0.16) 0%, rgba(14,16,28,0.14) 55%, rgba(10,12,22,0.22) 100%)`,
+  };
+
+  const idleGlassStyle: CSSProperties = {
+    backdropFilter: 'blur(26px) saturate(185%)',
+    WebkitBackdropFilter: 'blur(26px) saturate(185%)',
+    backgroundImage:
+      'linear-gradient(138deg, rgba(255,255,255,0.20) 0%, rgba(255,255,255,0.08) 46%, rgba(14,18,32,0.22) 100%)',
+  };
+
+  const glassOverlaySvg = (
+    <svg
+      viewBox="0 0 330 158"
+      className="pointer-events-none absolute inset-0 z-20 h-full w-full"
+      aria-hidden="true"
+    >
+      <defs>
+        <linearGradient id={rimGradId} x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.68" />
+          <stop offset="28%" stopColor="#FFFFFF" stopOpacity="0.22" />
+          <stop offset="52%" stopColor="#FFFFFF" stopOpacity="0.08" />
+          <stop offset="78%" stopColor="#FFFFFF" stopOpacity="0.26" />
+          <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0.58" />
+        </linearGradient>
+        <linearGradient id={innerRimGradId} x1="50%" y1="0%" x2="50%" y2="100%">
+          <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.30" />
+          <stop offset="25%" stopColor="#FFFFFF" stopOpacity="0.06" />
+          <stop offset="85%" stopColor="#FFFFFF" stopOpacity="0.04" />
+          <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0.20" />
+        </linearGradient>
+      </defs>
+
+      {/* Outer & inner Apple Liquid Glass specular bevel rims */}
+      <rect
+        x="0.75"
+        y="0.75"
+        width="328.5"
+        height="156.5"
+        rx="25.25"
+        fill="none"
+        stroke={`url(#${rimGradId})`}
+        strokeWidth="1.35"
+      />
+      <rect
+        x="1.75"
+        y="1.75"
+        width="326.5"
+        height="154.5"
+        rx="24.25"
+        fill="none"
+        stroke={`url(#${innerRimGradId})`}
+        strokeWidth="0.9"
+      />
+    </svg>
+  );
+
+  const hasArtwork = Boolean(hasMedia && media?.thumbnailDataUrl);
 
   return (
     <section
@@ -112,119 +185,88 @@ export function NowPlayingWidget({
       style={cardStyle}
       className="relative flex h-[158px] w-[330px] overflow-hidden rounded-[26px] text-white"
     >
-      {/* Subtle decorative sweeping wave layer matching reference */}
-      <svg
-        viewBox="0 0 330 158"
-        className="pointer-events-none absolute inset-0 h-full w-full"
-        aria-hidden="true"
-      >
-        <path
-          d="M140,0 C192,28 175,92 246,120 C285,135 312,134 330,126 L330,158 L120,158 Z"
-          fill={accent}
-          opacity="0.22"
-        />
-        <path
-          d="M172,0 C215,38 242,72 330,78 L330,0 Z"
-          fill="#FFFFFF"
-          opacity="0.06"
-        />
-      </svg>
-
-      {hasMedia && media ? (
+      {hasMedia && media && hasArtwork ? (
         <>
-          {/* Left full-height edge-to-edge album artwork feathered into card backdrop */}
+          {/* Layer 1A: Crisp edge-to-edge left artwork smoothly feathered into glass */}
           <div
             className="pointer-events-none absolute inset-y-0 left-0 w-[56%]"
             style={{
-              maskImage: 'linear-gradient(to right, rgba(0,0,0,1) 42%, rgba(0,0,0,0) 98%)',
+              maskImage:
+                'linear-gradient(to right, rgba(0,0,0,1) 0%, rgba(0,0,0,1) 50%, rgba(0,0,0,0.62) 72%, rgba(0,0,0,0) 100%)',
               WebkitMaskImage:
-                'linear-gradient(to right, rgba(0,0,0,1) 42%, rgba(0,0,0,0) 98%)',
+                'linear-gradient(to right, rgba(0,0,0,1) 0%, rgba(0,0,0,1) 50%, rgba(0,0,0,0.62) 72%, rgba(0,0,0,0) 100%)',
             }}
           >
-            {media.thumbnailDataUrl ? (
-              <img
-                src={media.thumbnailDataUrl}
-                alt={media.title}
-                draggable={false}
-                className="h-full w-full object-cover"
-              />
-            ) : (
-              <div
-                className="flex h-full w-full items-center justify-center"
-                style={{
-                  backgroundImage: `linear-gradient(155deg, ${accent}AA 0%, #181430 100%)`,
-                }}
-              >
-                <Music className="h-10 w-10 text-white/45" />
-              </div>
-            )}
+            <img
+              src={media.thumbnailDataUrl!}
+              alt={media.title}
+              draggable={false}
+              className="h-full w-full object-cover"
+            />
           </div>
 
-          {/* Subtle dark scrim under right text on very bright artwork */}
+          {/* Layer 1B: Subtle blurred artwork ambient bleed into right glass */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-y-0 right-0 w-[64%] bg-gradient-to-l from-black/32 via-black/14 to-transparent"
+            className="pointer-events-none absolute inset-0"
+            style={{
+              maskImage:
+                'linear-gradient(to right, rgba(0,0,0,0) 28%, rgba(0,0,0,0.85) 50%, rgba(0,0,0,0.36) 80%, rgba(0,0,0,0.16) 100%)',
+              WebkitMaskImage:
+                'linear-gradient(to right, rgba(0,0,0,0) 28%, rgba(0,0,0,0.85) 50%, rgba(0,0,0,0.36) 80%, rgba(0,0,0,0.16) 100%)',
+            }}
+          >
+            <img
+              src={media.thumbnailDataUrl!}
+              alt=""
+              draggable={false}
+              className="h-full w-full scale-[1.18] object-cover opacity-[0.34]"
+              style={{ filter: 'blur(26px) saturate(1.75) brightness(1.02)' }}
+            />
+          </div>
+
+          {/* Layer 2: Right-side true translucent Liquid Glass pane */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0"
+            style={rightGlassStyle}
           />
 
-          {/* Top-left Source App Pill */}
-          {media.sourceApp && (
-            <span className="pointer-events-none absolute top-2.5 left-3 z-20 rounded-full bg-black/52 px-2 py-0.5 text-[9px] font-bold tracking-[0.06em] text-white/95 uppercase backdrop-blur-xs">
-              {media.sourceApp}
-            </span>
-          )}
+          {/* Layer 3: Liquid Glass specular bevel rims */}
+          {glassOverlaySvg}
 
-          {/* Bottom-left Live EQ Pill */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute bottom-2.5 left-3 z-20 flex h-[22px] items-center gap-[3px] rounded-full bg-black/54 px-2.5 backdrop-blur-xs"
-          >
-            {[0, 140, 280, 90].map((delayMs, i) => (
-              <span
-                key={i}
-                style={
-                  isPlaying
-                    ? { animationDelay: `${delayMs}ms`, height: i % 2 === 0 ? '10px' : '12px' }
-                    : { transform: 'scaleY(0.35)', height: '10px' }
-                }
-                className={`w-[2.2px] rounded-full bg-white ${
-                  isPlaying ? 'media-eq-bar' : 'opacity-70'
-                }`}
-              />
-            ))}
-          </div>
-
-          {/* Right Track Details + Timeline + Pure White Controls */}
-          <div className="relative z-10 ml-[122px] flex h-full min-w-0 flex-1 flex-col justify-between py-4 pr-4">
+          {/* Layer 4: Right Track Details, Timeline & Pure White Controls */}
+          <div className="relative z-10 ml-[126px] flex h-full min-w-0 flex-1 flex-col justify-between py-3.5 pr-4">
             <div className="min-w-0 pt-0.5">
-              <div className="truncate text-[16px] leading-tight font-bold tracking-[-0.015em] text-white drop-shadow-xs">
+              <div className="truncate text-[16px] leading-tight font-bold tracking-[-0.015em] text-white drop-shadow-[0_1px_6px_rgba(0,0,0,0.45)]">
                 {media.title}
               </div>
-              <div className="mt-0.5 truncate text-[12px] font-medium text-white/82">
+              <div className="mt-0.5 truncate text-[12px] font-medium text-white/86 drop-shadow-[0_1px_4px_rgba(0,0,0,0.4)]">
                 {media.artist || media.sourceApp}
               </div>
             </div>
 
             <div className="flex items-center gap-2 pt-1">
-              <span className="w-[26px] shrink-0 text-[10px] font-semibold text-white/80 tabular-nums">
+              <span className="w-[26px] shrink-0 text-[10px] font-semibold text-white/85 tabular-nums drop-shadow-[0_1px_4px_rgba(0,0,0,0.4)]">
                 {duration > 1 ? formatMediaClock(livePos) : '0:00'}
               </span>
-              <div className="h-[4.5px] flex-1 overflow-hidden rounded-full bg-white/28">
+              <div className="h-[5px] flex-1 overflow-hidden rounded-full bg-white/28">
                 <div
-                  className="h-full rounded-full bg-white transition-[width] duration-300"
+                  className="h-full rounded-full bg-white shadow-[0_0_8px_rgba(255,255,255,0.5)] transition-[width] duration-300"
                   style={{ width: `${progressPct}%` }}
                 />
               </div>
-              <span className="w-[30px] shrink-0 text-right text-[10px] font-semibold text-white/80 tabular-nums">
+              <span className="w-[30px] shrink-0 text-right text-[10px] font-semibold text-white/85 tabular-nums drop-shadow-[0_1px_4px_rgba(0,0,0,0.4)]">
                 {duration > 1 ? `-${formatMediaClock(remaining)}` : '0:00'}
               </span>
             </div>
 
-            <div className="flex items-center justify-center gap-6 pt-0.5">
+            <div className="flex items-center justify-center gap-5 pt-0.5">
               <button
                 type="button"
                 onClick={() => harmonyBridge.mediaPrevious()}
                 aria-label="Previous"
-                className="flex h-7 w-7 items-center justify-center rounded-full text-white/92 transition-transform hover:scale-110 active:scale-95"
+                className="flex h-7 w-7 items-center justify-center rounded-full text-white/95 drop-shadow-[0_1px_5px_rgba(0,0,0,0.42)] transition-all hover:scale-110 hover:bg-white/16 active:scale-95"
               >
                 <FeatherRewindIcon />
               </button>
@@ -232,7 +274,7 @@ export function NowPlayingWidget({
                 type="button"
                 onClick={() => harmonyBridge.mediaPlayPause()}
                 aria-label="Play/Pause"
-                className="flex h-8 w-8 items-center justify-center rounded-full text-white transition-transform hover:scale-112 active:scale-95"
+                className="flex h-8 w-8 items-center justify-center rounded-full text-white drop-shadow-[0_1px_6px_rgba(0,0,0,0.45)] transition-all hover:scale-112 hover:bg-white/16 active:scale-95"
               >
                 <FeatherPlayPauseIcon playing={isPlaying} />
               </button>
@@ -240,7 +282,75 @@ export function NowPlayingWidget({
                 type="button"
                 onClick={() => harmonyBridge.mediaNext()}
                 aria-label="Next"
-                className="flex h-7 w-7 items-center justify-center rounded-full text-white/92 transition-transform hover:scale-110 active:scale-95"
+                className="flex h-7 w-7 items-center justify-center rounded-full text-white/95 drop-shadow-[0_1px_5px_rgba(0,0,0,0.42)] transition-all hover:scale-110 hover:bg-white/16 active:scale-95"
+              >
+                <FeatherForwardIcon />
+              </button>
+            </div>
+          </div>
+        </>
+      ) : hasMedia && media ? (
+        <>
+          {/* Option A: Full-Width Pure Liquid Glass layout when site provides no real artwork */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0"
+            style={{
+              backdropFilter: 'blur(26px) saturate(190%) brightness(1.06)',
+              WebkitBackdropFilter: 'blur(26px) saturate(190%) brightness(1.06)',
+              backgroundImage:
+                'linear-gradient(135deg, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0.09) 48%, rgba(12,15,26,0.24) 100%)',
+            }}
+          />
+          {glassOverlaySvg}
+
+          <div className="relative z-10 flex h-full w-full flex-col justify-between px-5 py-3.5 text-center">
+            <div className="min-w-0 pt-0.5">
+              <div className="truncate text-[15.5px] leading-tight font-bold tracking-[-0.015em] text-white drop-shadow-[0_1px_6px_rgba(0,0,0,0.45)]">
+                {media.title}
+              </div>
+              <div className="mt-1 truncate text-[11.5px] font-medium text-white/80 drop-shadow-[0_1px_4px_rgba(0,0,0,0.4)]">
+                {media.artist || media.sourceApp}
+              </div>
+            </div>
+
+            <div className="flex items-center gap-2.5 px-1">
+              <span className="w-[28px] shrink-0 text-left text-[10px] font-semibold text-white/85 tabular-nums drop-shadow-[0_1px_4px_rgba(0,0,0,0.4)]">
+                {duration > 1 ? formatMediaClock(livePos) : '0:00'}
+              </span>
+              <div className="h-[5px] flex-1 overflow-hidden rounded-full bg-white/28">
+                <div
+                  className="h-full rounded-full bg-white shadow-[0_0_8px_rgba(255,255,255,0.5)] transition-[width] duration-300"
+                  style={{ width: `${progressPct}%` }}
+                />
+              </div>
+              <span className="w-[32px] shrink-0 text-right text-[10px] font-semibold text-white/85 tabular-nums drop-shadow-[0_1px_4px_rgba(0,0,0,0.4)]">
+                {duration > 1 ? `-${formatMediaClock(remaining)}` : '0:00'}
+              </span>
+            </div>
+
+            <div className="flex items-center justify-center gap-6 pb-0.5">
+              <button
+                type="button"
+                onClick={() => harmonyBridge.mediaPrevious()}
+                aria-label="Previous"
+                className="flex h-7 w-7 items-center justify-center rounded-full text-white/95 drop-shadow-[0_1px_5px_rgba(0,0,0,0.42)] transition-all hover:scale-110 hover:bg-white/16 active:scale-95"
+              >
+                <FeatherRewindIcon />
+              </button>
+              <button
+                type="button"
+                onClick={() => harmonyBridge.mediaPlayPause()}
+                aria-label="Play/Pause"
+                className="flex h-8 w-8 items-center justify-center rounded-full text-white drop-shadow-[0_1px_6px_rgba(0,0,0,0.45)] transition-all hover:scale-112 hover:bg-white/16 active:scale-95"
+              >
+                <FeatherPlayPauseIcon playing={isPlaying} />
+              </button>
+              <button
+                type="button"
+                onClick={() => harmonyBridge.mediaNext()}
+                aria-label="Next"
+                className="flex h-7 w-7 items-center justify-center rounded-full text-white/95 drop-shadow-[0_1px_5px_rgba(0,0,0,0.42)] transition-all hover:scale-110 hover:bg-white/16 active:scale-95"
               >
                 <FeatherForwardIcon />
               </button>
@@ -248,14 +358,22 @@ export function NowPlayingWidget({
           </div>
         </>
       ) : (
-        <div className="relative z-10 flex flex-1 flex-col items-center justify-center gap-2 text-center">
-          <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-white/10 text-white/75 ring-1 ring-white/15">
-            <Music className="h-5 w-5" />
+        <>
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0"
+            style={idleGlassStyle}
+          />
+          {glassOverlaySvg}
+          <div className="relative z-10 flex flex-1 flex-col items-center justify-center gap-2 text-center">
+            <div className="flex h-11 w-11 items-center justify-center rounded-2xl border border-white/25 bg-white/14 text-white/85 backdrop-blur-md">
+              <Music className="h-5 w-5" />
+            </div>
+            <div className="text-[12px] font-medium text-white/85 drop-shadow-[0_1px_4px_rgba(0,0,0,0.4)]">
+              {tr(locale, 'widgets.nowPlayingEmpty')}
+            </div>
           </div>
-          <div className="text-[12px] font-medium text-white/70">
-            {tr(locale, 'widgets.nowPlayingEmpty')}
-          </div>
-        </div>
+        </>
       )}
     </section>
   );

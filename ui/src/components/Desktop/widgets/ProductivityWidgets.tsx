@@ -639,6 +639,8 @@ function StocksMiniChart({
 
 export function CurrencyWidget({ locale }: { locale?: UiLocaleBundle }) {
   const [targetIdx, setTargetIdx] = useState(0);
+  const [spinDeg, setSpinDeg] = useState(0);
+  const [refreshing, setRefreshing] = useState(false);
   const targetCur = TARGET_CURRENCIES[targetIdx % TARGET_CURRENCIES.length];
   const [cache, setCache] = useState<FinanceRatesCache>(() => {
     try {
@@ -738,6 +740,16 @@ export function CurrencyWidget({ locale }: { locale?: UiLocaleBundle }) {
     }
   };
 
+  const handleRefresh = async () => {
+    setSpinDeg((d) => d + 360);
+    setRefreshing(true);
+    try {
+      await fetchRates(targetCur);
+    } finally {
+      setRefreshing(false);
+    }
+  };
+
   useEffect(() => {
     const stale = Date.now() - cache.fetchedAtMs > 6 * 3600 * 1000 || cache.target !== targetCur;
     if (stale) {
@@ -761,19 +773,23 @@ export function CurrencyWidget({ locale }: { locale?: UiLocaleBundle }) {
         <button
           type="button"
           onClick={() => setTargetIdx((i) => (i + 1) % TARGET_CURRENCIES.length)}
-          className="flex items-center gap-1 text-[10.5px] font-bold tracking-[0.03em] text-white/88 hover:text-white"
+          className="text-[10.5px] font-bold tracking-[0.03em] text-white/88 transition-colors hover:text-white"
         >
-          <span className="h-1.5 w-1.5 rounded-full bg-[#30D158]" />
-          <span>{targetCur}</span>
+          {targetCur}
         </button>
 
         <button
           type="button"
-          onClick={() => void fetchRates(targetCur)}
+          onClick={() => void handleRefresh()}
           aria-label={tr(locale, 'common.refresh')}
-          className="flex h-4.5 w-4.5 items-center justify-center rounded-full bg-white/8 text-white/60 transition-colors hover:bg-white/16 hover:text-white"
+          className="flex h-4.5 w-4.5 items-center justify-center rounded-full bg-white/8 text-white/60 transition-all duration-150 hover:bg-white/16 hover:text-white active:scale-90"
         >
-          <RefreshCw className="h-2.5 w-2.5" />
+          <RefreshCw
+            style={{ transform: `rotate(${spinDeg}deg)` }}
+            className={`h-2.5 w-2.5 transition-transform duration-500 ease-out ${
+              refreshing ? 'text-white' : ''
+            }`}
+          />
         </button>
       </div>
 
