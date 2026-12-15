@@ -1,0 +1,45 @@
+# Node / Vite / TypeScript
+node_modules/
+dist/
+dist-ssr/
+.vite/
+*.tsbuildinfo
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.env
+.env.local
+.env.*.local
+
+# .NET / C# / WPF / Visual Studio
+[Bb]in/
+[Oo]bj/
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.cache
+*.pdb
+*.nupkg
+*.snupkg
+TestResults/
+publish/
+artifacts/
+
+# WebView2 runtime cache
+*.WebView2/
+EBWebView/
+
+# OS / Editor / Temp
+Thumbs.db
+ehthumbs.db
+desktop.ini
+.DS_Store
+*.log
+*.tmp
+*.bak
+*.swp
+*~
+.idea/

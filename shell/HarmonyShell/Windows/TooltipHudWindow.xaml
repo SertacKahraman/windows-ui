@@ -1,0 +1,91 @@
+<Window x:Class="HarmonyShell.Windows.TooltipHudWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        ResizeMode="NoResize"
+        ShowInTaskbar="False"
+        ShowActivated="False"
+        Topmost="True"
+        SizeToContent="WidthAndHeight">
+    <Border x:Name="PillBorder"
+            CornerRadius="12"
+            Padding="11,6"
+            BorderThickness="1"
+            Background="#EE242424"
+            BorderBrush="#1AFFFFFF"
+            MaxWidth="312">
+        <Border.Effect>
+            <DropShadowEffect BlurRadius="20" ShadowDepth="5" Opacity="0.48" Color="#000000" />
+        </Border.Effect>
+        <Grid>
+            <!-- Simple text tooltip & Volume HUD (no status dot) -->
+            <StackPanel x:Name="SimpleHudPanel"
+                        Orientation="Horizontal"
+                        VerticalAlignment="Center">
+                <TextBlock x:Name="PrimaryText"
+                           FontFamily="Segoe UI Variable Text, Segoe UI"
+                           FontSize="12"
+                           FontWeight="Medium"
+                           Foreground="#F2FFFFFF"
+                           TextTrimming="CharacterEllipsis"
+                           MaxWidth="250"
+                           VerticalAlignment="Center" />
+                <Border x:Name="VolumeBarTrack"
+                        Width="62"
+                        Height="4"
+                        CornerRadius="2"
+                        Margin="8,0,8,0"
+                        Background="#33FFFFFF"
+                        VerticalAlignment="Center"
+                        Visibility="Collapsed">
+                    <Border x:Name="VolumeBarFill"
+                            HorizontalAlignment="Left"
+                            Height="4"
+                            CornerRadius="2"
+                            Background="#38BDF8"
+                            Width="32" />
+                </Border>
+                <TextBlock x:Name="SecondaryText"
+                           FontFamily="Segoe UI Variable Text, Segoe UI"
+                           FontSize="11.5"
+                           Foreground="#B8FFFFFF"
+                           VerticalAlignment="Center"
+                           Visibility="Collapsed" />
+            </StackPanel>
+
+            <!-- Interactive running-app hover panel (left X close button + single or multi-window list) -->
+            <StackPanel x:Name="AppWindowsPanel"
+                        Orientation="Vertical"
+                        Visibility="Collapsed">
+                <DockPanel x:Name="AppHeaderPanel"
+                           Margin="7,2,7,5"
+                           Visibility="Collapsed">
+                    <TextBlock x:Name="AppHeaderCount"
+                               DockPanel.Dock="Right"
+                               Margin="12,0,0,0"
+                               FontFamily="Segoe UI Variable Text, Segoe UI"
+                               FontSize="11"
+                               Foreground="#99FFFFFF"
+                               VerticalAlignment="Center" />
+                    <TextBlock x:Name="AppHeaderTitle"
+                               FontFamily="Segoe UI Variable Text, Segoe UI"
+                               FontSize="11"
+                               FontWeight="SemiBold"
+                               Foreground="#A8FFFFFF"
+                               TextTrimming="CharacterEllipsis"
+                               MaxWidth="190"
+                               VerticalAlignment="Center" />
+                </DockPanel>
+                <Border x:Name="AppHeaderDivider"
+                        Height="1"
+                        Margin="4,0,4,4"
+                        Background="#17FFFFFF"
+                        Visibility="Collapsed" />
+                <StackPanel x:Name="WindowListStack"
+                            Orientation="Vertical" />
+            </StackPanel>
+        </Grid>
+    </Border>
+</Window>

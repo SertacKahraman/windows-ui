@@ -1,0 +1,350 @@
+@import "tailwindcss";
+
+:root {
+  --harmony-font: 'HarmonyOS Sans', 'Inter', 'Segoe UI Variable', 'Segoe UI', system-ui, -apple-system, sans-serif;
+
+  /* Dark frosted glass navbar tokens (matches HarmonyOS 5 PC dark wallpaper) */
+  --bar-bg-dark: rgba(13, 16, 23, 0.72);
+  --bar-border-dark: rgba(255, 255, 255, 0.11);
+  --bar-sheen-dark: rgba(255, 255, 255, 0.05);
+  --bar-fg-dark: rgba(255, 255, 255, 0.92);
+  --bar-muted-dark: rgba(255, 255, 255, 0.68);
+  --bar-hover-dark: rgba(255, 255, 255, 0.11);
+  --bar-active-dark: rgba(255, 255, 255, 0.17);
+  --bar-divider-dark: rgba(255, 255, 255, 0.16);
+
+  /* Light frosted glass navbar tokens */
+  --bar-bg-light: rgba(244, 246, 251, 0.76);
+  --bar-border-light: rgba(15, 23, 42, 0.09);
+  --bar-sheen-light: rgba(255, 255, 255, 0.65);
+  --bar-fg-light: rgba(15, 23, 42, 0.92);
+  --bar-muted-light: rgba(15, 23, 42, 0.62);
+  --bar-hover-light: rgba(15, 23, 42, 0.07);
+  --bar-active-light: rgba(15, 23, 42, 0.12);
+  --bar-divider-light: rgba(15, 23, 42, 0.14);
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: var(--harmony-font);
+  background: transparent;
+}
+
+/* HarmonyOS continuous-feeling squircle silhouette */
+.harmony-squircle {
+  border-radius: 10.5px;
+  box-shadow:
+    inset 0 0.5px 0.5px rgba(255, 255, 255, 0.36),
+    inset 0 -0.5px 1px rgba(0, 0, 0, 0.24),
+    0 3px 8px rgba(0, 0, 0, 0.32);
+}
+
+/* Navbar surface variants */
+.harmony-bar-dark {
+  background:
+    linear-gradient(180deg, var(--bar-sheen-dark) 0%, transparent 45%),
+    var(--bar-bg-dark);
+  border-top: 1px solid var(--bar-border-dark);
+  backdrop-filter: blur(28px) saturate(165%);
+  -webkit-backdrop-filter: blur(28px) saturate(165%);
+  color: var(--bar-fg-dark);
+}
+
+.harmony-bar-light {
+  background:
+    linear-gradient(180deg, var(--bar-sheen-light) 0%, transparent 45%),
+    var(--bar-bg-light);
+  border-top: 1px solid var(--bar-border-light);
+  backdrop-filter: blur(28px) saturate(175%);
+  -webkit-backdrop-filter: blur(28px) saturate(175%);
+  color: var(--bar-fg-light);
+}
+
+/* Pure 100% transparent dynamic surface (zero background, zero border) */
+.harmony-bar-native-adaptive {
+  background: transparent;
+  border-top: none;
+  box-shadow: none;
+}
+
+/* Transparent with smooth bottom-up scrim gradient (zero sharp top edge) */
+.harmony-bar-native-scrim {
+  background: linear-gradient(
+    to top,
+    rgba(4, 7, 15, 0.62) 0%,
+    rgba(6, 10, 20, 0.26) 56%,
+    rgba(6, 10, 20, 0) 100%
+  );
+  border-top: none;
+  box-shadow: none;
+  color: var(--bar-fg-dark);
+}
+
+/* Transparent top bar with top-down scrim gradient */
+.harmony-topbar-native-scrim {
+  background: linear-gradient(
+    to bottom,
+    rgba(4, 7, 15, 0.56) 0%,
+    rgba(6, 10, 20, 0.22) 60%,
+    rgba(6, 10, 20, 0) 100%
+  );
+  border-bottom: none;
+  box-shadow: none;
+  color: var(--bar-fg-dark);
+}
+
+.harmony-topbar-native-dark {
+  background: linear-gradient(
+    180deg,
+    rgba(12, 18, 32, 0.22) 0%,
+    rgba(8, 12, 24, 0.14) 100%
+  );
+  border-bottom: 1px solid rgba(206, 228, 255, 0.14);
+  color: var(--bar-fg-dark);
+}
+
+.harmony-topbar-native-light {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.36) 0%,
+    rgba(235, 242, 252, 0.18) 100%
+  );
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+  color: var(--bar-fg-light);
+}
+
+/* Crisp readability shadows for floating text/icons over live wallpaper */
+.harmony-float-fg-dark {
+  color: rgba(255, 255, 255, 0.94);
+  filter: drop-shadow(0 1px 2.5px rgba(0, 0, 0, 0.72));
+}
+
+.harmony-float-fg-light {
+  color: rgba(15, 23, 42, 0.94);
+  filter: drop-shadow(0 1px 2px rgba(255, 255, 255, 0.8));
+}
+
+/* Native Windows 11 DWM Acrylic surfaces (refined deep smoked & bright frost) */
+.harmony-bar-native-dark {
+  background:
+    radial-gradient(58% 140% at 50% 0%, rgba(120, 178, 255, 0.11) 0%, transparent 70%),
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.08) 0%,
+      rgba(12, 18, 32, 0.14) 55%,
+      rgba(6, 10, 20, 0.28) 100%
+    );
+  border-top: 1px solid rgba(206, 228, 255, 0.18);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09);
+  color: var(--bar-fg-dark);
+}
+
+.harmony-bar-native-light {
+  background:
+    radial-gradient(58% 140% at 50% 0%, rgba(255, 255, 255, 0.42) 0%, transparent 72%),
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.38) 0%,
+      rgba(235, 242, 252, 0.16) 100%
+    );
+  border-top: 1px solid rgba(255, 255, 255, 0.65);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75);
+  color: var(--bar-fg-light);
+}
+
+/* Adaptive HarmonyOS squircle glass plate for real Windows .exe icons */
+.harmony-adaptive-plate-dark {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.16) 0%,
+    rgba(255, 255, 255, 0.07) 100%
+  );
+  border-radius: 9px;
+  box-shadow:
+    inset 0 0.5px 0.5px rgba(255, 255, 255, 0.34),
+    inset 0 -0.5px 1px rgba(0, 0, 0, 0.25),
+    0 2px 6px rgba(0, 0, 0, 0.28);
+}
+
+.harmony-adaptive-plate-light {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.88) 0%,
+    rgba(232, 238, 249, 0.72) 100%
+  );
+  border-radius: 9px;
+  box-shadow:
+    inset 0 0.5px 0.5px rgba(255, 255, 255, 0.9),
+    0 1.5px 5px rgba(15, 23, 42, 0.12);
+}
+
+/* Popover / Context Menu surface — matches Windows 11 Quick Settings (Wi-Fi) & Search panel */
+.harmony-popover-dark {
+  background: rgba(36, 36, 36, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.088);
+  box-shadow:
+    0 16px 38px rgba(0, 0, 0, 0.52),
+    0 2px 8px rgba(0, 0, 0, 0.30),
+    inset 0 1px 0 rgba(255, 255, 255, 0.055);
+  backdrop-filter: blur(40px) saturate(155%);
+  -webkit-backdrop-filter: blur(40px) saturate(155%);
+  color: rgba(255, 255, 255, 0.95);
+}
+
+.harmony-popover-light {
+  background: rgba(243, 243, 243, 0.92);
+  border: 1px solid rgba(0, 0, 0, 0.085);
+  box-shadow:
+    0 16px 36px rgba(0, 0, 0, 0.16),
+    0 2px 8px rgba(0, 0, 0, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(40px) saturate(150%);
+  -webkit-backdrop-filter: blur(40px) saturate(150%);
+  color: rgba(24, 24, 24, 0.94);
+}
+
+/* Luminous HarmonyOS Celia ring animation */
+@keyframes celia-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.celia-ring-glow {
+  background: conic-gradient(
+    from 210deg,
+    #38bdf8,
+    #6366f1,
+    #c084fc,
+    #fb7185,
+    #38bdf8
+  );
+  animation: celia-spin 9s linear infinite;
+}
+
+/* Subtle live music equalizer bars for playing media */
+@keyframes eq-bar {
+  0%, 100% {
+    transform: scaleY(0.32);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.media-eq-bar {
+  transform-origin: bottom;
+  animation: eq-bar 0.9s ease-in-out infinite;
+}
+
+/* Transparent checkerboard for WebView2 transparency test mode */
+.transparency-grid {
+  background-color: #161922;
+  background-image:
+    linear-gradient(45deg, #212634 25%, transparent 25%),
+    linear-gradient(-45deg, #212634 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #212634 75%),
+    linear-gradient(-45deg, transparent 75%, #212634 75%);
+  background-size: 24px 24px;
+  background-position: 0 0, 0 12px, 12px -12px, -12px 0;
+}
+
+/* Lightweight GPU desktop widget ambient animations */
+@keyframes hw-rain-fall {
+  0% {
+    transform: translate3d(0, -18px, 0) rotate(14deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.55;
+  }
+  85% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translate3d(-18px, 148px, 0) rotate(14deg);
+    opacity: 0;
+  }
+}
+
+@keyframes hw-snow-drift {
+  0% {
+    transform: translate3d(0, -12px, 0);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.72;
+  }
+  50% {
+    transform: translate3d(8px, 72px, 0);
+  }
+  100% {
+    transform: translate3d(-6px, 152px, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes hw-star-twinkle {
+  0%, 100% {
+    opacity: 0.25;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 0.92;
+    transform: scale(1.2);
+  }
+}
+
+@keyframes hw-sun-pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.72;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 1;
+  }
+}
+
+@keyframes hw-flap-pulse {
+  0% {
+    transform: perspective(240px) rotateX(-16deg);
+  }
+  65% {
+    transform: perspective(240px) rotateX(4deg);
+  }
+  100% {
+    transform: perspective(240px) rotateX(0deg);
+  }
+}
+
+.hw-rain-drop {
+  animation: hw-rain-fall var(--dur, 1.15s) linear infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+.hw-snow-flake {
+  animation: hw-snow-drift var(--dur, 3.4s) ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+.hw-star-dot {
+  animation: hw-star-twinkle var(--dur, 2.8s) ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+.hw-sun-halo {
+  animation: hw-sun-pulse 4.8s ease-in-out infinite;
+}
+
+.hw-flap-tick {
+  animation: hw-flap-pulse 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
