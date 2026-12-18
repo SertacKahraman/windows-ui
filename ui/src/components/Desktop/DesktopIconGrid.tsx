@@ -1,6 +1,6 @@
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ChevronUp, FileText, Layers } from 'lucide-react';
-import { harmonyBridge } from '../../bridge/harmonyBridge';
+import { sertachUIBridge } from '../../bridge/sertachUIBridge';
 import type { DesktopItem, UiLocaleBundle } from '../../bridge/types';
 import { tr } from '../../i18n/i18n';
 
@@ -316,7 +316,7 @@ export const DesktopIconGrid = memo(function DesktopIconGrid({
     const key = `${maxCols}x${maxRows}`;
     if (key === lastReportedGridRef.current) return;
     lastReportedGridRef.current = key;
-    harmonyBridge.desktopReportGridMetrics(maxCols, maxRows);
+    sertachUIBridge.desktopReportGridMetrics(maxCols, maxRows);
   }, [maxCols, maxRows]);
 
   const slotToPixel = useCallback(
@@ -384,7 +384,7 @@ export const DesktopIconGrid = memo(function DesktopIconGrid({
         e.preventDefault();
         for (const id of selectedIds) {
           const found = placedItems.find((p) => p.item.id === id);
-          if (found) harmonyBridge.desktopOpen(found.item.path);
+          if (found) sertachUIBridge.desktopOpen(found.item.path);
         }
         return;
       }
@@ -403,7 +403,7 @@ export const DesktopIconGrid = memo(function DesktopIconGrid({
         for (const id of selectedIds) {
           const found = placedItems.find((p) => p.item.id === id);
           if (found && found.item.kind !== 'recycle-bin') {
-            harmonyBridge.desktopRecycle(found.item.path);
+            sertachUIBridge.desktopRecycle(found.item.path);
           }
         }
         onSelectionChange([]);
@@ -580,11 +580,11 @@ export const DesktopIconGrid = memo(function DesktopIconGrid({
         }
         dragRef.current = null;
         setDragVisual(null);
-        harmonyBridge.desktopDragEnd();
+        sertachUIBridge.desktopDragEnd();
       }
     };
 
-    const unsubscribeHandoff = harmonyBridge.onNativeDragHandoff(() => {
+    const unsubscribeHandoff = sertachUIBridge.onNativeDragHandoff(() => {
       if (rafRef.current != null) {
         window.cancelAnimationFrame(rafRef.current);
         rafRef.current = null;
@@ -609,11 +609,11 @@ export const DesktopIconGrid = memo(function DesktopIconGrid({
       if (paths.length > 0) {
         // Keep original desktop icon dimmed while the native Windows Shell drag ghost follows the cursor
         setOutboundDragIds(new Set(droppableMembers.map((m) => m.item.id)));
-        harmonyBridge.desktopBeginNativeDrag(paths);
+        sertachUIBridge.desktopBeginNativeDrag(paths);
       }
     });
 
-    const unsubscribeNativeEnd = harmonyBridge.onNativeDragEnded(() => {
+    const unsubscribeNativeEnd = sertachUIBridge.onNativeDragEnded(() => {
       setOutboundDragIds((prev) => (prev.size === 0 ? prev : new Set()));
     });
 
@@ -643,7 +643,7 @@ export const DesktopIconGrid = memo(function DesktopIconGrid({
         .filter((m) => m.item.kind !== 'recycle-bin')
         .map((m) => m.item.path);
       if (realPaths.length > 0) {
-        harmonyBridge.desktopDragStart(realPaths);
+        sertachUIBridge.desktopDragStart(realPaths);
       }
     }
 
@@ -694,7 +694,7 @@ export const DesktopIconGrid = memo(function DesktopIconGrid({
     dragRef.current = null;
     setDragVisual(null);
     if (session.moved) {
-      harmonyBridge.desktopDragEnd();
+      sertachUIBridge.desktopDragEnd();
     }
 
     if (cancelled) return;
@@ -706,7 +706,7 @@ export const DesktopIconGrid = memo(function DesktopIconGrid({
           .filter((m) => m.item.kind !== 'recycle-bin')
           .map((m) => m.item.path);
         if (droppablePaths.length > 0) {
-          harmonyBridge.desktopDropIntoTarget(droppablePaths, computed.dropTargetItem.path, {
+          sertachUIBridge.desktopDropIntoTarget(droppablePaths, computed.dropTargetItem.path, {
             ctrlKey: e.ctrlKey,
             shiftKey: e.shiftKey,
             altKey: e.altKey,
@@ -719,7 +719,7 @@ export const DesktopIconGrid = memo(function DesktopIconGrid({
       }
 
       if (computed.dCol !== 0 || computed.dRow !== 0) {
-        harmonyBridge.desktopMoveBatch(
+        sertachUIBridge.desktopMoveBatch(
           computed.targets.map((t) => ({ path: t.path, col: t.col, row: t.row })),
           maxCols,
           maxRows
@@ -737,7 +737,7 @@ export const DesktopIconGrid = memo(function DesktopIconGrid({
   const commitRename = (item: DesktopItem) => {
     const trimmed = renameDraft.trim();
     if (trimmed && trimmed !== item.name) {
-      harmonyBridge.desktopRename(item.path, trimmed);
+      sertachUIBridge.desktopRename(item.path, trimmed);
     }
     onFinishRename();
   };
@@ -853,7 +853,7 @@ export const DesktopIconGrid = memo(function DesktopIconGrid({
             onPointerCancel={(e) => finishDrag(e, true)}
             onDoubleClick={(e) => {
               e.stopPropagation();
-              if (!isRenaming) harmonyBridge.desktopOpen(item.path);
+              if (!isRenaming) sertachUIBridge.desktopOpen(item.path);
             }}
             onContextMenu={(e) => {
               e.preventDefault();
@@ -964,7 +964,7 @@ export const DesktopIconGrid = memo(function DesktopIconGrid({
                 <button
                   key={item.id}
                   type="button"
-                  onDoubleClick={() => harmonyBridge.desktopOpen(item.path)}
+                  onDoubleClick={() => sertachUIBridge.desktopOpen(item.path)}
                   onContextMenu={(e) => {
                     e.preventDefault();
                     e.stopPropagation();

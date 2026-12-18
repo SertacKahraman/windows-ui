@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type PointerEvent } from 'react';
 import { AnimatePresence } from 'framer-motion';
 import type { DockApp, IconStyleMode, UiLocaleBundle } from '../../bridge/types';
-import { harmonyBridge } from '../../bridge/harmonyBridge';
+import { sertachUIBridge } from '../../bridge/sertachUIBridge';
 import { tr } from '../../i18n/i18n';
 import { DockContextMenu } from './DockContextMenu';
 import { DockItem } from './DockItem';
@@ -11,7 +11,6 @@ const DRAG_THRESHOLD_PX = 6;
 
 interface DragSession {
   appId: string;
-  isPinned: boolean;
   fromIndex: number;
   pointerId: number;
   startX: number;
@@ -20,7 +19,6 @@ interface DragSession {
   minDeltaX: number;
   maxDeltaX: number;
   pinnedCentersX: number[];
-  pinnedRightEdgeX: number;
   pinnedIdsSnapshot: string[];
   capturedElement: HTMLButtonElement | null;
   active: boolean;
@@ -30,7 +28,6 @@ interface DragSession {
 
 interface ActiveDragVisual {
   appId: string;
-  isPinned: boolean;
   fromIndex: number;
   deltaX: number;
   targetIndex: number | null;
@@ -64,6 +61,7 @@ export function CenterDock({
   } | null>(null);
   const [dragVisual, setDragVisual] = useState<ActiveDragVisual | null>(null);
 
+  const dockRef = useRef<HTMLElementTagNameMap['nav']>(null);
   const pinnedSlotRefs = useRef<Map<string, HTMLDivElement>>(new Map());
   const dragRef = useRef<DragSession | null>(null);
   const rafRef = useRef<number | null>(null);
@@ -83,8 +81,8 @@ export function CenterDock({
       d.active = true;
       setHoveredIndex(null);
       if (isNativeHost) {
-        harmonyBridge.hideNativeTooltip();
-        harmonyBridge.dockDragStart();
+        sertachUIBridge.hideNativeTooltip();
+        sertachUIBridge.dockDragStart();
       }
     }
 
@@ -93,30 +91,17 @@ export function CenterDock({
     const dragCenterX = d.originCenterX + clampedDeltaX;
     let nextTarget: number | null = null;
 
-    if (d.isPinned) {
-      const count = d.pinnedCentersX.length;
-      if (count > 0) {
-        let idx = 0;
-        for (let i = 0; i < count; i++) {
-          if (dragCenterX > d.pinnedCentersX[i]) idx = i + 1;
-        }
-        // Adjust insertion cursor to final target slot index in [0..count-1]
-        if (idx > d.fromIndex) idx -= 1;
-        nextTarget = Math.max(0, Math.min(count - 1, idx));
-      } else {
-        nextTarget = d.fromIndex;
+    const count = d.pinnedCentersX.length;
+    if (count > 0) {
+      let idx = 0;
+      for (let i = 0; i < count; i++) {
+        if (dragCenterX > d.pinnedCentersX[i]) idx = i + 1;
       }
+      // Adjust insertion cursor to final target slot index in [0..count-1]
+      if (idx > d.fromIndex) idx -= 1;
+      nextTarget = Math.max(0, Math.min(count - 1, idx));
     } else {
-      // Unpinned running app dragged left onto the pinned section -> auto-pin at drop slot
-      if (d.pinnedCentersX.length === 0 || dragCenterX <= d.pinnedRightEdgeX + 26) {
-        let idx = 0;
-        for (let i = 0; i < d.pinnedCentersX.length; i++) {
-          if (dragCenterX > d.pinnedCentersX[i]) idx = i + 1;
-        }
-        nextTarget = Math.max(0, Math.min(d.pinnedCentersX.length, idx));
-      } else {
-        nextTarget = null;
-      }
+      nextTarget = d.fromIndex;
     }
 
     d.deltaX = clampedDeltaX;
@@ -129,7 +114,6 @@ export function CenterDock({
         if (!cur || !cur.active) return;
         setDragVisual({
           appId: cur.appId,
-          isPinned: cur.isPinned,
           fromIndex: cur.fromIndex,
           deltaX: cur.deltaX,
           targetIndex: cur.targetIndex,
@@ -142,8 +126,7 @@ export function CenterDock({
     const d = dragRef.current;
     if (!d) return;
 
-    const { appId, isPinned, fromIndex, targetIndex, pinnedIdsSnapshot, capturedElement, pointerId } =
-      d;
+    const { fromIndex, targetIndex, pinnedIdsSnapshot, capturedElement, pointerId } = d;
     const wasActive = d.active;
     dragRef.current = null;
 
@@ -164,7 +147,7 @@ export function CenterDock({
     }
 
     if (wasActive && isNativeHost) {
-      harmonyBridge.dockDragEnd();
+      sertachUIBridge.dockDragEnd();
     }
 
     if (wasActive || pointerMovedFar) {
@@ -176,17 +159,13 @@ export function CenterDock({
 
     if (!wasActive || cancelled || targetIndex === null) return;
 
-    if (isPinned) {
-      if (targetIndex !== fromIndex) {
-        const ordered = [...pinnedIdsSnapshot];
-        const [moved] = ordered.splice(fromIndex, 1);
-        if (moved) {
-          ordered.splice(targetIndex, 0, moved);
-          harmonyBridge.reorderPinnedApps(ordered);
-        }
+    if (targetIndex !== fromIndex) {
+      const ordered = [...pinnedIdsSnapshot];
+      const [moved] = ordered.splice(fromIndex, 1);
+      if (moved) {
+        ordered.splice(targetIndex, 0, moved);
+        sertachUIBridge.reorderPinnedApps(ordered);
       }
-    } else {
-      harmonyBridge.pinAppAt(appId, targetIndex);
     }
   };
 
@@ -201,12 +180,12 @@ export function CenterDock({
         endActiveDrag(false);
       }
     };
-    const unsubMove = harmonyBridge.onDockExternalDragMove((localX) => {
+    const unsubMove = sertachUIBridge.onDockExternalDragMove((localX) => {
       if (dragRef.current?.active) {
         applyDragClientX(localX);
       }
     });
-    const unsubEnd = harmonyBridge.onDockExternalDragEnd(() => {
+    const unsubEnd = sertachUIBridge.onDockExternalDragEnd(() => {
       if (dragRef.current) {
         endActiveDrag(false);
       }
@@ -235,7 +214,7 @@ export function CenterDock({
   const openContextMenu = (appId: string, anchorX: number) => {
     if (dragVisual !== null) return;
     if (isNativeHost) {
-      harmonyBridge.openNativeDockMenu(appId, anchorX);
+      sertachUIBridge.openNativeDockMenu(appId, anchorX);
       return;
     }
     setMenuState({ appId, anchorX });
@@ -244,19 +223,16 @@ export function CenterDock({
   const beginDragCandidate = (
     event: PointerEvent<HTMLButtonElement>,
     app: DockApp,
-    isPinned: boolean,
     index: number
   ) => {
     if (event.button !== 0) return;
 
     const pinnedCentersX: number[] = [];
-    let pinnedRightEdgeX = 0;
     for (const p of pinnedApps) {
       const el = pinnedSlotRefs.current.get(p.id);
       if (el) {
         const rc = el.getBoundingClientRect();
         pinnedCentersX.push(rc.left + rc.width / 2);
-        pinnedRightEdgeX = Math.max(pinnedRightEdgeX, rc.right);
       }
     }
 
@@ -265,11 +241,14 @@ export function CenterDock({
 
     const minCenter =
       pinnedCentersX.length > 0 ? pinnedCentersX[0] - 8 : originCenterX - 32;
-    const maxCenter = isPinned
-      ? pinnedCentersX.length > 0
-        ? pinnedCentersX[pinnedCentersX.length - 1] + 8
-        : originCenterX + 32
-      : originCenterX + 12;
+    const dockRect = dockRef.current?.getBoundingClientRect();
+    const maxCenter =
+      pinnedCentersX.length > 0
+        ? Math.max(
+            pinnedCentersX[pinnedCentersX.length - 1] + 8,
+            dockRect ? dockRect.right - 20 : originCenterX + 32
+          )
+        : originCenterX + 32;
 
     try {
       event.currentTarget.setPointerCapture(event.pointerId);
@@ -279,7 +258,6 @@ export function CenterDock({
 
     dragRef.current = {
       appId: app.id,
-      isPinned,
       fromIndex: index,
       pointerId: event.pointerId,
       startX: event.clientX,
@@ -288,12 +266,11 @@ export function CenterDock({
       minDeltaX: Math.min(0, minCenter - originCenterX),
       maxDeltaX: Math.max(0, maxCenter - originCenterX),
       pinnedCentersX,
-      pinnedRightEdgeX,
       pinnedIdsSnapshot: pinnedApps.map((a) => a.id),
       capturedElement: event.currentTarget,
       active: false,
       deltaX: 0,
-      targetIndex: isPinned ? index : null,
+      targetIndex: index,
     };
   };
 
@@ -329,26 +306,18 @@ export function CenterDock({
 
   const handleActivate = (appId: string) => {
     if (suppressClickRef.current || dragVisual !== null) return;
-    harmonyBridge.activateApp(appId);
+    sertachUIBridge.activateApp(appId);
   };
 
   const computePinnedShiftX = (slotIndex: number): number => {
     if (!dragVisual) return 0;
-    if (dragVisual.isPinned) {
-      const { fromIndex, targetIndex } = dragVisual;
-      if (targetIndex === null || slotIndex === fromIndex) return 0;
-      if (fromIndex < targetIndex && slotIndex > fromIndex && slotIndex <= targetIndex) {
-        return -SLOT_STEP_PX;
-      }
-      if (fromIndex > targetIndex && slotIndex >= targetIndex && slotIndex < fromIndex) {
-        return SLOT_STEP_PX;
-      }
-      return 0;
+    const { fromIndex, targetIndex } = dragVisual;
+    if (targetIndex === null || slotIndex === fromIndex) return 0;
+    if (fromIndex < targetIndex && slotIndex > fromIndex && slotIndex <= targetIndex) {
+      return -SLOT_STEP_PX;
     }
-
-    // Unpinned running app hovering over pinned area -> gentle symmetric parting
-    if (dragVisual.targetIndex !== null) {
-      return slotIndex >= dragVisual.targetIndex ? 7 : -7;
+    if (fromIndex > targetIndex && slotIndex >= targetIndex && slotIndex < fromIndex) {
+      return SLOT_STEP_PX;
     }
     return 0;
   };
@@ -356,13 +325,14 @@ export function CenterDock({
   return (
     <>
       <nav
+        ref={dockRef}
         aria-label={tr(locale, 'dock.ariaNav')}
         className={`flex items-center justify-center gap-[9px] px-2 ${
           inverted ? 'pb-[4px]' : 'pt-[4px]'
         }`}
         onMouseLeave={() => {
           setHoveredIndex(null);
-          if (isNativeHost && dragVisual === null) harmonyBridge.hideNativeTooltip();
+          if (isNativeHost && dragVisual === null) sertachUIBridge.hideNativeTooltip();
         }}
       >
         {/* Fixed leftmost Windows 11 Start / Apps button (never draggable) */}
@@ -379,20 +349,34 @@ export function CenterDock({
           isHovered={hoveredIndex === 0}
           onHoverStart={() => setHoveredIndex(0)}
           onHoverEnd={() => setHoveredIndex((cur) => (cur === 0 ? null : cur))}
-          onClick={() => harmonyBridge.triggerAction('app-drawer')}
+          onClick={() => sertachUIBridge.triggerAction('app-drawer')}
+        />
+
+        <DockItem
+          label="Windows Search"
+          glyphId="windows-search"
+          iconStyle={iconStyle}
+          isNativeHost={isNativeHost}
+          inverted={inverted}
+          magnification={magnification}
+          suppressTooltip={dragVisual !== null}
+          theme={theme}
+          distanceFromHover={getDistance(1)}
+          isHovered={hoveredIndex === 1}
+          onHoverStart={() => setHoveredIndex(1)}
+          onHoverEnd={() => setHoveredIndex((cur) => (cur === 1 ? null : cur))}
+          onClick={() => sertachUIBridge.triggerAction('windows-search')}
         />
 
         {/* Pinned apps (horizontally reorderable via pointer-capture drag) */}
         {pinnedApps.map((app, i) => {
-          const itemIdx = i + 1;
+          const itemIdx = i + 2;
           const isThisDragged = dragVisual?.appId === app.id;
-          const showInsertBefore =
-            dragVisual !== null && !dragVisual.isPinned && dragVisual.targetIndex === i;
           const showInsertAfter =
             dragVisual !== null &&
-            !dragVisual.isPinned &&
             i === pinnedApps.length - 1 &&
-            dragVisual.targetIndex === pinnedApps.length;
+            dragVisual.fromIndex !== i &&
+            dragVisual.targetIndex === i;
 
           return (
             <div
@@ -403,12 +387,6 @@ export function CenterDock({
               }}
               className="relative flex items-center"
             >
-              {showInsertBefore && (
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute -left-[6px] top-1/2 z-20 h-[28px] w-[3px] -translate-y-1/2 rounded-full bg-sky-400 shadow-[0_0_8px_rgba(56,189,248,0.85)]"
-                />
-              )}
               <DockItem
                 appId={app.id}
                 label={app.name}
@@ -445,7 +423,7 @@ export function CenterDock({
                   const rect = event.currentTarget.getBoundingClientRect();
                   openContextMenu(app.id, rect.left + rect.width / 2);
                 }}
-                onPointerDown={(e) => beginDragCandidate(e, app, true, i)}
+                onPointerDown={(e) => beginDragCandidate(e, app, i)}
                 onPointerMove={updateDragMove}
                 onPointerUp={(e) => finishDrag(e, false)}
                 onPointerCancel={(e) => finishDrag(e, true)}
@@ -471,10 +449,9 @@ export function CenterDock({
           />
         )}
 
-        {/* Unpinned currently running apps (drag left onto pinned section to pin at chosen slot!) */}
+        {/* Unpinned running apps activate on click; pin them explicitly from the context menu. */}
         {runningOnlyApps.map((app, i) => {
-          const itemIdx = pinnedApps.length + 1 + i;
-          const isThisDragged = dragVisual?.appId === app.id;
+          const itemIdx = pinnedApps.length + 2 + i;
           return (
             <DockItem
               key={app.id}
@@ -499,8 +476,6 @@ export function CenterDock({
               theme={theme}
               distanceFromHover={getDistance(itemIdx)}
               isHovered={hoveredIndex === itemIdx}
-              isDragging={isThisDragged}
-              dragOffsetX={isThisDragged ? dragVisual.deltaX : 0}
               suppressTooltip={dragVisual !== null}
               onHoverStart={() => setHoveredIndex(itemIdx)}
               onHoverEnd={() =>
@@ -512,11 +487,6 @@ export function CenterDock({
                 const rect = event.currentTarget.getBoundingClientRect();
                 openContextMenu(app.id, rect.left + rect.width / 2);
               }}
-              onPointerDown={(e) => beginDragCandidate(e, app, false, i)}
-              onPointerMove={updateDragMove}
-              onPointerUp={(e) => finishDrag(e, false)}
-              onPointerCancel={(e) => finishDrag(e, true)}
-              onLostPointerCapture={handleLostPointerCapture}
             />
           );
         })}

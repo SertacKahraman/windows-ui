@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { X } from 'lucide-react';
-import { harmonyBridge } from '../../bridge/harmonyBridge';
+import { sertachUIBridge } from '../../bridge/sertachUIBridge';
 import type {
   DesktopItem,
   MediaSessionInfo,
@@ -201,7 +201,7 @@ function DraggableWidget({
       setDragOffset(null);
       if (snapped.valid) {
         onCommitPosition(id, snapped.x, snapped.y);
-        harmonyBridge.widgetMove(id, snapped.x, snapped.y);
+        sertachUIBridge.widgetMove(id, snapped.x, snapped.y);
       }
       return;
     }
@@ -232,7 +232,7 @@ function DraggableWidget({
       {/* Hover-only quick remove pill in top-left corner */}
       <button
         type="button"
-        onClick={() => harmonyBridge.widgetHide(id)}
+        onClick={() => sertachUIBridge.widgetHide(id)}
         title={tr(locale, 'widgetLib.remove')}
         aria-label={tr(locale, 'widgetLib.remove')}
         className="absolute -top-1.5 -left-1.5 z-40 flex h-5 w-5 items-center justify-center rounded-full bg-[#1F2129] text-white/85 opacity-0 shadow-md ring-1 ring-white/18 transition-opacity duration-150 group-hover/wrap:opacity-100 hover:bg-rose-500 hover:text-white"

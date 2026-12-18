@@ -4,14 +4,14 @@ import {
   DesktopStage,
   type BackdropMode,
 } from './components/DesktopBackdrop/DesktopStage';
-import { HarmonyNavbar } from './components/Navbar/HarmonyNavbar';
-import { HarmonyTopBar } from './components/TopBar/HarmonyTopBar';
-import { useHarmonyShell } from './hooks/useHarmonyShell';
+import { SertachUINavbar } from './components/Navbar/SertachUINavbar';
+import { SertachUITopBar } from './components/TopBar/SertachUITopBar';
+import { useSertachUI } from './hooks/useSertachUI';
 
 type RenderMode = 'preview' | 'topbar' | 'dock' | 'desktop' | 'bar';
 
 export function App() {
-  const shell = useHarmonyShell();
+  const shell = useSertachUI();
   const [backdrop, setBackdrop] = useState<BackdropMode>('cosmic');
   const [navbarTheme, setNavbarTheme] = useState<'dark' | 'light'>('dark');
   const [fullscreenHidden, setFullscreenHidden] = useState(false);
@@ -39,7 +39,7 @@ export function App() {
   if (renderMode === 'topbar') {
     return (
       <main className="relative h-screen w-screen overflow-hidden bg-transparent">
-        <HarmonyTopBar shell={shell} theme={effectiveTheme} />
+        <SertachUITopBar shell={shell} theme={effectiveTheme} />
       </main>
     );
   }
@@ -47,7 +47,7 @@ export function App() {
   if (renderMode === 'dock' || renderMode === 'bar') {
     return (
       <main className="relative h-screen w-screen overflow-hidden bg-transparent">
-        <HarmonyNavbar
+        <SertachUINavbar
           shell={shell}
           theme={effectiveTheme}
           autoHidden={shell.dockHidden}
@@ -77,8 +77,8 @@ export function App() {
         />
       )}
 
-      <HarmonyTopBar shell={shell} theme={effectiveTheme} />
-      <HarmonyNavbar
+      <SertachUITopBar shell={shell} theme={effectiveTheme} />
+      <SertachUINavbar
         shell={shell}
         theme={effectiveTheme}
         autoHidden={fullscreenHidden}

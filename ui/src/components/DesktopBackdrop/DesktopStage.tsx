@@ -1,13 +1,13 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Eye, EyeOff, Layers, Moon, Plus, Sun } from 'lucide-react';
-import { harmonyBridge } from '../../bridge/harmonyBridge';
-import type { HarmonyShellState } from '../../bridge/types';
+import { sertachUIBridge } from '../../bridge/sertachUIBridge';
+import type { SertachUIState } from '../../bridge/types';
 
 export type BackdropMode = 'cosmic' | 'daylight' | 'transparent';
 
 interface DesktopStageProps {
-  shell: HarmonyShellState;
+  shell: SertachUIState;
   backdrop: BackdropMode;
   navbarTheme: 'dark' | 'light';
   fullscreenHidden: boolean;
@@ -47,7 +47,7 @@ export function DesktopStage({
         backdrop === 'transparent' ? 'transparency-grid' : ''
       }`}
     >
-      {/* HarmonyOS PC Cosmic Planet Backdrop (inspired by the uploaded photo) */}
+      {/* Sertach UI PC Cosmic Planet Backdrop (inspired by the uploaded photo) */}
       {backdrop === 'cosmic' && (
         <div
           aria-hidden="true"
@@ -97,7 +97,7 @@ export function DesktopStage({
         </div>
       )}
 
-      {/* Clean HarmonyOS Daylight Silk Backdrop */}
+      {/* Clean Sertach UI Daylight Silk Backdrop */}
       {backdrop === 'daylight' && (
         <div
           aria-hidden="true"
@@ -121,7 +121,7 @@ export function DesktopStage({
       <aside
         aria-label="Önizleme kontrolleri"
         className={`fixed top-11 right-4 z-20 flex flex-wrap items-center gap-1.5 rounded-2xl px-2.5 py-2 text-[11.5px] ${
-          isLightBackdrop ? 'harmony-popover-light' : 'harmony-popover-dark'
+          isLightBackdrop ? 'sertachui-popover-light' : 'sertachui-popover-dark'
         }`}
       >
         <span
@@ -189,7 +189,7 @@ export function DesktopStage({
 
         <button
           type="button"
-          onClick={() => harmonyBridge.simulateExternalWindow()}
+          onClick={() => sertachUIBridge.simulateExternalWindow()}
           title="Dock'a yeni açık Windows uygulaması simüle et"
           className={`flex items-center gap-1 rounded-xl px-2.5 py-1 transition-colors ${
             isLightBackdrop
@@ -225,11 +225,11 @@ export function DesktopStage({
       {/* Subtle top-left active window & interaction hint */}
       <div
         className={`fixed top-11 left-4 z-20 flex items-center gap-2 rounded-2xl px-3 py-2 text-[12px] ${
-          isLightBackdrop ? 'harmony-popover-light' : 'harmony-popover-dark'
+          isLightBackdrop ? 'sertachui-popover-light' : 'sertachui-popover-dark'
         }`}
       >
         <Layers className="h-3.5 w-3.5 text-sky-400" aria-hidden="true" />
-        <span className="font-medium">HarmonyShell Prototip</span>
+        <span className="font-medium">sertachUI Prototip</span>
         <span
           className={isLightBackdrop ? 'text-slate-400' : 'text-white/30'}
           aria-hidden="true"
@@ -257,7 +257,7 @@ export function DesktopStage({
             exit={{ opacity: 0, y: 8, scale: 0.96 }}
             transition={{ type: 'spring', stiffness: 460, damping: 34 }}
             className={`pointer-events-none fixed bottom-[64px] left-1/2 z-20 flex -translate-x-1/2 items-center gap-2 rounded-2xl px-3.5 py-2 text-[12px] ${
-              isLightBackdrop ? 'harmony-popover-light' : 'harmony-popover-dark'
+              isLightBackdrop ? 'sertachui-popover-light' : 'sertachui-popover-dark'
             }`}
           >
             <span className="h-1.5 w-1.5 rounded-full bg-sky-400" />

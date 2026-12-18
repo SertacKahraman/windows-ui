@@ -1,15 +1,15 @@
 import type { MouseEvent, PointerEvent } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import type { AppGlyphId, IconStyleMode } from '../../bridge/types';
-import { harmonyBridge } from '../../bridge/harmonyBridge';
-import { AppGlyph } from '../HarmonyIcons/AppGlyph';
+import { sertachUIBridge } from '../../bridge/sertachUIBridge';
+import { AppGlyph } from '../SertachUIIcons/AppGlyph';
 
 interface DockItemProps {
   appId?: string;
   label: string;
   windowTitle?: string;
   windowCount?: number;
-  glyphId: AppGlyphId | 'app-drawer';
+  glyphId: AppGlyphId | 'app-drawer' | 'windows-search';
   iconDataUrl?: string;
   iconAccentHex?: string;
   iconFullBleed?: boolean;
@@ -79,9 +79,13 @@ export function DockItem({
 }: DockItemProps) {
   const isDark = theme === 'dark';
   const isWindowsStart = glyphId === 'app-drawer';
-  const showSquircleFrame = !isWindowsStart && (!iconDataUrl || iconStyle !== 'original');
+  const isWindowsSearch = glyphId === 'windows-search';
+  const showSquircleFrame =
+    !isWindowsStart &&
+    !isWindowsSearch &&
+    (!iconDataUrl || iconStyle !== 'original');
 
-  // Refined HarmonyOS PC spring magnification sized cleanly for 38px squircles
+  // Refined Sertach UI PC spring magnification sized cleanly for 38px squircles
   const scale = isDragging
     ? 1.12
     : !magnification || suppressTooltip
@@ -114,7 +118,7 @@ export function DockItem({
             ? 'minimized'
             : 'running'
         : null;
-      harmonyBridge.showNativeTooltip(
+      sertachUIBridge.showNativeTooltip(
         windowTitle || label,
         status,
         rect.left + rect.width / 2,
@@ -128,7 +132,7 @@ export function DockItem({
     if (isDragging) return;
     onHoverEnd();
     if (isNativeHost) {
-      harmonyBridge.hideNativeTooltip();
+      sertachUIBridge.hideNativeTooltip();
     }
   };
 
@@ -149,7 +153,7 @@ export function DockItem({
           : 'transition-transform duration-150 ease-out'
       }`}
     >
-      {/* Hover floating HarmonyOS label & live window title pill (browser preview mode) */}
+      {/* Hover floating Sertach UI label & live window title pill (browser preview mode) */}
       <AnimatePresence>
         {!isNativeHost && isHovered && !suppressTooltip && !isDragging && (
           <motion.div
@@ -158,7 +162,7 @@ export function DockItem({
             exit={{ opacity: 0, y: 4, scale: 0.96 }}
             transition={{ type: 'spring', stiffness: 520, damping: 34 }}
             className={`pointer-events-none absolute -top-11 z-40 flex max-w-[220px] items-center gap-1.5 whitespace-nowrap rounded-xl px-2.5 py-1 text-[11.5px] font-medium ${
-              isDark ? 'harmony-popover-dark' : 'harmony-popover-light'
+              isDark ? 'sertachui-popover-dark' : 'sertachui-popover-light'
             }`}
           >
             <span className="truncate">{windowTitle || label}</span>
@@ -208,21 +212,32 @@ export function DockItem({
 
         {/* Squircle or pure frameless icon container (no clipping on frameless shadows) */}
         <span
-          className={`relative block h-[38px] w-[38px] ${
-            showSquircleFrame ? 'harmony-squircle overflow-hidden' : 'overflow-visible'
+          className={`relative ${isWindowsSearch ? 'flex items-center justify-center' : 'block'} h-[38px] w-[38px] ${
+            showSquircleFrame ? 'sertachui-squircle overflow-hidden' : 'overflow-visible'
           }`}
         >
-          <AppGlyph
-            glyphId={glyphId}
-            dayOfMonth={dayOfMonth}
-            iconDataUrl={iconDataUrl}
-            iconAccentHex={iconAccentHex}
-            iconFullBleed={iconFullBleed}
-            iconLightMono={iconLightMono}
-            iconStyle={iconStyle}
-            theme={theme}
-            alt={label}
-          />
+          {isWindowsSearch ? (
+            <span
+              className={`flex h-[30px] w-[30px] items-center justify-center text-[30px] leading-none ${
+                isDark ? 'text-white/90' : 'text-slate-800/90'
+              }`}
+              style={{ fontFamily: '"Segoe Fluent Icons"' }}
+              aria-hidden="true"
+            >
+              {'\uE721'}
+            </span>
+          ) : (
+            <AppGlyph
+              glyphId={glyphId}
+              dayOfMonth={dayOfMonth}
+              iconDataUrl={iconDataUrl}
+              iconAccentHex={iconAccentHex}
+              iconFullBleed={iconFullBleed}
+              iconLightMono={iconLightMono}
+              iconStyle={iconStyle}
+              alt={label}
+            />
+          )}
           {/* Specular optical sheen on hover */}
           {showSquircleFrame && (
             <span
@@ -240,47 +255,34 @@ export function DockItem({
         )}
       </motion.button>
 
-      {/* Running / Multi-window indicator pips along outer edge of dock (below when bottom dock, above when top dock) */}
+      {/* Running-window dots; the foreground window gets the active pill. */}
       <div
         className={`${
           inverted ? 'mb-[2.5px]' : 'mt-[2.5px]'
         } flex h-[4px] items-center justify-center gap-[2.5px]`}
+        aria-hidden="true"
       >
         {running &&
           (() => {
             const count = Math.max(1, Math.min(windowCount || 1, 4));
-            const pipWidth =
-              count === 1
-                ? focused
-                  ? 14
-                  : 6
-                : count === 2
-                  ? focused
-                    ? 8
-                    : 5.5
-                  : count === 3
-                    ? focused
-                      ? 5.5
-                      : 4.5
-                    : 4;
             return Array.from({ length: count }).map((_, idx) => (
               <motion.span
                 key={idx}
                 layout
                 initial={{ opacity: 0, scaleX: 0.3 }}
                 animate={{
-                  opacity: focused ? 1 : minimized ? 0.45 : 0.85,
-                  width: pipWidth,
+                  opacity: focused && idx === 0 ? 1 : minimized ? 0.45 : 0.72,
+                  width: focused && idx === 0 ? 22 : 4,
                 }}
                 transition={{ type: 'spring', stiffness: 480, damping: 32 }}
                 className={`h-[3px] rounded-full ${
                   isDark
-                    ? focused
+                    ? focused && idx === 0
                       ? 'bg-white shadow-[0_0_6px_rgba(255,255,255,0.75)]'
-                      : 'bg-white/82'
-                    : focused
+                      : 'bg-white'
+                    : focused && idx === 0
                       ? 'bg-sky-600'
-                      : 'bg-slate-600/80'
+                      : 'bg-slate-600'
                 }`}
               />
             ));

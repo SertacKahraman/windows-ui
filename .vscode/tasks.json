@@ -1,0 +1,104 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Run Sertach UI Development (PowerShell)",
+			"type": "process",
+			"command": "powershell.exe",
+			"args": [
+				"-NoLogo",
+				"-NoProfile",
+				"-ExecutionPolicy",
+				"Bypass",
+				"-File",
+				"${workspaceFolder}\\start-sertachui-dev.ps1"
+			],
+			"options": {
+				"cwd": "${workspaceFolder}"
+			},
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Stop Sertach UI Development",
+			"type": "shell",
+			"command": "dotnet",
+			"args": [
+				"run",
+				"--no-build",
+				"--project",
+				"${workspaceFolder}\\shell\\SertachUI\\SertachUI.csproj",
+				"--configuration",
+				"Debug",
+				"--",
+				"--shutdown"
+			],
+			"options": {
+				"cwd": "${workspaceFolder}",
+				"shell": {
+					"executable": "powershell.exe",
+					"args": [
+						"-NoLogo",
+						"-NoProfile",
+						"-Command"
+					]
+				}
+			},
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Build Sertach UI Frontend",
+			"type": "process",
+			"command": "npm",
+			"args": [
+				"run",
+				"build"
+			],
+			"options": {
+				"cwd": "${workspaceFolder}\\ui"
+			},
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Build Sertach UI EXE",
+			"type": "process",
+			"command": "dotnet",
+			"args": [
+				"publish",
+				"${workspaceFolder}\\shell\\SertachUI\\SertachUI.csproj",
+				"--configuration",
+				"Release",
+				"--output",
+				"${workspaceFolder}\\publish"
+			],
+			"dependsOn": "Build Sertach UI Frontend",
+			"dependsOrder": "sequence",
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Run Sertach UI EXE",
+			"type": "process",
+			"command": "explorer.exe",
+			"args": [
+				"${workspaceFolder}\\publish\\SertachUI.exe"
+			],
+			"dependsOn": "Build Sertach UI EXE",
+			"dependsOrder": "sequence",
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Stop Sertach UI EXE",
+			"type": "process",
+			"command": "${workspaceFolder}\\publish\\SertachUI.exe",
+			"args": [
+				"--shutdown"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		}
+	]
+}

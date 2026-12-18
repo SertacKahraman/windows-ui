@@ -7,7 +7,7 @@ import {
   Music,
   RotateCcw,
 } from 'lucide-react';
-import { harmonyBridge } from '../../../bridge/harmonyBridge';
+import { sertachUIBridge } from '../../../bridge/sertachUIBridge';
 import type { MediaSessionInfo, UiLocaleBundle } from '../../../bridge/types';
 import { tr } from '../../../i18n/i18n';
 import { MATTE_OBSIDIAN_STYLE } from './widgetRegistry';
@@ -87,6 +87,7 @@ export function NowPlayingWidget({
   const syncedPos = media?.positionSeconds ?? 0;
   const duration = media?.durationSeconds ?? 0;
   const isPlaying = Boolean(media?.isPlaying);
+  const siteIconDataUrl = media?.siteIconDataUrl;
 
   const [livePos, setLivePos] = useState(syncedPos);
 
@@ -264,7 +265,7 @@ export function NowPlayingWidget({
             <div className="flex items-center justify-center gap-5 pt-0.5">
               <button
                 type="button"
-                onClick={() => harmonyBridge.mediaPrevious()}
+                onClick={() => sertachUIBridge.mediaPrevious()}
                 aria-label="Previous"
                 className="flex h-7 w-7 items-center justify-center rounded-full text-white/95 drop-shadow-[0_1px_5px_rgba(0,0,0,0.42)] transition-all hover:scale-110 hover:bg-white/16 active:scale-95"
               >
@@ -272,7 +273,7 @@ export function NowPlayingWidget({
               </button>
               <button
                 type="button"
-                onClick={() => harmonyBridge.mediaPlayPause()}
+                onClick={() => sertachUIBridge.mediaPlayPause()}
                 aria-label="Play/Pause"
                 className="flex h-8 w-8 items-center justify-center rounded-full text-white drop-shadow-[0_1px_6px_rgba(0,0,0,0.45)] transition-all hover:scale-112 hover:bg-white/16 active:scale-95"
               >
@@ -280,7 +281,7 @@ export function NowPlayingWidget({
               </button>
               <button
                 type="button"
-                onClick={() => harmonyBridge.mediaNext()}
+                onClick={() => sertachUIBridge.mediaNext()}
                 aria-label="Next"
                 className="flex h-7 w-7 items-center justify-center rounded-full text-white/95 drop-shadow-[0_1px_5px_rgba(0,0,0,0.42)] transition-all hover:scale-110 hover:bg-white/16 active:scale-95"
               >
@@ -305,12 +306,24 @@ export function NowPlayingWidget({
           {glassOverlaySvg}
 
           <div className="relative z-10 flex h-full w-full flex-col justify-between px-5 py-3.5 text-center">
-            <div className="min-w-0 pt-0.5">
-              <div className="truncate text-[15.5px] leading-tight font-bold tracking-[-0.015em] text-white drop-shadow-[0_1px_6px_rgba(0,0,0,0.45)]">
-                {media.title}
-              </div>
-              <div className="mt-1 truncate text-[11.5px] font-medium text-white/80 drop-shadow-[0_1px_4px_rgba(0,0,0,0.4)]">
-                {media.artist || media.sourceApp}
+            <div className={`flex min-w-0 items-center pt-0.5 ${siteIconDataUrl ? 'justify-center gap-2.5' : 'justify-center'}`}>
+              {siteIconDataUrl && (
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[10px] border border-white/25 bg-white/12 shadow-[inset_0_1px_0_rgba(255,255,255,0.24),0_2px_8px_rgba(0,0,0,0.2)] backdrop-blur-md">
+                  <img
+                    src={siteIconDataUrl}
+                    alt=""
+                    draggable={false}
+                    className="h-5 w-5 object-contain"
+                  />
+                </span>
+              )}
+              <div className={`min-w-0 ${siteIconDataUrl ? 'text-left' : 'text-center'}`}>
+                <div className="truncate text-[15.5px] leading-tight font-bold tracking-[-0.015em] text-white drop-shadow-[0_1px_6px_rgba(0,0,0,0.45)]">
+                  {media.title}
+                </div>
+                <div className="mt-1 truncate text-[11.5px] font-medium text-white/80 drop-shadow-[0_1px_4px_rgba(0,0,0,0.4)]">
+                  {media.artist || media.sourceApp}
+                </div>
               </div>
             </div>
 
@@ -332,7 +345,7 @@ export function NowPlayingWidget({
             <div className="flex items-center justify-center gap-6 pb-0.5">
               <button
                 type="button"
-                onClick={() => harmonyBridge.mediaPrevious()}
+                onClick={() => sertachUIBridge.mediaPrevious()}
                 aria-label="Previous"
                 className="flex h-7 w-7 items-center justify-center rounded-full text-white/95 drop-shadow-[0_1px_5px_rgba(0,0,0,0.42)] transition-all hover:scale-110 hover:bg-white/16 active:scale-95"
               >
@@ -340,7 +353,7 @@ export function NowPlayingWidget({
               </button>
               <button
                 type="button"
-                onClick={() => harmonyBridge.mediaPlayPause()}
+                onClick={() => sertachUIBridge.mediaPlayPause()}
                 aria-label="Play/Pause"
                 className="flex h-8 w-8 items-center justify-center rounded-full text-white drop-shadow-[0_1px_6px_rgba(0,0,0,0.45)] transition-all hover:scale-112 hover:bg-white/16 active:scale-95"
               >
@@ -348,7 +361,7 @@ export function NowPlayingWidget({
               </button>
               <button
                 type="button"
-                onClick={() => harmonyBridge.mediaNext()}
+                onClick={() => sertachUIBridge.mediaNext()}
                 aria-label="Next"
                 className="flex h-7 w-7 items-center justify-center rounded-full text-white/95 drop-shadow-[0_1px_5px_rgba(0,0,0,0.42)] transition-all hover:scale-110 hover:bg-white/16 active:scale-95"
               >
@@ -482,7 +495,7 @@ export function PhotoFrameWidget({
             <div className="flex items-center gap-1">
               <button
                 type="button"
-                onClick={() => harmonyBridge.widgetPickPhoto()}
+                onClick={() => sertachUIBridge.widgetPickPhoto()}
                 title={tr(locale, 'widgets.photoPickBtn')}
                 aria-label={tr(locale, 'widgets.photoPickBtn')}
                 className="flex h-6 w-6 items-center justify-center rounded-full bg-[#16171C] text-white ring-1 ring-white/15 hover:bg-[#252730]"
@@ -491,7 +504,7 @@ export function PhotoFrameWidget({
               </button>
               <button
                 type="button"
-                onClick={() => harmonyBridge.widgetPickPhotoFolder()}
+                onClick={() => sertachUIBridge.widgetPickPhotoFolder()}
                 title={tr(locale, 'widgets.photoFolderBtn')}
                 aria-label={tr(locale, 'widgets.photoFolderBtn')}
                 className="flex h-6 w-6 items-center justify-center rounded-full bg-[#16171C] text-white ring-1 ring-white/15 hover:bg-[#252730]"
@@ -500,7 +513,7 @@ export function PhotoFrameWidget({
               </button>
               <button
                 type="button"
-                onClick={() => harmonyBridge.widgetClearPhotos()}
+                onClick={() => sertachUIBridge.widgetClearPhotos()}
                 title={tr(locale, 'widgets.photoClearBtn')}
                 aria-label={tr(locale, 'widgets.photoClearBtn')}
                 className="flex h-6 w-6 items-center justify-center rounded-full bg-[#16171C] text-white/80 ring-1 ring-white/15 hover:bg-rose-500 hover:text-white"
@@ -519,14 +532,14 @@ export function PhotoFrameWidget({
           <div className="flex items-center gap-1.5">
             <button
               type="button"
-              onClick={() => harmonyBridge.widgetPickPhoto()}
+              onClick={() => sertachUIBridge.widgetPickPhoto()}
               className="rounded-full bg-[#22252E] px-2.5 py-1 text-[10px] font-semibold text-white/92 ring-1 ring-white/10 hover:bg-[#2D313D]"
             >
               {tr(locale, 'widgets.photoPickBtn')}
             </button>
             <button
               type="button"
-              onClick={() => harmonyBridge.widgetPickPhotoFolder()}
+              onClick={() => sertachUIBridge.widgetPickPhotoFolder()}
               className="rounded-full bg-[#22252E] px-2.5 py-1 text-[10px] font-semibold text-white/92 ring-1 ring-white/10 hover:bg-[#2D313D]"
             >
               {tr(locale, 'widgets.photoFolderBtn')}

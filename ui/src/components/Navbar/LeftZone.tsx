@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import { Search } from 'lucide-react';
-import { harmonyBridge } from '../../bridge/harmonyBridge';
+import { sertachUIBridge } from '../../bridge/sertachUIBridge';
 
 interface LeftZoneProps {
   theme: 'dark' | 'light';
@@ -15,17 +15,17 @@ export function LeftZone({ theme, floatingContrast = false }: LeftZoneProps) {
       className={`flex items-center gap-1.5 pl-3 whitespace-nowrap transition-[color,filter] duration-300 ${
         floatingContrast
           ? isDark
-            ? 'harmony-float-fg-dark'
-            : 'harmony-float-fg-light'
+            ? 'sertachui-float-fg-dark'
+            : 'sertachui-float-fg-light'
           : ''
       }`}
     >
-      {/* HarmonyOS iconic luminous ring button */}
+      {/* Sertach UI logo opens the Start menu */}
       <motion.button
         type="button"
-        aria-label="HarmonyOS Başlat"
+        aria-label="Sertach UI Başlat"
         title="Başlat (Win)"
-        onClick={() => harmonyBridge.triggerAction('start')}
+        onClick={() => sertachUIBridge.triggerAction('start')}
         whileHover={{ scale: 1.07 }}
         whileTap={{ scale: 0.91 }}
         transition={{ type: 'spring', stiffness: 460, damping: 28 }}
@@ -39,35 +39,21 @@ export function LeftZone({ theme, floatingContrast = false }: LeftZoneProps) {
             isDark ? 'bg-sky-300/35' : 'bg-sky-500/25'
           }`}
         />
-        <svg
-          viewBox="0 0 24 24"
-          className="relative h-[20px] w-[20px]"
+        <img
+          src={isDark ? '/sertach-ui-logo-white.png' : '/sertach-ui-logo-black.png'}
+          alt=""
           aria-hidden="true"
-        >
-          <defs>
-            <linearGradient id="harmony-ring-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor={isDark ? '#FFFFFF' : '#0F172A'} />
-              <stop offset="55%" stopColor={isDark ? '#DCEBFF' : '#334155'} />
-              <stop offset="100%" stopColor={isDark ? '#9CC5FF' : '#0F172A'} />
-            </linearGradient>
-          </defs>
-          <circle
-            cx="12"
-            cy="12"
-            r="7.8"
-            fill="none"
-            stroke="url(#harmony-ring-grad)"
-            strokeWidth="2.35"
-          />
-        </svg>
+          draggable={false}
+          className="relative h-6 w-6 object-contain"
+        />
       </motion.button>
 
-      {/* Minimal borderless HarmonyOS Search button */}
+      {/* Minimal borderless Sertach UI Search button */}
       <motion.button
         type="button"
         aria-label="Ara"
         title="Uygulama ve dosya ara (Alt+Space)"
-        onClick={() => harmonyBridge.triggerAction('search')}
+        onClick={() => sertachUIBridge.triggerAction('search')}
         whileTap={{ scale: 0.96 }}
         transition={{ type: 'spring', stiffness: 500, damping: 32 }}
         className={`flex h-8 items-center gap-2 rounded-full px-3 text-[13px] font-normal tracking-[-0.01em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/70 ${

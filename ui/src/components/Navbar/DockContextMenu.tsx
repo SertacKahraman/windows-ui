@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import { Eye, Minimize2, Pin, PinOff, Play, X } from 'lucide-react';
 import type { DockApp } from '../../bridge/types';
-import { harmonyBridge } from '../../bridge/harmonyBridge';
+import { sertachUIBridge } from '../../bridge/sertachUIBridge';
 
 interface DockContextMenuProps {
   app: DockApp;
@@ -58,7 +58,7 @@ export function DockContextMenu({
       transition={{ type: 'spring', stiffness: 480, damping: 32 }}
       style={{ left: safeLeft }}
       className={`fixed bottom-[58px] z-50 w-52 -translate-x-1/2 rounded-2xl p-1.5 text-[12.5px] ${
-        isDark ? 'harmony-popover-dark' : 'harmony-popover-light'
+        isDark ? 'sertachui-popover-dark' : 'sertachui-popover-light'
       }`}
     >
       <div
@@ -67,18 +67,13 @@ export function DockContextMenu({
         }`}
       >
         <span className="truncate">{app.name}</span>
-        {app.running && (
-          <span className="rounded-full bg-emerald-400/15 px-1.5 py-0.5 text-[10px] text-emerald-400">
-            Açık
-          </span>
-        )}
       </div>
 
       <button
         type="button"
         role="menuitem"
         onClick={() => {
-          harmonyBridge.activateApp(app.id);
+          sertachUIBridge.activateApp(app.id);
           onClose();
         }}
         className={`flex w-full items-center gap-2.5 rounded-xl px-2.5 py-2 text-left transition-colors ${itemClass}`}
@@ -103,7 +98,7 @@ export function DockContextMenu({
         type="button"
         role="menuitem"
         onClick={() => {
-          harmonyBridge.togglePin(app.id);
+          sertachUIBridge.togglePin(app.id);
           onClose();
         }}
         className={`flex w-full items-center gap-2.5 rounded-xl px-2.5 py-2 text-left transition-colors ${itemClass}`}
@@ -127,7 +122,7 @@ export function DockContextMenu({
             type="button"
             role="menuitem"
             onClick={() => {
-              harmonyBridge.closeApp(app.id);
+              sertachUIBridge.closeApp(app.id);
               onClose();
             }}
             className="flex w-full items-center gap-2.5 rounded-xl px-2.5 py-2 text-left text-rose-400 transition-colors hover:bg-rose-500/15"

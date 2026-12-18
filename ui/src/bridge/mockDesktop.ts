@@ -1,4 +1,4 @@
-import type { DockApp, HarmonyShellState } from './types';
+import type { DockApp, SertachUIState } from './types';
 
 export const INITIAL_DOCK_APPS: DockApp[] = [
   {
@@ -15,7 +15,7 @@ export const INITIAL_DOCK_APPS: DockApp[] = [
   {
     id: 'browser',
     name: 'Tarayıcı',
-    windowTitle: 'HarmonyOS PC Tasarım Referansı',
+    windowTitle: 'Sertach UI PC Tasarım Referansı',
     glyphId: 'browser',
     pinned: true,
     running: true,
@@ -109,7 +109,7 @@ export const INITIAL_DOCK_APPS: DockApp[] = [
   {
     id: 'wps',
     name: 'Belgeler',
-    windowTitle: 'HarmonyShell Mimari.docx',
+    windowTitle: 'Sertach UI Mimari.docx',
     glyphId: 'wps',
     pinned: false,
     running: true,
@@ -123,7 +123,7 @@ export const EXTRA_SIMULATED_APPS: DockApp[] = [
   {
     id: 'vscode',
     name: 'VS Code',
-    windowTitle: 'HarmonyNavbar.tsx — altenativeOS',
+    windowTitle: 'SertachUINavbar.tsx — Sertach UI',
     glyphId: 'vscode',
     pinned: false,
     running: true,
@@ -134,7 +134,7 @@ export const EXTRA_SIMULATED_APPS: DockApp[] = [
   {
     id: 'terminal',
     name: 'Terminal',
-    windowTitle: 'PowerShell — altenativeOS',
+    windowTitle: 'PowerShell — Sertach UI',
     glyphId: 'terminal',
     pinned: false,
     running: true,
@@ -155,7 +155,7 @@ export const EXTRA_SIMULATED_APPS: DockApp[] = [
   },
 ];
 
-export function createInitialMockState(): HarmonyShellState {
+export function createInitialMockState(): SertachUIState {
   return {
     isNativeHost: false,
     apps: INITIAL_DOCK_APPS.map((app) => ({ ...app })),

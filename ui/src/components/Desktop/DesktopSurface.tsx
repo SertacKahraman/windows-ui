@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { AnimatePresence } from 'framer-motion';
-import { harmonyBridge } from '../../bridge/harmonyBridge';
+import { sertachUIBridge } from '../../bridge/sertachUIBridge';
 import type {
   DesktopItem,
-  HarmonyShellState,
+  SertachUIState,
   ShellMenuItem,
   ShellMenuSession,
 } from '../../bridge/types';
@@ -19,7 +19,7 @@ import { MacWidgets } from './MacWidgets';
 import { tr } from '../../i18n/i18n';
 
 interface DesktopSurfaceProps {
-  shell: HarmonyShellState;
+  shell: SertachUIState;
 }
 
 function mergeSubmenuItems(
@@ -42,7 +42,7 @@ function mergeSubmenuItems(
 }
 
 function buildMockDesktopMenu(
-  shell: HarmonyShellState,
+  shell: SertachUIState,
   x: number,
   y: number,
   item?: DesktopItem
@@ -172,7 +172,7 @@ export function DesktopSurface({ shell }: DesktopSurfaceProps) {
   const dismissMenu = useCallback(() => {
     setMenuSession((prev) => {
       if (prev && prev.sessionId > 0) {
-        harmonyBridge.desktopCloseMenu(prev.sessionId);
+        sertachUIBridge.desktopCloseMenu(prev.sessionId);
       }
       return null;
     });
@@ -204,7 +204,7 @@ export function DesktopSurface({ shell }: DesktopSurfaceProps) {
         const activeTag = (document.activeElement?.tagName ?? '').toLowerCase();
         if (activeTag !== 'input' && activeTag !== 'textarea') {
           e.preventDefault();
-          harmonyBridge.desktopRefresh();
+          sertachUIBridge.desktopRefresh();
         }
       }
     };
@@ -214,7 +214,7 @@ export function DesktopSurface({ shell }: DesktopSurfaceProps) {
       setMarqueeRect(null);
     };
 
-    const unsubscribeRename = harmonyBridge.onRenameRequest((path) => {
+    const unsubscribeRename = sertachUIBridge.onRenameRequest((path) => {
       const target = shell.desktopItems.find(
         (i) => i.path.toLowerCase() === path.toLowerCase()
       );
@@ -224,11 +224,11 @@ export function DesktopSurface({ shell }: DesktopSurfaceProps) {
       }
     });
 
-    const unsubscribeMenu = harmonyBridge.onDesktopMenuData((session) => {
+    const unsubscribeMenu = sertachUIBridge.onDesktopMenuData((session) => {
       setMenuSession(session);
     });
 
-    const unsubscribeSubmenu = harmonyBridge.onDesktopSubmenuData(
+    const unsubscribeSubmenu = sertachUIBridge.onDesktopSubmenuData(
       ({ sessionId, submenuKey, items }) => {
         setMenuSession((prev) => {
           if (!prev || prev.sessionId !== sessionId) return prev;
@@ -240,11 +240,11 @@ export function DesktopSurface({ shell }: DesktopSurfaceProps) {
       }
     );
 
-    const unsubscribeGallery = harmonyBridge.onOpenWidgetGallery(() => {
+    const unsubscribeGallery = sertachUIBridge.onOpenWidgetGallery(() => {
       setWidgetGalleryOpen(true);
     });
 
-    const unsubscribeRefreshPulse = harmonyBridge.onDesktopRefreshPulse(triggerBlink);
+    const unsubscribeRefreshPulse = sertachUIBridge.onDesktopRefreshPulse(triggerBlink);
 
     window.addEventListener('keydown', onKeyDown);
     window.addEventListener('blur', onBlur);
@@ -266,26 +266,26 @@ export function DesktopSurface({ shell }: DesktopSurfaceProps) {
 
   const handleInvoke = (sessionId: number, cmdId: number) => {
     if (sessionId > 0) {
-      harmonyBridge.desktopInvokeMenuCommand(sessionId, cmdId);
+      sertachUIBridge.desktopInvokeMenuCommand(sessionId, cmdId);
       setMenuSession(null);
       return;
     }
 
     // Browser preview mock dispatch
     if (mockTargetItem) {
-      if (cmdId === 101) harmonyBridge.desktopOpen(mockTargetItem.path);
-      if (cmdId === 102) harmonyBridge.desktopEmptyRecycleBin();
+      if (cmdId === 101) sertachUIBridge.desktopOpen(mockTargetItem.path);
+      if (cmdId === 102) sertachUIBridge.desktopEmptyRecycleBin();
       if (cmdId === 104) setRenamingId(mockTargetItem.id);
-      if (cmdId === 105) harmonyBridge.desktopRecycle(mockTargetItem.path);
+      if (cmdId === 105) sertachUIBridge.desktopRecycle(mockTargetItem.path);
     } else {
-      if (cmdId === 201) harmonyBridge.desktopToggleIcons();
-      if (cmdId === 202) harmonyBridge.desktopToggleWidgets();
-      if (cmdId === 203) harmonyBridge.desktopSort('name');
-      if (cmdId === 204) harmonyBridge.desktopSort('kind');
-      if (cmdId === 205) harmonyBridge.desktopSort('date');
-      if (cmdId === 206) harmonyBridge.desktopRefresh();
-      if (cmdId === 207) harmonyBridge.desktopNewFolder();
-      if (cmdId === 209) harmonyBridge.desktopWallpaperSettings();
+      if (cmdId === 201) sertachUIBridge.desktopToggleIcons();
+      if (cmdId === 202) sertachUIBridge.desktopToggleWidgets();
+      if (cmdId === 203) sertachUIBridge.desktopSort('name');
+      if (cmdId === 204) sertachUIBridge.desktopSort('kind');
+      if (cmdId === 205) sertachUIBridge.desktopSort('date');
+      if (cmdId === 206) sertachUIBridge.desktopRefresh();
+      if (cmdId === 207) sertachUIBridge.desktopNewFolder();
+      if (cmdId === 209) sertachUIBridge.desktopWallpaperSettings();
     }
     setMenuSession(null);
     setMockTargetItem(null);
@@ -319,11 +319,11 @@ export function DesktopSurface({ shell }: DesktopSurfaceProps) {
   const handleOpenItemMenu = useCallback(
     (item: DesktopItem, x: number, y: number) => {
       if (shell.isNativeHost) {
-        harmonyBridge.desktopRequestContextMenu(x, y, item.path);
+        sertachUIBridge.desktopRequestContextMenu(x, y, item.path);
         return;
       }
       setMockTargetItem(item);
-      setMenuSession(buildMockDesktopMenu(harmonyBridge.getState(), x, y, item));
+      setMenuSession(buildMockDesktopMenu(sertachUIBridge.getState(), x, y, item));
     },
     [shell.isNativeHost]
   );
@@ -432,7 +432,7 @@ export function DesktopSurface({ shell }: DesktopSurfaceProps) {
         if (files.length === 0) return;
 
         const slot = resolveExternalDropSlot(e.clientX, e.clientY);
-        harmonyBridge.desktopExternalDrop(files, {
+        sertachUIBridge.desktopExternalDrop(files, {
           col: slot.col,
           row: slot.row,
           maxCols: slot.maxCols,
@@ -490,7 +490,7 @@ export function DesktopSurface({ shell }: DesktopSurfaceProps) {
         e.preventDefault();
         setSelectedIds([]);
         if (shell.isNativeHost) {
-          harmonyBridge.desktopRequestContextMenu(e.clientX, e.clientY);
+          sertachUIBridge.desktopRequestContextMenu(e.clientX, e.clientY);
           return;
         }
         setMockTargetItem(null);
@@ -573,7 +573,7 @@ export function DesktopSurface({ shell }: DesktopSurfaceProps) {
             isLight={isLightPanel}
             inverted={inverted}
             onExpandSubmenu={(sid, key) => {
-              if (sid > 0) harmonyBridge.desktopExpandSubmenu(sid, key);
+              if (sid > 0) sertachUIBridge.desktopExpandSubmenu(sid, key);
             }}
             onInvoke={handleInvoke}
             onClose={dismissMenu}

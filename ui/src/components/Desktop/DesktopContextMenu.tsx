@@ -225,7 +225,7 @@ function MenuPanel({
     ? items.find((i) => i.kind === 'submenu' && i.submenuKey === openSub.key) ?? null
     : null;
 
-  const surfaceCls = isLight ? 'harmony-popover-light' : 'harmony-popover-dark';
+  const surfaceCls = isLight ? 'sertachui-popover-light' : 'sertachui-popover-dark';
   const hoverRowCls = isLight ? 'hover:bg-black/[0.055]' : 'hover:bg-white/[0.075]';
   const activeSubRowCls = isLight ? 'bg-black/[0.065]' : 'bg-white/[0.085]';
   const dividerCls = isLight ? 'bg-black/[0.08]' : 'bg-white/[0.085]';

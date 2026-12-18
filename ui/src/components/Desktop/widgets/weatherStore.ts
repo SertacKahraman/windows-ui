@@ -24,7 +24,7 @@ export interface AutoWeatherData {
   fetchedAtMs: number;
 }
 
-const STORAGE_KEY = 'harmonyshell_weather_v3';
+const STORAGE_KEY = 'sertachui_weather_v3';
 const REFRESH_MS = 30 * 60 * 1000;
 
 export const DEFAULT_AUTO_WEATHER: AutoWeatherData = {

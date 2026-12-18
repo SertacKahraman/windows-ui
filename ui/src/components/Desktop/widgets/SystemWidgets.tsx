@@ -13,7 +13,7 @@ import {
   WifiOff,
   Zap,
 } from 'lucide-react';
-import { harmonyBridge } from '../../../bridge/harmonyBridge';
+import { sertachUIBridge } from '../../../bridge/sertachUIBridge';
 import type { SystemStatus, UiLocaleBundle } from '../../../bridge/types';
 import { tr } from '../../../i18n/i18n';
 import { MATTE_OBSIDIAN_STYLE, MATTE_PAPER_STYLE } from './widgetRegistry';
@@ -395,7 +395,7 @@ export function StorageWidget({
             <button
               key={d.name}
               type="button"
-              onClick={() => harmonyBridge.systemOpenPath(`${d.name}\\`)}
+              onClick={() => sertachUIBridge.systemOpenPath(`${d.name}\\`)}
               className="block w-full rounded-[12px] bg-slate-100/90 px-2.5 py-1.5 text-left transition-colors hover:bg-slate-200/80"
             >
               <div className="flex items-center justify-between text-[11px] font-semibold">
@@ -439,7 +439,7 @@ export function QuickControlsWidget({
     >
       <button
         type="button"
-        onClick={() => harmonyBridge.toggleMute()}
+        onClick={() => sertachUIBridge.toggleMute()}
         title={system.muted ? tr(locale, 'system.muted') : tr(locale, 'system.volume')}
         className={`flex flex-col items-center justify-center gap-1 rounded-[18px] transition-transform active:scale-95 ${
           system.muted
@@ -455,7 +455,7 @@ export function QuickControlsWidget({
 
       <button
         type="button"
-        onClick={() => harmonyBridge.triggerAction('screenshot')}
+        onClick={() => sertachUIBridge.triggerAction('screenshot')}
         title={tr(locale, 'topbar.screenshotAria')}
         className="flex flex-col items-center justify-center gap-1 rounded-[18px] bg-amber-500/22 text-amber-200 ring-1 ring-amber-400/30 transition-transform hover:bg-amber-500/32 active:scale-95"
       >
@@ -465,7 +465,7 @@ export function QuickControlsWidget({
 
       <button
         type="button"
-        onClick={() => harmonyBridge.systemLockScreen()}
+        onClick={() => sertachUIBridge.systemLockScreen()}
         title={tr(locale, 'widgets.ctrlLock')}
         className="flex flex-col items-center justify-center gap-1 rounded-[18px] bg-indigo-500/22 text-indigo-200 ring-1 ring-indigo-400/30 transition-transform hover:bg-indigo-500/32 active:scale-95"
       >
@@ -475,7 +475,7 @@ export function QuickControlsWidget({
 
       <button
         type="button"
-        onClick={() => harmonyBridge.systemOpenSettings()}
+        onClick={() => sertachUIBridge.systemOpenSettings()}
         title={tr(locale, 'widgets.ctrlSettings')}
         className="flex flex-col items-center justify-center gap-1 rounded-[18px] bg-[#242731] text-slate-200 ring-1 ring-white/12 transition-transform hover:bg-[#2E3240] active:scale-95"
       >

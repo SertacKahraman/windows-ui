@@ -12,7 +12,7 @@ import {
   Sparkles,
   X,
 } from 'lucide-react';
-import { harmonyBridge } from '../../../bridge/harmonyBridge';
+import { sertachUIBridge } from '../../../bridge/sertachUIBridge';
 import type { UiLocaleBundle } from '../../../bridge/types';
 import { tr } from '../../../i18n/i18n';
 import {
@@ -107,7 +107,7 @@ export function WidgetGalleryModal({
             return;
           }
           setFullWarning(false);
-          harmonyBridge.widgetToggle(meta.id as WidgetId);
+          sertachUIBridge.widgetToggle(meta.id as WidgetId);
         }}
         className="group flex flex-col items-center text-center outline-none"
       >
@@ -213,7 +213,7 @@ export function WidgetGalleryModal({
 
           <button
             type="button"
-            onClick={() => harmonyBridge.widgetResetPositions()}
+            onClick={() => sertachUIBridge.widgetResetPositions()}
             className="flex h-8 w-full items-center justify-center gap-1.5 rounded-[9px] bg-white/7 text-[11.5px] font-medium text-white/75 ring-1 ring-white/8 transition-colors hover:bg-white/12 hover:text-white"
           >
             <RotateCcw className="h-3.5 w-3.5" />

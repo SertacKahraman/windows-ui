@@ -189,13 +189,14 @@ export interface MediaSessionInfo {
   artist: string;
   sourceApp: string;
   thumbnailDataUrl?: string;
+  siteIconDataUrl?: string;
   accentHex?: string;
   positionSeconds?: number;
   durationSeconds?: number;
   canSeek?: boolean;
 }
 
-export interface HarmonyShellState {
+export interface SertachUIState {
   isNativeHost: boolean;
   apps: DockApp[];
   activeApp: ActiveAppInfo;
@@ -213,10 +214,10 @@ export interface HarmonyShellState {
   lastFeedback: ShellFeedback | null;
 }
 
-export interface HarmonyBridge {
+export interface SertachUIBridge {
   readonly isNativeHost: boolean;
-  getState(): HarmonyShellState;
-  subscribe(listener: (state: HarmonyShellState) => void): () => void;
+  getState(): SertachUIState;
+  subscribe(listener: (state: SertachUIState) => void): () => void;
   activateApp(appId: string): void;
   closeApp(appId: string): void;
   togglePin(appId: string): void;
@@ -235,6 +236,7 @@ export interface HarmonyBridge {
     action:
       | 'start'
       | 'search'
+      | 'windows-search'
       | 'app-drawer'
       | 'screenshot'
       | 'projection'

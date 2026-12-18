@@ -1,0 +1,157 @@
+<Window x:Class="SertachUI.Windows.StatusFlyoutWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        WindowStyle="None"
+        AllowsTransparency="False"
+        Background="Transparent"
+        ResizeMode="NoResize"
+        ShowInTaskbar="False"
+        ShowActivated="True"
+        Topmost="True"
+        SizeToContent="WidthAndHeight">
+    <Window.Resources>
+        <!-- Authentic Windows 11 Fluent Slider Style (rounded track + accent fill + circular dot thumb) -->
+        <Style x:Key="Win11FluentSlider" TargetType="Slider">
+            <Setter Property="Focusable" Value="False" />
+            <Setter Property="SnapsToDevicePixels" Value="True" />
+            <Setter Property="IsMoveToPointEnabled" Value="True" />
+            <Setter Property="Height" Value="24" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Slider">
+                        <Grid VerticalAlignment="Center" Height="24" Background="Transparent">
+                            <Track x:Name="PART_Track" VerticalAlignment="Center">
+                                <Track.DecreaseRepeatButton>
+                                    <RepeatButton Command="Slider.DecreaseLarge" IsTabStop="False">
+                                        <RepeatButton.Template>
+                                            <ControlTemplate TargetType="RepeatButton">
+                                                <Border Height="4"
+                                                        CornerRadius="2,0,0,2"
+                                                        Background="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Slider}}" />
+                                            </ControlTemplate>
+                                        </RepeatButton.Template>
+                                    </RepeatButton>
+                                </Track.DecreaseRepeatButton>
+                                <Track.IncreaseRepeatButton>
+                                    <RepeatButton Command="Slider.IncreaseLarge" IsTabStop="False">
+                                        <RepeatButton.Template>
+                                            <ControlTemplate TargetType="RepeatButton">
+                                                <Border Height="4"
+                                                        CornerRadius="0,2,2,0"
+                                                        Background="{Binding BorderBrush, RelativeSource={RelativeSource AncestorType=Slider}}" />
+                                            </ControlTemplate>
+                                        </RepeatButton.Template>
+                                    </RepeatButton>
+                                </Track.IncreaseRepeatButton>
+                                <Track.Thumb>
+                                    <Thumb Width="18" Height="18" Cursor="Hand">
+                                        <Thumb.Template>
+                                            <ControlTemplate TargetType="Thumb">
+                                                <Border x:Name="OuterRing"
+                                                        Width="18"
+                                                        Height="18"
+                                                        CornerRadius="9"
+                                                        Background="{Binding Background, RelativeSource={RelativeSource AncestorType=Slider}}"
+                                                        BorderThickness="1"
+                                                        BorderBrush="#2EFFFFFF">
+                                                    <Ellipse x:Name="InnerDot"
+                                                             Width="10"
+                                                             Height="10"
+                                                             Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Slider}}" />
+                                                </Border>
+                                                <ControlTemplate.Triggers>
+                                                    <Trigger Property="IsMouseOver" Value="True">
+                                                        <Setter TargetName="InnerDot" Property="Width" Value="12" />
+                                                        <Setter TargetName="InnerDot" Property="Height" Value="12" />
+                                                    </Trigger>
+                                                    <Trigger Property="IsDragging" Value="True">
+                                                        <Setter TargetName="InnerDot" Property="Width" Value="8.5" />
+                                                        <Setter TargetName="InnerDot" Property="Height" Value="8.5" />
+                                                    </Trigger>
+                                                </ControlTemplate.Triggers>
+                                            </ControlTemplate>
+                                        </Thumb.Template>
+                                    </Thumb>
+                                </Track.Thumb>
+                            </Track>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Authentic Windows 11 thin pill ScrollBar (eliminates ugly default grey arrow scrollbar) -->
+        <Style TargetType="ScrollBar">
+            <Setter Property="Width" Value="6" />
+            <Setter Property="MinWidth" Value="6" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ScrollBar">
+                        <Grid Background="Transparent" Margin="2,2,0,2">
+                            <Track x:Name="PART_Track" IsDirectionReversed="True">
+                                <Track.DecreaseRepeatButton>
+                                    <RepeatButton Command="ScrollBar.PageUpCommand" Opacity="0" IsTabStop="False" />
+                                </Track.DecreaseRepeatButton>
+                                <Track.Thumb>
+                                    <Thumb>
+                                        <Thumb.Template>
+                                            <ControlTemplate TargetType="Thumb">
+                                                <Border x:Name="Pill"
+                                                        Width="4"
+                                                        CornerRadius="2"
+                                                        Background="#48999999"
+                                                        HorizontalAlignment="Right" />
+                                                <ControlTemplate.Triggers>
+                                                    <Trigger Property="IsMouseOver" Value="True">
+                                                        <Setter TargetName="Pill" Property="Background" Value="#88AAAAAA" />
+                                                    </Trigger>
+                                                    <Trigger Property="IsDragging" Value="True">
+                                                        <Setter TargetName="Pill" Property="Background" Value="#BBCCCCCC" />
+                                                    </Trigger>
+                                                </ControlTemplate.Triggers>
+                                            </ControlTemplate>
+                                        </Thumb.Template>
+                                    </Thumb>
+                                </Track.Thumb>
+                                <Track.IncreaseRepeatButton>
+                                    <RepeatButton Command="ScrollBar.PageDownCommand" Opacity="0" IsTabStop="False" />
+                                </Track.IncreaseRepeatButton>
+                            </Track>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Border x:Name="RootSurface"
+            Width="352"
+            Background="#CC242424">
+        <Grid x:Name="AnimatedRoot" RenderTransformOrigin="0.5,0">
+            <Grid.RenderTransform>
+                <TranslateTransform x:Name="SlideTransform" Y="0" />
+            </Grid.RenderTransform>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <!-- Main Windows 11 Flyout Content -->
+            <StackPanel x:Name="ContentHost"
+                        Grid.Row="0"
+                        Margin="16,14,16,14"
+                        Orientation="Vertical" />
+
+            <!-- Authentic Windows 11 Elevated Bottom Footer Strip -->
+            <Border x:Name="FooterSurface"
+                    Grid.Row="1"
+                    Padding="14,10,14,10"
+                    BorderThickness="0,1,0,0"
+                    BorderBrush="#16FFFFFF"
+                    Background="#E21C1C1C">
+                <Grid x:Name="FooterHost" />
+            </Border>
+        </Grid>
+    </Border>
+</Window>

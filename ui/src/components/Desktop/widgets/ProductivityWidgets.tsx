@@ -1,6 +1,6 @@
 import { useEffect, useState, type CSSProperties } from 'react';
 import { Check, Pause, Play, Plus, RefreshCw, Timer as TimerIcon, X } from 'lucide-react';
-import { harmonyBridge } from '../../../bridge/harmonyBridge';
+import { sertachUIBridge } from '../../../bridge/sertachUIBridge';
 import type { TimerState, UiLocaleBundle } from '../../../bridge/types';
 import { tr } from '../../../i18n/i18n';
 import { MATTE_OBSIDIAN_STYLE } from './widgetRegistry';
@@ -12,8 +12,8 @@ interface TodoTaskItem {
   done: boolean;
 }
 
-const TASKS_STORAGE_KEY = 'harmonyshell_widget_tasks_v1';
-const NOTE_STORAGE_KEY = 'harmonyshell_quick_note';
+const TASKS_STORAGE_KEY = 'sertachui_widget_tasks_v1';
+const NOTE_STORAGE_KEY = 'sertachui_quick_note';
 
 export function TasksNotesWidget({ locale }: { locale?: UiLocaleBundle }) {
   const [tab, setTab] = useState<'tasks' | 'notes'>('tasks');
@@ -200,7 +200,7 @@ export function TasksNotesWidget({ locale }: { locale?: UiLocaleBundle }) {
 }
 
 // 18. Classic Buttercream Yellow Sticky Note (158×158)
-const STICKY_KEY = 'harmonyshell_sticky_note_v1';
+const STICKY_KEY = 'sertachui_sticky_note_v1';
 
 export function StickyNoteWidget({ locale }: { locale?: UiLocaleBundle }) {
   const [text, setText] = useState<string>(() => {
@@ -308,7 +308,7 @@ export function TimerWidget({
             <button
               key={mins}
               type="button"
-              onClick={() => harmonyBridge.timerStart(mins)}
+              onClick={() => sertachUIBridge.timerStart(mins)}
               className="group/btn flex h-[48px] flex-col items-center justify-center rounded-[14px] bg-[#1C1E24] ring-1 ring-white/7 transition-colors hover:bg-[#2A251B] hover:ring-[#FF9F0A]/50 active:scale-[0.97]"
             >
               <span className="text-[17px] leading-none font-bold text-white tabular-nums group-hover/btn:text-[#FFD68A]">
@@ -354,7 +354,7 @@ export function TimerWidget({
               <>
                 <button
                   type="button"
-                  onClick={() => harmonyBridge.timerTogglePause()}
+                  onClick={() => sertachUIBridge.timerTogglePause()}
                   aria-label={isPaused ? tr(locale, 'timer.resume') : tr(locale, 'timer.pause')}
                   className="flex h-[26px] flex-1 items-center justify-center rounded-full bg-[#FF9F0A]/22 text-[#FFD68A] ring-1 ring-[#FF9F0A]/30 transition-colors hover:bg-[#FF9F0A]/35"
                 >
@@ -362,7 +362,7 @@ export function TimerWidget({
                 </button>
                 <button
                   type="button"
-                  onClick={() => harmonyBridge.timerAddMinutes(1)}
+                  onClick={() => sertachUIBridge.timerAddMinutes(1)}
                   className="flex h-[26px] items-center justify-center rounded-full bg-[#202229] px-2.5 text-[10.5px] font-semibold text-white/88 ring-1 ring-white/8 transition-colors hover:bg-[#2B2E38]"
                 >
                   {tr(locale, 'timer.addOneMin')}
@@ -372,7 +372,7 @@ export function TimerWidget({
             <button
               type="button"
               onClick={() =>
-                isFinished ? harmonyBridge.timerDismiss() : harmonyBridge.timerCancel()
+                isFinished ? sertachUIBridge.timerDismiss() : sertachUIBridge.timerCancel()
               }
               aria-label={isFinished ? tr(locale, 'timer.dismiss') : tr(locale, 'timer.cancel')}
               className={`flex h-[26px] items-center justify-center rounded-full text-[10.5px] font-semibold transition-colors ${
@@ -397,7 +397,7 @@ interface HabitRow {
   days: boolean[]; // 7 slots (Mon..Sun)
 }
 
-const HABITS_KEY = 'harmonyshell_habits_v1';
+const HABITS_KEY = 'sertachui_habits_v1';
 
 export function HabitTrackerWidget({ locale }: { locale?: UiLocaleBundle }) {
   const [habits, setHabits] = useState<HabitRow[]>(() => {
@@ -590,7 +590,7 @@ interface FinanceRatesCache {
   fetchedAtMs: number;
 }
 
-const RATES_KEY = 'harmonyshell_finance_v2';
+const RATES_KEY = 'sertachui_finance_v2';
 const TARGET_CURRENCIES = ['TRY', 'USD', 'EUR'] as const;
 
 function StocksMiniChart({

@@ -304,7 +304,7 @@ export function WorldClockWidget({ locale }: { locale?: UiLocaleBundle }) {
   const [now, setNow] = useState(() => new Date());
   const [slotIndices, setSlotIndices] = useState<[number, number, number]>(() => {
     try {
-      const raw = localStorage.getItem('harmonyshell_world_clock_v1');
+      const raw = localStorage.getItem('sertachui_world_clock_v1');
       if (raw) {
         const arr = JSON.parse(raw);
         if (Array.isArray(arr) && arr.length === 3) return arr as [number, number, number];
@@ -325,7 +325,7 @@ export function WorldClockWidget({ locale }: { locale?: UiLocaleBundle }) {
       const next: [number, number, number] = [...prev] as [number, number, number];
       next[slot] = (next[slot] + 1) % WORLD_CITY_PRESETS.length;
       try {
-        localStorage.setItem('harmonyshell_world_clock_v1', JSON.stringify(next));
+        localStorage.setItem('sertachui_world_clock_v1', JSON.stringify(next));
       } catch {
         // Ignore
       }
@@ -468,7 +468,7 @@ export function CountdownWidget({ locale }: { locale?: UiLocaleBundle }) {
 
   const [target, setTarget] = useState<CountdownTarget>(() => {
     try {
-      const raw = localStorage.getItem('harmonyshell_countdown_v1');
+      const raw = localStorage.getItem('sertachui_countdown_v1');
       if (raw) return JSON.parse(raw) as CountdownTarget;
     } catch {
       // Ignore
@@ -480,7 +480,7 @@ export function CountdownWidget({ locale }: { locale?: UiLocaleBundle }) {
   const saveTarget = (next: CountdownTarget) => {
     setTarget(next);
     try {
-      localStorage.setItem('harmonyshell_countdown_v1', JSON.stringify(next));
+      localStorage.setItem('sertachui_countdown_v1', JSON.stringify(next));
     } catch {
       // Ignore
     }

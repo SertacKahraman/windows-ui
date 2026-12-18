@@ -12,7 +12,7 @@ import {
   WifiOff,
 } from 'lucide-react';
 import type { SystemStatus } from '../../bridge/types';
-import { harmonyBridge } from '../../bridge/harmonyBridge';
+import { sertachUIBridge } from '../../bridge/sertachUIBridge';
 import type { LiveClock } from '../../hooks/useClock';
 
 interface RightTrayProps {
@@ -57,11 +57,11 @@ export function RightTray({
   const handleVolumeWheel = (event: React.WheelEvent<HTMLButtonElement>) => {
     const delta = event.deltaY < 0 ? 4 : -4;
     const nextVol = Math.max(0, Math.min(100, system.volume + delta));
-    harmonyBridge.setVolume(nextVol);
+    sertachUIBridge.setVolume(nextVol);
 
     if (isNativeHost) {
       const rect = event.currentTarget.getBoundingClientRect();
-      harmonyBridge.showNativeVolumeHud(
+      sertachUIBridge.showNativeVolumeHud(
         nextVol,
         nextVol === 0,
         rect.left + rect.width / 2
@@ -99,8 +99,8 @@ export function RightTray({
       className={`flex items-center justify-end gap-0.5 pr-3 whitespace-nowrap transition-[color,filter] duration-300 ${
         floatingContrast
           ? isDark
-            ? 'harmony-float-fg-dark'
-            : 'harmony-float-fg-light'
+            ? 'sertachui-float-fg-dark'
+            : 'sertachui-float-fg-light'
           : ''
       }`}
     >
@@ -108,13 +108,13 @@ export function RightTray({
       <div ref={trayRef} className="relative">
         <button
           type="button"
-          aria-label="HarmonyShell menüsü ve gizli simgeler"
+          aria-label="Sertach UI menüsü ve gizli simgeler"
           aria-expanded={trayOpen}
-          title="HarmonyShell Ayarları & Görev Çubuğu"
+          title="Sertach UI Ayarları & Görev Çubuğu"
           onClick={(event) => {
             if (isNativeHost) {
               const rect = event.currentTarget.getBoundingClientRect();
-              harmonyBridge.openNativeTrayMenu(rect.left + rect.width / 2);
+              sertachUIBridge.openNativeTrayMenu(rect.left + rect.width / 2);
               return;
             }
             setTrayOpen((prev) => !prev);
@@ -139,7 +139,7 @@ export function RightTray({
               exit={{ opacity: 0, y: 6, scale: 0.96 }}
               transition={{ type: 'spring', stiffness: 480, damping: 32 }}
               className={`absolute right-0 bottom-11 z-50 w-56 rounded-2xl p-2 ${
-                isDark ? 'harmony-popover-dark' : 'harmony-popover-light'
+                isDark ? 'sertachui-popover-dark' : 'sertachui-popover-light'
               }`}
             >
               <div
@@ -155,7 +155,7 @@ export function RightTray({
                     key={item.id}
                     type="button"
                     onClick={() => {
-                      harmonyBridge.triggerAction('tray-item', item.name);
+                      sertachUIBridge.triggerAction('tray-item', item.name);
                       setTrayOpen(false);
                     }}
                     className={`flex items-center justify-between rounded-xl px-2.5 py-1.5 text-left text-[12px] transition-colors ${
@@ -188,7 +188,7 @@ export function RightTray({
         type="button"
         aria-label="Ekran görüntüsü al"
         title="Ekran Alıntısı"
-        onClick={() => harmonyBridge.triggerAction('screenshot')}
+        onClick={() => sertachUIBridge.triggerAction('screenshot')}
         className={`flex h-8 w-7 items-center justify-center rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/70 ${iconBtnClass}`}
       >
         <Scissors className="h-[14px] w-[14px] stroke-[1.75]" aria-hidden="true" />
@@ -198,7 +198,7 @@ export function RightTray({
         type="button"
         aria-label="Çoklu ekran yansıtma"
         title="Ekran Yansıtma / Cihazlar"
-        onClick={() => harmonyBridge.triggerAction('projection')}
+        onClick={() => sertachUIBridge.triggerAction('projection')}
         className={`flex h-8 w-7 items-center justify-center rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/70 ${iconBtnClass}`}
       >
         <MonitorSmartphone
@@ -212,7 +212,7 @@ export function RightTray({
         type="button"
         aria-label={`Klavye dili ${system.keyboardLayout}, değiştirmek için tıklayın`}
         title="Klavye düzenini değiştir (TR / EN)"
-        onClick={() => harmonyBridge.cycleKeyboardLayout()}
+        onClick={() => sertachUIBridge.cycleKeyboardLayout()}
         className={`flex h-8 min-w-[28px] items-center justify-center rounded-lg px-1.5 text-[11.5px] font-medium tracking-wide transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/70 ${iconBtnClass}`}
       >
         {system.keyboardLayout}
@@ -227,7 +227,7 @@ export function RightTray({
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 4, scale: 0.95 }}
               className={`pointer-events-none absolute -top-11 left-1/2 z-40 flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-xl px-2.5 py-1 text-[11.5px] font-medium tabular-nums ${
-                isDark ? 'harmony-popover-dark' : 'harmony-popover-light'
+                isDark ? 'sertachui-popover-dark' : 'sertachui-popover-light'
               }`}
             >
               <VolumeIcon className="h-3.5 w-3.5" aria-hidden="true" />
@@ -263,7 +263,7 @@ export function RightTray({
                 ? `Wi-Fi: ${system.wifiSsid} (Bağlı — aç/kapat)`
                 : 'Wi-Fi: Bağlı değil (tıklayıp bağlan)'
             }
-            onClick={() => harmonyBridge.toggleWifi()}
+            onClick={() => sertachUIBridge.toggleWifi()}
             className="flex h-7 w-6 items-center justify-center rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/70"
           >
             {system.wifiConnected ? (
@@ -280,7 +280,7 @@ export function RightTray({
             type="button"
             aria-label={`Ses seviyesi yüzde ${system.muted ? 0 : system.volume}`}
             title={`Ses: %${system.muted ? 0 : system.volume} (Tıkla: sessiz, Tekerlek: ayarla)`}
-            onClick={() => harmonyBridge.toggleMute()}
+            onClick={() => sertachUIBridge.toggleMute()}
             onWheel={handleVolumeWheel}
             className="flex h-7 w-6 items-center justify-center rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/70"
           >
@@ -292,7 +292,7 @@ export function RightTray({
               type="button"
               aria-label={`Pil yüzde ${system.batteryPercent}${system.batteryCharging ? ', şarj oluyor' : ''}`}
               title={`Pil: %${system.batteryPercent} • ${system.batteryRemainingText}`}
-              onClick={() => harmonyBridge.triggerAction('control-center')}
+              onClick={() => sertachUIBridge.triggerAction('control-center')}
               className="flex h-7 items-center gap-1 rounded-md px-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/70"
             >
               {system.batteryCharging ? (
@@ -329,12 +329,12 @@ export function RightTray({
         </div>
       </div>
 
-      {/* 2-Line Compact Clock & Date (exact HarmonyOS PC lower-right format) */}
+      {/* 2-Line Compact Clock & Date (exact Sertach UI PC lower-right format) */}
       <button
         type="button"
         aria-label={`Saat ${clock.time}, ${clock.dateFull}`}
         title={clock.dateFull}
-        onClick={() => harmonyBridge.triggerAction('calendar')}
+        onClick={() => sertachUIBridge.triggerAction('calendar')}
         className={`flex h-9 flex-col items-end justify-center rounded-lg px-2 text-right tabular-nums transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/70 ${iconBtnClass}`}
       >
         <span className="text-[11.5px] leading-[1.15] font-medium">
@@ -349,14 +349,14 @@ export function RightTray({
         </span>
       </button>
 
-      {/* Far-Right Luminous Celia / Smart Assistant Ring */}
+      {/* Sertach UI logo opens settings and exit controls */}
       <motion.button
         type="button"
-        aria-label="HarmonyShell Hızlı Menü"
-        title="HarmonyShell Ayarları & Çıkış"
+        aria-label="Sertach UI Hızlı Menü"
+        title="Sertach UI Ayarları & Çıkış"
         onClick={(event) => {
           const rect = event.currentTarget.getBoundingClientRect();
-          harmonyBridge.triggerAction('celia', undefined, rect.left + rect.width / 2);
+          sertachUIBridge.triggerAction('celia', undefined, rect.left + rect.width / 2);
         }}
         whileHover={{ scale: 1.1 }}
         whileTap={{ scale: 0.9 }}
@@ -365,22 +365,13 @@ export function RightTray({
           isDark ? 'hover:bg-white/10' : 'hover:bg-slate-900/8'
         }`}
       >
-        <span className="relative flex h-[19px] w-[19px] items-center justify-center rounded-full p-[2.2px]">
-          <span
-            aria-hidden="true"
-            className="celia-ring-glow absolute inset-0 rounded-full opacity-95"
-          />
-          <span
-            aria-hidden="true"
-            className="celia-ring-glow absolute -inset-[1px] rounded-full opacity-40 blur-[3px]"
-          />
-          <span
-            aria-hidden="true"
-            className={`relative h-full w-full rounded-full ${
-              isDark ? 'bg-[#101522]' : 'bg-[#EEF2FA]'
-            }`}
-          />
-        </span>
+        <img
+          src={isDark ? '/sertach-ui-logo-white.png' : '/sertach-ui-logo-black.png'}
+          alt=""
+          aria-hidden="true"
+          draggable={false}
+          className="h-6 w-6 object-contain"
+        />
       </motion.button>
     </div>
   );
